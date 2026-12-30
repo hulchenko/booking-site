@@ -15,7 +15,7 @@ export function ServicesSection() {
         </SectionHeader>
 
         {/* Services */}
-        <ul className="mx-auto mb-8 max-w-4xl divide-y divide-border border-y border-border sm:mb-16">
+        <ul className="mx-auto max-w-4xl divide-y divide-border border-y border-border">
           {services.map((service) => (
             <li
               key={service.title}

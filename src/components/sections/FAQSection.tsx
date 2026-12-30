@@ -149,7 +149,7 @@ const faqGroups: FAQGroup[] = [
 export function FAQSection() {
   return (
     <Section spacing="belowHeader" aria-labelledby="faq-heading">
-      <Container width="prose">
+      <Container width="prose" className="max-w-2xl">
         <SectionHeader
           as="h1"
           id="faq-heading"
@@ -160,24 +160,24 @@ export function FAQSection() {
 
         {faqGroups.map((group) => (
           <div key={group.id} className="mb-12">
-            <Text role="subheading" as="h2" className="mb-6">
+            <Text role="subheading" as="h2" className="mb-4">
               {group.title}
             </Text>
-            <Accordion className="space-y-4">
+            <Accordion className="space-y-2">
               {group.items.map((faq) => (
                 <AccordionItem
                   key={faq.q}
                   value={faq.q}
-                  className="border border-primary/20 rounded-2xl px-6 bg-linear-to-br from-muted to-card overflow-hidden"
+                  className="border border-primary/20 rounded-2xl px-4 sm:px-6 bg-linear-to-br from-muted to-card overflow-hidden"
                 >
-                  <AccordionTrigger className="py-6 text-foreground">
+                  <AccordionTrigger className="py-4 text-foreground">
                     {faq.q}
                   </AccordionTrigger>
                   <AccordionContent>
                     <Text
                       role="small"
                       as="div"
-                      className="pb-6 pt-2 whitespace-pre-line"
+                      className="pb-4 whitespace-pre-line"
                     >
                       {faq.a}
                       {faq.link && (
