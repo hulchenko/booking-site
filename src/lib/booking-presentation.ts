@@ -57,6 +57,7 @@ export interface Instructions {
 
 export interface PriceBreakdown {
   time: string;
+  estimate: string;
   lines: PriceLine[];
 }
 
@@ -134,8 +135,12 @@ export function describeBooking(booking: Booking): BookingPresentation {
   const money = storedEstimate(booking);
   const price: PriceBreakdown = {
     time: `About ${formatDuration(Math.round(booking.billable_hours * 60))}`,
+    estimate: formatCents(money.subtotalCents),
     lines: [
-      { label: "Before GST", value: formatCents(money.subtotalCents) },
+      {
+        label: "Before GST",
+        value: formatCents(money.subtotalCents - money.travelFeeCents),
+      },
       ...(money.travelFeeCents > 0
         ? [{ label: "Travel fee", value: formatCents(money.travelFeeCents) }]
         : []),

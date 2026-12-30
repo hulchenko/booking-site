@@ -139,6 +139,19 @@ describe("BookingForm", () => {
     expect(sent.phone).toContain("403");
   });
 
+  it("does not track a lead when the hidden field is filled", async () => {
+    submitBooking.mockResolvedValue({ token: "tok-9" });
+    const user = userEvent.setup();
+    await view();
+    await fillContact(user);
+    await pickWholeMainFloor(user);
+    await user.type(screen.getByLabelText("Website"), "http://spam.example");
+    await user.click(sendButtons()[0]);
+
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/thank-you/tok-9"));
+    expect(trackLead).not.toHaveBeenCalled();
+  });
+
   it("shows the server's message, moves to it and stays on the page", async () => {
     const scrolledTo = vi.spyOn(Element.prototype, "scrollIntoView");
     submitBooking.mockResolvedValue({ error: "This date is fully booked." });

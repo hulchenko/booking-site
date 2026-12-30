@@ -183,17 +183,21 @@ describe("database failures throw a named error", () => {
   });
 });
 
-describe("lookups return null when the database fails", () => {
-  it("getBookingById", async () => {
+describe("booking lookups", () => {
+  it("getBookingById fails when the database fails", async () => {
     respond(dbDown);
 
-    expect(await getBookingById("id-1")).toBeNull();
+    await expect(getBookingById("id-1")).rejects.toThrow(
+      "Failed to fetch booking"
+    );
   });
 
-  it("getBookingByToken", async () => {
+  it("getBookingByToken fails when the database fails", async () => {
     respond(dbDown);
 
-    expect(await getBookingByToken(VALID_TOKEN)).toBeNull();
+    await expect(getBookingByToken(VALID_TOKEN)).rejects.toThrow(
+      "Failed to fetch booking"
+    );
   });
 
   it.each(["", "short", `${VALID_TOKEN}a`, `${"a".repeat(31)}!`])(

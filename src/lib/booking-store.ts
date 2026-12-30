@@ -188,7 +188,7 @@ export async function getBookingById(id: string): Promise<Booking | null> {
 
   if (error) {
     console.error("[Booking Store] Error fetching booking:", error);
-    return null;
+    throw new Error("Failed to fetch booking");
   }
 
   return data;
@@ -215,7 +215,7 @@ export async function getBookingByToken(
 
   if (error) {
     console.error("[Booking Store] Error fetching booking by token:", error);
-    return null;
+    throw new Error("Failed to fetch booking");
   }
 
   return data;
