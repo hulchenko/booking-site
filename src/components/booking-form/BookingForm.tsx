@@ -113,7 +113,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
           return;
         }
         setRedirecting(true);
-        trackLead(result.token);
+        if (!submission.website?.trim()) trackLead(result.token);
         router.push(`/thank-you/${result.token}`);
       } catch (error) {
         console.error("[Booking Form] Error:", error);

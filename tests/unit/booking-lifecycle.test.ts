@@ -95,7 +95,7 @@ describe("book", () => {
       makeSubmission({ website: "http://spam.example" }) as never
     );
 
-    expect(result.success).toBe(true);
+    expect(result).toMatchObject({ success: true, bot: true });
     expect(store.countUpcomingBookings).not.toHaveBeenCalled();
     expect(store.createBooking).not.toHaveBeenCalled();
     expect(mail.sendBookingConfirmation).not.toHaveBeenCalled();

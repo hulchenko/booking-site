@@ -147,9 +147,14 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
   }
 
   await choose(page, "Day", /Choose a date/);
-  await page
-    .locator(`td[data-day="${journey.date ?? openDate()}"] button`)
-    .click();
+  await expect(page.getByRole("grid")).toBeVisible();
+  const day = page.locator(
+    `td[data-day="${journey.date ?? openDate()}"] button`
+  );
+  if (!(await day.isVisible())) {
+    await page.getByRole("button", { name: "Go to the Next Month" }).click();
+  }
+  await day.click();
 
   await page.getByLabel("Your name *").fill(who.name);
   await page.getByLabel("Email *").fill(who.email);

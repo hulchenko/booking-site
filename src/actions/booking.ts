@@ -11,6 +11,7 @@ export async function submitBooking(
   submission: BookingSubmission
 ): Promise<SubmitBookingResult> {
   let token: string;
+  let bot: boolean | undefined;
   try {
     const result = await book(submission);
     if (!result.success) {
@@ -18,17 +19,20 @@ export async function submitBooking(
       return { error: result.error };
     }
     token = result.booking.cancellation_token;
+    bot = result.bot;
   } catch (error) {
     console.error("[Booking Action] Error creating booking:", error);
     return { error: "We could not send your booking. Please try again." };
   }
 
-  after(() =>
-    sendLeadEvent({
-      eventId: token,
-      email: submission.email,
-      phone: submission.phone,
-    })
-  );
+  if (!bot) {
+    after(() =>
+      sendLeadEvent({
+        eventId: token,
+        email: submission.email,
+        phone: submission.phone,
+      })
+    );
+  }
   return { token };
 }

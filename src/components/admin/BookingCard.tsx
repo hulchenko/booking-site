@@ -116,7 +116,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
         <div className="flex items-start gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <span className="text-foreground font-semibold">
-            {price.lines[0].value} + GST
+            {price.estimate} + GST
           </span>
         </div>
       </Text>

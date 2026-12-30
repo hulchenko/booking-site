@@ -50,6 +50,7 @@ type BookingSuccess = {
   booking: Pick<Booking, "id" | "booking_date" | "cancellation_token">;
   estimatedTotal: number;
   billableHours: number;
+  bot?: true;
 };
 
 type BookingFailure = {
@@ -82,6 +83,7 @@ function pretendToBook(): BookingSuccess {
     },
     estimatedTotal: 0,
     billableHours: 0,
+    bot: true,
   };
 }
 
