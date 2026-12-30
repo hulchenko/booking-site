@@ -32,4 +32,11 @@ describe("SectionHeader", () => {
     expect(heading).toHaveAttribute("id", "x-heading");
     expect(screen.getByText("Sub line").tagName).toBe("P");
   });
+
+  it("leaves out the line when there is no subtitle", () => {
+    const { container } = render(
+      <SectionHeader id="x-heading">Title</SectionHeader>
+    );
+    expect(container.querySelector("p")).toBeNull();
+  });
 });

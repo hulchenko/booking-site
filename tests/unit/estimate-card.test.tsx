@@ -63,6 +63,10 @@ describe.each(Object.entries(surfaces))("%s", (_name, show) => {
     }
   });
 
+  it("says the estimate once, not again under the price lines", () => {
+    expect(html).not.toContain("<dt>Estimate</dt>");
+  });
+
   it("prices each group in dollars", () => {
     for (const text of [
       "Cleaning",

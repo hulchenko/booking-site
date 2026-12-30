@@ -9,7 +9,7 @@ export function CancelBookingSkeleton() {
       </p>
 
       <Skeleton className="mx-auto mb-1 h-8 w-3/4" />
-      <Skeleton className="mx-auto mb-6 h-5 w-full" />
+      <Skeleton className="mx-auto mt-3 mb-6 h-17 w-full" />
       <Skeleton className="mb-6 h-21 w-full rounded-lg sm:h-16" />
       <div className="flex flex-col gap-3">
         <Skeleton className="h-9 w-full" />

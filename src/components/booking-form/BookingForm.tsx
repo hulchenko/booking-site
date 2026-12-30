@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type ReactNode,
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ import { fromDateString, toDateString } from "@/lib/business-calendar";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { estimate } from "@/lib/estimate";
 import { trackLead } from "@/lib/meta-pixel";
+import { Container } from "@/components/ui/container";
 import { Text } from "@/components/ui/text";
 import { FormError } from "@/components/ui/form-error";
 import { TextLink } from "@/components/ui/text-link";
@@ -60,6 +62,26 @@ export function BookingForm(props: BookingFormProps) {
   }, [router]);
 
   return <BookingFormFields key={visit} {...props} />;
+}
+
+/** One step of the form. The space between steps is larger than the space inside. */
+function FormStep({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="space-y-3">
+      <Text role="subheading" as="h2" id={id}>
+        {title}
+      </Text>
+      {children}
+    </section>
+  );
 }
 
 function BookingFormFields({ availability }: BookingFormProps) {
@@ -144,7 +166,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
     <Button
       onClick={handleSubmit}
       loading={busy}
-      className="flex-1 xl:flex-none xl:px-8"
+      className="flex-1 xl:min-h-14 xl:w-full"
     >
       {busy ? (
         "Booking…"
@@ -160,78 +182,78 @@ function BookingFormFields({ availability }: BookingFormProps) {
   return (
     <div
       data-booking-flow
-      className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
+      className="min-h-dvh bg-muted pb-28 pt-24 lg:pt-28 xl:pb-12"
     >
-      <div className="mx-auto max-w-2xl xl:max-w-6xl">
+      <Container className="max-w-3xl xl:max-w-7xl">
         <h1 className="sr-only">Book your cleaning</h1>
 
-        <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
-          <div className="min-w-0 space-y-3 xl:flex-1">
-            <Text role="subheading" as="h2">
-              Tell us about your home
-            </Text>
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-start xl:gap-12">
+          <div className="min-w-0 space-y-10 xl:flex-1">
+            <FormStep id="home-step" title="Tell us about your home">
+              <HomeSection
+                formData={formData}
+                errors={errors}
+                updateField={updateField}
+                extrasCount={countExtras(formData)}
+                onOpenExtras={() => setDialog("extras")}
+              />
+            </FormStep>
 
-            <HomeSection
-              formData={formData}
-              errors={errors}
-              updateField={updateField}
-              extrasCount={countExtras(formData)}
-              onOpenExtras={() => setDialog("extras")}
-            />
+            <FormStep id="day-step" title="Pick your day">
+              <DaySection
+                mode={dayMode}
+                onModeChange={changeDayMode}
+                availability={availability}
+                selectedDate={formData.selectedDate}
+                onSelectDate={(date) => updateField("selectedDate", date)}
+                error={errors.selectedDate}
+                startHour={formData.startHour}
+                onStartHourChange={(hour) => updateField("startHour", hour)}
+              />
 
-            <DaySection
-              mode={dayMode}
-              onModeChange={changeDayMode}
-              availability={availability}
-              selectedDate={formData.selectedDate}
-              onSelectDate={(date) => updateField("selectedDate", date)}
-              error={errors.selectedDate}
-              startHour={formData.startHour}
-              onStartHourChange={(hour) => updateField("startHour", hour)}
-            />
+              <RepeatSection
+                frequency={formData.frequency}
+                onChange={(value) => updateField("frequency", value)}
+              />
+            </FormStep>
 
-            <RepeatSection
-              frequency={formData.frequency}
-              onChange={(value) => updateField("frequency", value)}
-            />
+            <FormStep id="contact-step" title="Your details">
+              <ContactSection
+                formData={formData}
+                errors={errors}
+                updateField={updateField}
+              />
 
-            <hr className="border-border" />
+              <OptionalButton
+                title="Anything we should know?"
+                hint="Parking, access, allergies"
+                count={countNotes(formData)}
+                onClick={() => setDialog("notes")}
+              />
+            </FormStep>
 
-            <ContactSection
-              formData={formData}
-              errors={errors}
-              updateField={updateField}
-            />
+            <div className="space-y-3">
+              {submitError && (
+                <div ref={submitErrorRef} tabIndex={-1}>
+                  <FormError>
+                    {submitError.message} <ContactFallback /> if you need help.
+                  </FormError>
+                </div>
+              )}
 
-            <OptionalButton
-              title="Anything we should know?"
-              hint="Parking, access, allergies"
-              count={countNotes(formData)}
-              onClick={() => setDialog("notes")}
-            />
+              <div className="hidden xl:block">{sendButton}</div>
 
-            {submitError && (
-              <div ref={submitErrorRef} tabIndex={-1}>
-                <FormError>
-                  {submitError.message} <ContactFallback /> if you need help.
-                </FormError>
-              </div>
-            )}
-
-            <Text role="small" className="pt-1 text-center">
-              By booking, you agree to our{" "}
-              <TextLink href="/terms" target="_blank">
-                Terms of Service
-              </TextLink>{" "}
-              and{" "}
-              <TextLink href="/privacy" target="_blank">
-                Privacy Policy
-              </TextLink>
-              .
-            </Text>
-
-            <div className="hidden justify-end border-t border-border pt-5 xl:flex">
-              {sendButton}
+              <Text role="small" className="text-center">
+                By booking, you agree to our{" "}
+                <TextLink href="/terms" target="_blank">
+                  Terms of Service
+                </TextLink>{" "}
+                and{" "}
+                <TextLink href="/privacy" target="_blank">
+                  Privacy Policy
+                </TextLink>
+                .
+              </Text>
             </div>
           </div>
 
@@ -240,7 +262,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
             <EstimateCard estimate={currentEstimate} details={formData} />
           </div>
         </div>
-      </div>
+      </Container>
 
       <EstimateBar estimate={currentEstimate} details={formData}>
         {sendButton}

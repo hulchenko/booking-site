@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <Section>
+    <Section spacing="belowHeader">
       <Container width="prose">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <Text role="heading" as="h1">
             Terms of Service
           </Text>

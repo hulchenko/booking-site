@@ -96,7 +96,7 @@ export function HomeSection({
             max={20}
           />
         </div>
-        <div className="mt-3">
+        <div className="mt-5">
           <MainFloorSection
             choice={formData.mainFloorChoice}
             areas={formData.mainFloor}

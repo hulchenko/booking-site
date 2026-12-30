@@ -38,8 +38,7 @@ export const services: Service[] = [
   {
     title: "Regular cleaning",
     description:
-      "Weekly, every two weeks, or monthly. The same two of us every time, so you never have to explain your home twice.",
-    popular: true,
+      "Weekly, every two weeks, or monthly, for houses, condos and apartments. The same two of us every time, so you never have to explain your home twice.",
   },
   {
     title: "Deep cleaning",
@@ -52,22 +51,14 @@ export const services: Service[] = [
       "We clean inside cupboards, behind appliances and in every corner, so the next person moves into a clean home.",
   },
   {
-    title: "Condo & apartment cleaning",
-    description:
-      "Downtown or in the suburbs, smaller spaces get the same attention to detail.",
-  },
-  {
     title: "Airbnb/short-term rental cleaning",
     description:
       "On-time turnovers, checked against your list, ready for the next guest.",
   },
   {
-    title: "Commercial cleaning",
-    description: "The same care we give homes, for your office or shop.",
-  },
-  {
-    title: "Post-construction cleanup",
+    title: "Commercial and post-construction",
     description:
-      "Fine dust settles everywhere after a renovation. We remove it so you can use the new space.",
+      "Offices, shops, and the fine dust that settles after a renovation.",
+    byQuote: true,
   },
 ];

@@ -37,7 +37,7 @@ export function ContactSection({
       : `${PRICING_DISPLAY.travelFee} travel fee for ${cityName}.`;
 
   return (
-    <div className="space-y-3">
+    <div className="grid items-start gap-3 sm:grid-cols-2">
       <Field
         id="name"
         label="Your name *"
@@ -114,16 +114,18 @@ export function ContactSection({
         )}
       </div>
 
-      <Field
-        id="address"
-        label="Street address, with unit # if any *"
-        error={errors.address}
-        required
-        maxLength={LIMITS.address}
-        autoComplete="street-address"
-        value={formData.address}
-        onChange={(e) => updateField("address", e.target.value)}
-      />
+      <div className="sm:col-span-2">
+        <Field
+          id="address"
+          label="Street address, with unit # if any *"
+          error={errors.address}
+          required
+          maxLength={LIMITS.address}
+          autoComplete="street-address"
+          value={formData.address}
+          onChange={(e) => updateField("address", e.target.value)}
+        />
+      </div>
 
       {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
       <div aria-hidden="true" className="sr-only">
