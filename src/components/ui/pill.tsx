@@ -40,7 +40,7 @@ const pillVariants = cva(`${pillLayout} ${pillLabel} ${pillDisabled}`, {
     {
       tone: "nav",
       selected: false,
-      class: "text-foreground hover:bg-muted hover:text-primary",
+      class: "text-foreground hover:bg-muted hover:text-accent-foreground",
     },
     {
       tone: "nav",
@@ -50,7 +50,8 @@ const pillVariants = cva(`${pillLayout} ${pillLabel} ${pillDisabled}`, {
     {
       tone: "cta",
       selected: false,
-      class: "border-primary text-primary hover:bg-primary/10",
+      class:
+        "border-primary text-primary hover:bg-primary/10 hover:text-accent-foreground",
     },
     {
       tone: "cta",

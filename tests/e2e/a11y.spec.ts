@@ -11,12 +11,15 @@ import {
 test.beforeEach(resetWorld);
 test.setTimeout(60_000);
 
-// Colour contrast is a design decision. react-day-picker announces full dates
-// on buttons that show only the day number.
-const KNOWN = new Set(["color-contrast", "label-content-name-mismatch"]);
+// react-day-picker announces full dates on buttons that show only the day number.
+const KNOWN = new Set(["label-content-name-mismatch"]);
+
+// White on Messenger Blue is 4.1:1. The color belongs to the partner brand.
+const MESSENGER = 'a[href*="messenger.com"], a[href*="m.me"]';
 
 async function scan(page: Page, label: string) {
   const results = await new AxeBuilder({ page })
+    .exclude(MESSENGER)
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   const blocking = results.violations

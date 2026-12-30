@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T17:27:54Z",
+  "title": "Design System: COZYFRESH",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Brand Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "oklch(15% 0.055 150)",
+          "oklch(27% 0.089 150)",
+          "oklch(39% 0.123 150)",
+          "oklch(51% 0.137 150)",
+          "oklch(63% 0.130 150)",
+          "oklch(75% 0.103 150)",
+          "oklch(86% 0.062 150)",
+          "oklch(95% 0.027 150)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "White on Green",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "canonical": "#faf9f5",
+        "tonalRamp": [
+          "oklch(15% 0.002 95)",
+          "oklch(27% 0.004 95)",
+          "oklch(39% 0.005 95)",
+          "oklch(51% 0.005 95)",
+          "oklch(63% 0.005 95)",
+          "oklch(75% 0.004 95)",
+          "oklch(86% 0.002 95)",
+          "oklch(95% 0.001 95)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Warm Sand",
+        "canonical": "#f1efe8",
+        "tonalRamp": [
+          "oklch(15% 0.004 94)",
+          "oklch(27% 0.006 94)",
+          "oklch(39% 0.009 94)",
+          "oklch(51% 0.010 94)",
+          "oklch(63% 0.009 94)",
+          "oklch(75% 0.007 94)",
+          "oklch(86% 0.004 94)",
+          "oklch(95% 0.002 94)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1f2937",
+        "tonalRamp": [
+          "oklch(15% 0.012 257)",
+          "oklch(27% 0.019 257)",
+          "oklch(39% 0.027 257)",
+          "oklch(51% 0.030 257)",
+          "oklch(63% 0.028 257)",
+          "oklch(75% 0.022 257)",
+          "oklch(86% 0.013 257)",
+          "oklch(95% 0.006 257)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Warm Gray",
+        "canonical": "#57534e",
+        "tonalRamp": [
+          "oklch(15% 0.004 74)",
+          "oklch(27% 0.006 74)",
+          "oklch(39% 0.009 74)",
+          "oklch(51% 0.010 74)",
+          "oklch(63% 0.009 74)",
+          "oklch(75% 0.007 74)",
+          "oklch(86% 0.004 74)",
+          "oklch(95% 0.002 74)"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "#c9e2c3",
+        "tonalRamp": [
+          "oklch(15% 0.020 140)",
+          "oklch(27% 0.032 140)",
+          "oklch(39% 0.045 140)",
+          "oklch(51% 0.050 140)",
+          "oklch(63% 0.047 140)",
+          "oklch(75% 0.037 140)",
+          "oklch(86% 0.022 140)",
+          "oklch(95% 0.010 140)"
+        ]
+      },
+      "accent-foreground": {
+        "role": "secondary",
+        "displayName": "Deep Green",
+        "canonical": "#14532d",
+        "tonalRamp": [
+          "oklch(15% 0.036 153)",
+          "oklch(27% 0.058 153)",
+          "oklch(39% 0.081 153)",
+          "oklch(51% 0.090 153)",
+          "oklch(63% 0.085 153)",
+          "oklch(75% 0.067 153)",
+          "oklch(86% 0.040 153)",
+          "oklch(95% 0.018 153)"
+        ]
+      },
+      "tint": {
+        "role": "secondary",
+        "displayName": "Pale Green",
+        "canonical": "#ebf5ee",
+        "tonalRamp": [
+          "oklch(15% 0.006 156)",
+          "oklch(27% 0.009 156)",
+          "oklch(39% 0.013 156)",
+          "oklch(51% 0.014 156)",
+          "oklch(63% 0.013 156)",
+          "oklch(75% 0.011 156)",
+          "oklch(86% 0.006 156)",
+          "oklch(95% 0.003 156)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Warm Line",
+        "canonical": "#e7e5df",
+        "tonalRamp": [
+          "oklch(15% 0.003 91)",
+          "oklch(27% 0.005 91)",
+          "oklch(39% 0.008 91)",
+          "oklch(51% 0.008 91)",
+          "oklch(63% 0.008 91)",
+          "oklch(75% 0.006 91)",
+          "oklch(86% 0.004 91)",
+          "oklch(95% 0.002 91)"
+        ]
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "oklch(15% 0.055 150)",
+          "oklch(27% 0.089 150)",
+          "oklch(39% 0.123 150)",
+          "oklch(51% 0.137 150)",
+          "oklch(63% 0.130 150)",
+          "oklch(75% 0.103 150)",
+          "oklch(86% 0.062 150)",
+          "oklch(95% 0.027 150)"
+        ]
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Clear Red",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "oklch(15% 0.076 28)",
+          "oklch(27% 0.124 28)",
+          "oklch(39% 0.171 28)",
+          "oklch(51% 0.190 28)",
+          "oklch(63% 0.181 28)",
+          "oklch(75% 0.143 28)",
+          "oklch(86% 0.086 28)",
+          "oklch(95% 0.038 28)"
+        ]
+      },
+      "destructive-foreground": {
+        "role": "neutral",
+        "displayName": "White on Red",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "destructive-tint": {
+        "role": "tertiary",
+        "displayName": "Pale Red",
+        "canonical": "#fdf0ee",
+        "tonalRamp": [
+          "oklch(15% 0.006 28)",
+          "oklch(27% 0.009 28)",
+          "oklch(39% 0.013 28)",
+          "oklch(51% 0.014 28)",
+          "oklch(63% 0.014 28)",
+          "oklch(75% 0.011 28)",
+          "oklch(86% 0.006 28)",
+          "oklch(95% 0.003 28)"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Amber",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "oklch(15% 0.058 49)",
+          "oklch(27% 0.095 49)",
+          "oklch(39% 0.131 49)",
+          "oklch(51% 0.146 49)",
+          "oklch(63% 0.138 49)",
+          "oklch(75% 0.109 49)",
+          "oklch(86% 0.065 49)",
+          "oklch(95% 0.029 49)"
+        ]
+      },
+      "highlight": {
+        "role": "tertiary",
+        "displayName": "Sunlight Yellow",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "oklch(15% 0.066 84)",
+          "oklch(27% 0.107 84)",
+          "oklch(39% 0.148 84)",
+          "oklch(51% 0.164 84)",
+          "oklch(63% 0.156 84)",
+          "oklch(75% 0.123 84)",
+          "oklch(86% 0.074 84)",
+          "oklch(95% 0.033 84)"
+        ]
+      },
+      "messenger": {
+        "role": "tertiary",
+        "displayName": "Messenger Blue",
+        "canonical": "#0078ff",
+        "tonalRamp": [
+          "oklch(15% 0.088 258)",
+          "oklch(27% 0.143 258)",
+          "oklch(39% 0.198 258)",
+          "oklch(51% 0.220 258)",
+          "oklch(63% 0.209 258)",
+          "oklch(75% 0.165 258)",
+          "oklch(86% 0.099 258)",
+          "oklch(95% 0.044 258)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "The one large heading in the hero."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section and page headings."
+      },
+      "subheading": {
+        "displayName": "Subheading",
+        "purpose": "Headings in a section or a card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions, helper text, and fine print."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Numbers and totals."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "The large price."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Chips and small group titles."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Text in buttons, fields, and links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "fields, secondary buttons, and the header."
+      },
+      {
+        "name": "shadow-soft",
+        "value": "0 10px 30px rgb(0 0 0 / 0.06)",
+        "purpose": "the estimate card that stays beside the booking form."
+      },
+      {
+        "name": "shadow-lift",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "hero photos, the main call to action, and open menus."
+      },
+      {
+        "name": "shadow-bar",
+        "value": "0 -8px 24px rgb(0 0 0 / 0.06)",
+        "purpose": "the fixed estimate bar. The shadow goes up."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-change",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover and selected states."
+      },
+      {
+        "name": "link-color",
+        "value": "300ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Text links."
+      },
+      {
+        "name": "accordion",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "FAQ answers open and close."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a page or in a form.",
+      "html": "<button class=\"ds-btn-primary\">Book cleaning <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-primary, #15803d); color: #ffffff; border: 0; border-radius: 8px; padding: 12px 16px; } .ds-btn-primary:hover { background: var(--color-primary-hover, #166534); } .ds-btn-primary:active { background: var(--color-primary-hover, #166534); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary, #15803d); } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Large Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-large",
+      "description": "The call to action on a landing page.",
+      "html": "<button class=\"ds-btn-large\">Pick a day that works <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-large { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-primary, #15803d); color: #ffffff; border: 0; border-radius: 6px; padding: 0 32px; min-height: 56px; font-size: 20px; font-weight: 700; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); } .ds-btn-large:hover { background: var(--color-primary-hover, #166534); } .ds-btn-large:active { background: var(--color-primary-hover, #166534); } .ds-btn-large:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary, #15803d); } .ds-btn-large:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A second action beside the main one.",
+      "html": "<button class=\"ds-btn-secondary\">Back to home</button>",
+      "css": ".ds-btn-secondary { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-card, #ffffff); color: var(--color-foreground, #1f2937); border: 1px solid var(--color-border, #e7e5df); border-radius: 6px; padding: 0 16px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-btn-secondary:hover { background: var(--color-accent, #c9e2c3); color: var(--color-accent-foreground, #14532d); } .ds-btn-secondary:active { background: var(--color-accent, #c9e2c3); color: var(--color-accent-foreground, #14532d); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary, #15803d); } .ds-btn-secondary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Cancels a booking.",
+      "html": "<button class=\"ds-btn-destructive\">Cancel booking</button>",
+      "css": ".ds-btn-destructive { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-destructive, #b91c1c); color: #ffffff; border: 0; border-radius: 8px; padding: 12px 16px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-btn-destructive:hover { background: rgb(185 28 28 / 0.9); } .ds-btn-destructive:active { background: rgb(185 28 28 / 0.9); } .ds-btn-destructive:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary, #15803d); } .ds-btn-destructive:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A text box with a label that moves up on focus or input.",
+      "html": "<div class=\"ds-field\"><input id=\"ds-field-name\" class=\"ds-field-input\" placeholder=\" \"><label for=\"ds-field-name\" class=\"ds-field-label\">Your name *</label></div>",
+      "css": ".ds-field { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); position: relative; width: 280px; } .ds-field-input { box-sizing: border-box; font: inherit; font-size: 16px; display: block; width: 100%; height: 44px; padding: 18px 12px 4px; background: var(--color-card, #ffffff); color: var(--color-foreground, #1f2937); border: 1px solid var(--color-border, #e7e5df); border-radius: 6px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-field-label { position: absolute; inset: 0 0 auto; height: 44px; display: flex; align-items: center; padding: 0 12px; font-size: 14px; color: var(--color-muted-foreground, #57534e); pointer-events: none; box-sizing: border-box; } .ds-field-input:focus + .ds-field-label, .ds-field-input:not(:placeholder-shown) + .ds-field-label { align-items: flex-start; padding-top: 4px; font-size: 12px; font-weight: 600; color: var(--color-primary, #15803d); } .ds-field-input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary, #15803d); }"
+    },
+    {
+      "name": "Choice Tile",
+      "kind": "input",
+      "refersTo": "choice-selected",
+      "description": "Selects one option in the booking form.",
+      "html": "<div class=\"ds-choices\"><label class=\"ds-choice\"><input class=\"ds-choice-input\" type=\"radio\" name=\"ds-choice\" checked>Weekly</label><label class=\"ds-choice\"><input class=\"ds-choice-input\" type=\"radio\" name=\"ds-choice\">Monthly</label></div>",
+      "css": ".ds-choices { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 280px; } .ds-choice { position: relative; box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 10px 12px; font-size: 16px; line-height: 1.25; background: var(--color-card, #ffffff); color: var(--color-foreground, #1f2937); border: 1px solid var(--color-border, #e7e5df); border-radius: 8px; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-choice-input { position: absolute; opacity: 0; } .ds-choice:hover, .ds-choice:active { border-color: var(--color-primary, #15803d); } .ds-choice:has(:checked) { border-color: var(--color-primary, #15803d); background: var(--color-tint, #ebf5ee); color: var(--color-accent-foreground, #14532d); font-weight: 600; } .ds-choice:has(:focus-visible) { box-shadow: 0 0 0 2px var(--color-primary, #15803d); }"
+    },
+    {
+      "name": "Navigation Pills",
+      "kind": "nav",
+      "refersTo": "pill-nav-selected",
+      "description": "Header links. The active page has a Sage fill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Home</a><a class=\"ds-nav-link ds-nav-active\" href=\"#\" aria-current=\"page\">FAQ</a><a class=\"ds-nav-link ds-nav-cta\" href=\"#\">Book</a></nav>",
+      "css": ".ds-nav { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: flex; gap: 8px; } .ds-nav-link { box-sizing: border-box; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 9999px; border: 1px solid transparent; font-size: 20px; font-weight: 600; color: var(--color-foreground, #1f2937); text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-link:hover, .ds-nav-link:active { background: var(--color-muted, #f1efe8); color: var(--color-accent-foreground, #14532d); } .ds-nav-link.ds-nav-active { background: var(--color-accent, #c9e2c3); color: var(--color-accent-foreground, #14532d); } .ds-nav-link.ds-nav-cta { border-color: var(--color-primary, #15803d); color: var(--color-primary, #15803d); } .ds-nav-link.ds-nav-cta:hover { background: rgb(21 128 61 / 0.1); } .ds-nav-link:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary, #15803d); }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "description": "Rooms in Warm Sand and extras in Sage, in the estimate.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">2 bedrooms</li><li class=\"ds-chip ds-chip-extra\">Oven</li></ul>",
+      "css": ".ds-chips { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; } .ds-chip { padding: 4px 12px; border-radius: 9999px; font-size: 14px; line-height: 20px; font-weight: 600; background: var(--color-muted, #f1efe8); color: var(--color-foreground, #1f2937); } .ds-chip-extra { background: var(--color-accent, #c9e2c3); color: var(--color-accent-foreground, #14532d); }"
+    },
+    {
+      "name": "Review Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A flat card with a thin border.",
+      "html": "<figure class=\"ds-card\"><blockquote class=\"ds-card-quote\">These ladies do phenominal work, i would recomend them anytime !!!!</blockquote><figcaption class=\"ds-card-name\">Mc Incorperated</figcaption></figure>",
+      "css": ".ds-card { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); box-sizing: border-box; max-width: 320px; margin: 0; padding: 16px; background: var(--color-card, #ffffff); border: 1px solid var(--color-border, #e7e5df); border-radius: 12px; } .ds-card-quote { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--color-foreground, #1f2937); } .ds-card-name { font-size: 14px; font-weight: 600; color: var(--color-foreground, #1f2937); }"
+    },
+    {
+      "name": "Highlighted Heading",
+      "kind": "custom",
+      "description": "A heading with one green word and the hand-drawn line.",
+      "html": "<h2 class=\"ds-heading\">Kind <span class=\"ds-mark\">words<svg class=\"ds-mark-line\" viewBox=\"0 0 200 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 6C50 2 100 2 198 6\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg></span></h2>",
+      "css": ".ds-heading { font-family: var(--font-sans, Manrope, ui-sans-serif, system-ui, sans-serif); margin: 0 0 12px; font-size: 48px; line-height: 1.25; font-weight: 600; letter-spacing: -0.025em; color: var(--color-foreground, #1f2937); } .ds-mark { position: relative; display: inline-block; color: var(--color-primary, #15803d); } .ds-mark-line { position: absolute; left: 0; bottom: -12px; width: 100%; height: 12px; color: rgb(21 128 61 / 0.4); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Freshly Opened Window",
+    "overview": "The site feels like a room after someone opens the window: daylight, clean air, and nothing in the way. Surfaces are warm white and calm. One living green shows the visitor where to act. Real photos of clean rooms and of the two founders supply the detail.\n\nThe interface is quiet so that the visitor can decide without pressure. Space, thin borders, and small changes of tone separate the content. Text is large, plain, and easy to read on a phone. One word in a heading can have a soft, hand-drawn underline. That line is the only ornament.\n\nThe system rejects four looks. It is not a large cleaning franchise, with cold blue, stock photos of smiling staff, and discount banners. It is not a software start-up, with purple gradients, glass panels, and rows of icon cards. It is not childish, with cartoon mops, bubbles, and sparkles. It is not cold luxury, with black, gold, and thin serif fonts.",
+    "keyCharacteristics": [
+      "Warm white surfaces with one green for action.",
+      "One font family, Manrope, for all text.",
+      "Flat panels with thin warm borders. Shadows are only for controls and for elements that float.",
+      "Each control is at least 44px tall.",
+      "One underlined green word in a heading."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Brand Green means \"act here\" or \"you selected this\". If a green element does neither and is not the highlighted word or a trust icon, change its color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Name Rule",
+        "body": "Code uses the role name, never the raw value. The source is the `@theme` block in `src/app/globals.css`. Lint rejects raw colors in `src/app` and `src/components`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Text Rule",
+        "body": "Brand Green text belongs only on White or Warm White (5.0:1 and 4.8:1). On Warm Sand, Pale Green, Sage, or a green tint it is less than the 4.5:1 that WCAG AA requires. Use Deep Green there (6:1 or more).",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Rule",
+        "body": "Select a role from the `Text` component. Never write a font size by hand.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Rule",
+        "body": "Manrope is one variable font file, so all weights are available at no extra cost. Use 400 for text, 500 for labels, 600 for headings and controls, 700 for large buttons and small emphasis, and 800 only for prices and totals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Gutter Rule",
+        "body": "Use `Container` and `Section` for page width and section space. Do not write these classes by hand.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float Rule",
+        "body": "Only an element that floats above other content, or that is the main action on the page, can have a shadow larger than Control. Static cards and lists stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Clear Air Rule",
+        "body": "Background blur is only for bars that content scrolls below (the header and the sticky button bar) and for the layer behind a dialog. Do not make glass panels.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Word Rule",
+        "body": "A heading has a maximum of one highlighted word with the hand-drawn line. The word is Brand Green.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use Brand Green (#15803d) for the main action and for the selected state.",
+      "Do separate panels with White, Warm White, or Warm Sand and a 1px Warm Line border.",
+      "Do make each control at least 44px tall.",
+      "Do use `Text`, `Button`, `Field`, `Choice`, `Pill`, `Container`, and `Section` before you make a new component.",
+      "Do show real rooms and the two founders in photos.",
+      "Do keep Brand Green text on White or Warm White, and use Deep Green on tints."
+    ],
+    "donts": [
+      "Don't use cold blue, stock photos of smiling staff, or discount banners. Messenger Blue (#0078ff) is only for the Messenger button.",
+      "Don't use purple gradients, glass panels, or rows of icon cards.",
+      "Don't use cartoon mops, bubbles, or sparkles.",
+      "Don't use black and gold, or thin serif fonts.",
+      "Don't write raw colors, font sizes, or shadows. Lint rejects them.",
+      "Don't put a shadow on a static card.",
+      "Don't highlight more than one word in a heading.",
+      "Don't use Sunlight Yellow (#fbbf24) for text."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "4abfe44e6d9bf79d466576291cfe344a1d636959c0a85164ddf30fcfdfd94502"
+  }
+}

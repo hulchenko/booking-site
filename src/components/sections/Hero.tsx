@@ -28,14 +28,14 @@ export function Hero() {
             <Text
               role="badge"
               as="div"
-              className="hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary"
+              className="hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-accent-foreground"
             >
               <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s trusted cleaning service
             </Text>
 
             {/* Main Heading */}
-            <div className="space-y-3">
+            <div className="space-y-4 sm:space-y-6">
               <Text role="title">
                 Your home, in
                 <br />
@@ -87,13 +87,13 @@ export function Hero() {
                 Pick a day that works
                 <ArrowRightIcon className="ml-2" />
               </Button>
-              <div className="flex flex-col items-center gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-1">
+              <div className="flex flex-col items-center lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-1">
                 <Text role="small" className="text-center lg:text-left">
                   See your price before you book.
                 </Text>
                 <Link
                   href="/#contact"
-                  className={`inline-flex items-center gap-1 ${textRoles.controlSmall.classes} font-medium text-primary hover:underline`}
+                  className={`inline-flex min-h-11 items-center gap-1 ${textRoles.controlSmall.classes} font-medium text-primary hover:underline`}
                 >
                   Questions? Ask us below
                   <ChevronDown className="size-4" aria-hidden />
@@ -125,8 +125,8 @@ export function Hero() {
             <HeroCarousel />
 
             {/* Floating Elements */}
-            <div className="absolute top-10 -right-2 w-16 h-16 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
-            <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg animate-pulse delay-1000"></div>
+            <div className="absolute top-10 -right-2 w-16 h-16 bg-primary/20 rounded-full blur-xl motion-safe:animate-pulse"></div>
+            <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg motion-safe:animate-pulse delay-1000"></div>
           </div>
         </div>
       </Container>

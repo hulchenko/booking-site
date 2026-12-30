@@ -116,7 +116,7 @@ export function CancelBookingForm({
               variant="destructive"
               className="w-full"
             >
-              {pending ? "Cancelling..." : "Cancel booking"}
+              {pending ? "Cancelling…" : "Cancel booking"}
             </Button>
           </form>
         </div>

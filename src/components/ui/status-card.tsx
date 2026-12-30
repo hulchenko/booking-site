@@ -41,11 +41,17 @@ export function StatusCard({
 export function ContactFallback() {
   return (
     <>
-      <a href={COMPANY_SMS_HREF} className="text-primary font-semibold">
+      <a
+        href={COMPANY_SMS_HREF}
+        className="font-semibold text-accent-foreground underline underline-offset-2"
+      >
         Text us
       </a>{" "}
       or call{" "}
-      <a href={`tel:${COMPANY_PHONE}`} className="text-primary font-semibold">
+      <a
+        href={`tel:${COMPANY_PHONE}`}
+        className="whitespace-nowrap font-semibold text-accent-foreground underline underline-offset-2"
+      >
         {COMPANY_PHONE_DISPLAY}
       </a>
     </>

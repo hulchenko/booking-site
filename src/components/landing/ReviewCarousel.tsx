@@ -134,10 +134,7 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       </Carousel>
 
       {hasMultipleReviews && (
-        <div
-          className="mt-3 flex flex-wrap justify-center gap-1.5"
-          aria-label="Choose a review"
-        >
+        <div className="-mb-4 flex justify-center" aria-label="Choose a review">
           {reviews.map((review, index) => {
             const isSelected = index === selected;
 
@@ -147,12 +144,16 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
                 type="button"
                 aria-label={`Show review ${index + 1} of ${reviews.length}`}
                 aria-current={isSelected ? "true" : undefined}
-                className={cn(
-                  "h-1.5 rounded-full transition-all",
-                  isSelected ? "w-4 bg-primary" : "w-1.5 bg-border"
-                )}
+                className="flex h-11 max-w-6 min-w-0 flex-1 items-center justify-center"
                 onClick={() => api?.scrollTo(index)}
-              />
+              >
+                <span
+                  className={cn(
+                    "h-1.5 shrink-0 rounded-full transition-all",
+                    isSelected ? "w-4 bg-primary" : "w-1.5 bg-primary/30"
+                  )}
+                />
+              </button>
             );
           })}
         </div>

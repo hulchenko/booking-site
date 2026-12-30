@@ -80,7 +80,7 @@ function DayChoice({
               <>
                 <Text
                   role="badge"
-                  className="font-bold uppercase tracking-wide opacity-80"
+                  className="font-bold uppercase tracking-wide"
                 >
                   Next available day
                 </Text>
@@ -105,7 +105,7 @@ function DayChoice({
               <>
                 <Text
                   role="badge"
-                  className="flex items-center justify-center gap-1 font-bold uppercase tracking-wide opacity-80"
+                  className="flex items-center justify-center gap-1 font-bold uppercase tracking-wide"
                 >
                   <CalendarDays className="size-3.5" aria-hidden />
                   Choose a date

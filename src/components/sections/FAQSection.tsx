@@ -2,6 +2,7 @@ import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { UnderlineDecoration } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import {
   Accordion,
@@ -184,15 +185,12 @@ export function FAQSection() {
                     >
                       {faq.a}
                       {faq.link && (
-                        <>
-                          &nbsp;
-                          <Link
-                            href={faq.link.href}
-                            className="inline-block mt-4 text-primary hover:text-primary/80 underline"
-                          >
-                            {faq.link.label}
-                          </Link>
-                        </>
+                        <Link
+                          href={faq.link.href}
+                          className="mt-1 flex min-h-11 w-fit items-center text-accent-foreground underline"
+                        >
+                          {faq.link.label}
+                        </Link>
                       )}
                     </Text>
                   </AccordionContent>
@@ -210,12 +208,9 @@ export function FAQSection() {
           <p className="text-muted-foreground mb-6">
             Contact us. We usually reply within 24 hours.
           </p>
-          <Link
-            href="/#contact"
-            className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
-          >
+          <Button className="px-8" render={<Link href="/#contact" />}>
             Contact us
-          </Link>
+          </Button>
         </div>
       </Container>
     </Section>

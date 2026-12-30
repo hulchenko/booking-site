@@ -35,7 +35,7 @@ export function ServicesSection() {
                 {service.popular && (
                   <Text
                     role="badge"
-                    className="rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-primary"
+                    className="rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-accent-foreground"
                   >
                     Most popular
                   </Text>

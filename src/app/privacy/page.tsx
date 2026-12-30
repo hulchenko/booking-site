@@ -7,6 +7,7 @@ import {
   COMPANY_SMS_HREF,
 } from "@/lib/constants";
 import { LegalSection } from "@/components/LegalSection";
+import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -462,7 +463,7 @@ export default function PrivacyPage() {
                     <strong className="text-foreground">Email:</strong>{" "}
                     <a
                       href={`mailto:${COMPANY_EMAIL}`}
-                      className="text-primary hover:underline"
+                      className="text-accent-foreground hover:underline"
                     >
                       {COMPANY_EMAIL}
                     </a>
@@ -471,7 +472,7 @@ export default function PrivacyPage() {
                     <strong className="text-foreground">Phone:</strong>{" "}
                     <a
                       href={COMPANY_SMS_HREF}
-                      className="text-primary hover:underline"
+                      className="text-accent-foreground hover:underline"
                     >
                       {COMPANY_PHONE_DISPLAY}
                     </a>
@@ -504,12 +505,9 @@ export default function PrivacyPage() {
 
           {/* Back to Home */}
           <div className="text-center pt-8">
-            <Link
-              href="/"
-              className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
-            >
+            <Button className="px-8" render={<Link href="/" />}>
               Back to home
-            </Link>
+            </Button>
           </div>
         </div>
       </Container>

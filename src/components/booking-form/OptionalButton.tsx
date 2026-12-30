@@ -20,9 +20,9 @@ export function OptionalButton({
     <Button
       variant="secondary"
       onClick={onClick}
-      className="h-auto w-full justify-between gap-3 rounded-lg border-dashed px-3 py-2.5 text-left font-normal hover:bg-card hover:text-foreground hover:border-primary"
+      className="h-auto w-full justify-between gap-3 rounded-lg border-dashed px-3 py-2.5 text-left font-normal whitespace-normal hover:bg-card hover:text-foreground hover:border-primary"
     >
-      <span>
+      <span className="min-w-0">
         <Text
           role="body"
           as="span"

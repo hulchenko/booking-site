@@ -205,7 +205,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
               <a
                 href="/terms"
                 target="_blank"
-                className="text-primary underline underline-offset-2"
+                className="text-accent-foreground underline underline-offset-2"
               >
                 Terms of Service
               </a>{" "}
@@ -213,7 +213,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
               <a
                 href="/privacy"
                 target="_blank"
-                className="text-primary underline underline-offset-2"
+                className="text-accent-foreground underline underline-offset-2"
               >
                 Privacy Policy
               </a>

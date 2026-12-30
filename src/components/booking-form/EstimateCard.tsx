@@ -39,11 +39,7 @@ function Heading({
         >
           Your estimate
         </Text>
-        <Text
-          role="price"
-          aria-live="polite"
-          className="font-extrabold tracking-tight text-primary"
-        >
+        <Text role="price" aria-live="polite" className="mt-1">
           {formatCents(estimate.subtotalCents)}
           <Text
             role="small"

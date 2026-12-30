@@ -70,7 +70,7 @@ export default async function ThankYouPage({
           </span>
         </Text>
 
-        <Text role="body" className="mb-8">
+        <Text role="body" className="mt-4 mb-8">
           {firstName ? `Thanks, ${firstName}. ` : "Thanks! "}
           We usually text or call before the visit to check the details.
         </Text>

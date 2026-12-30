@@ -59,7 +59,7 @@ export function HomeSection({
           Office or post-construction?{" "}
           <Link
             href="/#contact"
-            className="text-primary underline underline-offset-2"
+            className="text-accent-foreground underline underline-offset-2"
           >
             Get a quote &rarr;
           </Link>
