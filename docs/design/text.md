@@ -17,6 +17,8 @@ Use the `Text` component from `src/components/ui/text.tsx`. Pick a role. Never p
 
 Each role starts at the phone size and grows on larger screens. Sizes use rem, so they follow the system text size.
 
+`globals.css` balances the lines of headings and prevents a single word on the last line of other text. Do not add a `<br />` to correct a line break.
+
 Use `as` to change the tag. Use `ariaRole` for an ARIA role such as `alert`. The look does not change. Use `className` for layout only (margin, width, alignment), or to change the color.
 
 **Highlight** (`src/components/ui/highlight.tsx`)

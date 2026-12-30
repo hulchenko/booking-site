@@ -35,10 +35,10 @@ export default function TermsPage() {
         </div>
 
         {/* Content */}
-        <div className="space-y-8 text-muted-foreground">
+        <div className="space-y-8 leading-relaxed text-muted-foreground">
           {/* Introduction */}
           <div>
-            <p className="leading-relaxed">
+            <p>
               By booking {COMPANY_NAME} cleaning services, you agree to these
               Terms of Service. Read them before you schedule your appointment.
             </p>

@@ -27,7 +27,7 @@ export function LegalList({
   children: ReactNode;
 }) {
   return (
-    <ul className={cn("ml-4 list-inside list-disc space-y-2", className)}>
+    <ul className={cn("list-outside list-disc space-y-2 pl-5", className)}>
       {children}
     </ul>
   );

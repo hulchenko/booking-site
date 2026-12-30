@@ -175,7 +175,7 @@ export function FAQSection() {
                   </AccordionTrigger>
                   <AccordionContent>
                     <Text
-                      role="small"
+                      role="body"
                       as="div"
                       className="pb-6 pt-2 whitespace-pre-line"
                     >

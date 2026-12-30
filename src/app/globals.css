@@ -23,6 +23,8 @@
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
+  --leading-display: 1.1;
+
   --shadow-*: initial;
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-soft: 0 10px 30px rgb(0 0 0 / 0.06);
@@ -69,7 +71,10 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-pretty text-foreground;
+  }
+  :is(h1, h2, h3, h4) {
+    @apply text-balance;
   }
   a {
     @apply underline-offset-4 transition-colors duration-300;
