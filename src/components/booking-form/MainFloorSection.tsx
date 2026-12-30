@@ -10,6 +10,7 @@ import {
 } from "@/lib/main-floor";
 import { MainFloorArea, MainFloorChoice } from "@/types/booking";
 import { Text } from "@/components/ui/text";
+import { Badge } from "@/components/ui/badge";
 
 const AREAS = Object.values(MainFloorArea).map((value) => ({
   value,
@@ -56,14 +57,7 @@ export function MainFloorSection({
           <Text role="label" as="p" aria-hidden className="font-semibold">
             Main floor
           </Text>
-          {choice === null && (
-            <Text
-              role="badge"
-              className="rounded-full bg-accent px-2 py-0.5 font-semibold text-accent-foreground"
-            >
-              Required
-            </Text>
-          )}
+          {choice === null && <Badge>Required</Badge>}
         </div>
         <ChoiceGroup
           name="mainFloorChoice"

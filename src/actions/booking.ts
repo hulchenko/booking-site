@@ -22,7 +22,7 @@ export async function submitBooking(
     bot = result.bot;
   } catch (error) {
     console.error("[Booking Action] Error creating booking:", error);
-    return { error: "We could not send your booking. Please try again." };
+    return { error: "We could not complete your booking. Please try again." };
   }
 
   if (!bot) {

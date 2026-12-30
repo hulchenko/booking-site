@@ -151,6 +151,7 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
   const day = page.locator(
     `td[data-day="${journey.date ?? openDate()}"] button`
   );
+  // At the end of a month the first open day is on the next page.
   if (!(await day.isVisible())) {
     await page.getByRole("button", { name: "Go to the Next Month" }).click();
   }
@@ -165,7 +166,7 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
 
 export async function submitBooking(page: Page) {
   await page
-    .getByRole("button", { name: /Send my booking request/ })
+    .getByRole("button", { name: "Book cleaning" })
     .filter({ visible: true })
     .first()
     .click();

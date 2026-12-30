@@ -6,6 +6,7 @@
   --color-card: #ffffff;
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
+  --color-primary-hover: #166534;
   --color-muted: #f1efe8;
   --color-muted-foreground: #57534e;
   --color-accent: #c9e2c3;
@@ -70,6 +71,9 @@
   body {
     @apply bg-background text-foreground;
   }
+  a {
+    @apply underline-offset-4 transition-colors duration-300;
+  }
   summary::-webkit-details-marker {
     display: none;
   }
@@ -100,10 +104,6 @@ body {
   body:has([data-booking-flow]:not([style*="display: none"])) > footer {
     display: none;
   }
-}
-
-a {
-  @apply underline-offset-4 decoration-transparent hover:decoration-primary transition-colors duration-300;
 }
 
 /* Enhanced focus indicators for accessibility */

@@ -10,13 +10,14 @@ import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import type { UpdateField } from "@/types/booking";
 import { Text } from "@/components/ui/text";
+import { TextLink } from "@/components/ui/text-link";
 
 const SERVICES = [
   {
     value: ServiceType.REGULAR,
     label: "Regular cleaning",
     description:
-      "Weekly, bi-weekly, monthly, maintenance, or an Airbnb turnover",
+      "Weekly, every 2 weeks, monthly, maintenance, or an Airbnb turnover",
   },
   {
     value: ServiceType.DEEP_CLEAN,
@@ -57,12 +58,9 @@ export function HomeSection({
         />
         <Text role="small" className="mt-1.5 px-0.5">
           Office or post-construction?{" "}
-          <Link
-            href="/#contact"
-            className="text-primary underline underline-offset-2"
-          >
+          <TextLink render={<Link href="/#contact" />}>
             Get a quote &rarr;
-          </Link>
+          </TextLink>
         </Text>
       </div>
 

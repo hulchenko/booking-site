@@ -135,7 +135,7 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
   if (!parsed.success) {
     return reject(
       "invalid_details",
-      "Invalid booking details.",
+      "Some booking details are missing or not valid. Please check the form and try again.",
       parsed.error.issues.map((issue) => issue.message).join("; ")
     );
   }
@@ -160,7 +160,7 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
   ) {
     return reject(
       "too_many_upcoming",
-      `You already have ${MAX_UPCOMING_BOOKINGS_PER_CUSTOMER} upcoming bookings. Please text us to book more.`
+      `You already have ${MAX_UPCOMING_BOOKINGS_PER_CUSTOMER} upcoming bookings, the most you can book online.`
     );
   }
 

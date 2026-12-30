@@ -7,6 +7,7 @@
 | `background`, `card`, `muted`      | Surfaces: page, raised panel, quiet panel       |
 | `foreground`, `muted-foreground`   | Text and secondary text                         |
 | `primary` (+ `primary-foreground`) | Brand green: buttons, links, selected state     |
+| `primary-hover`                    | Hover state of a filled green button            |
 | `accent` (+ `accent-foreground`)   | Soft sage chip, deep green text (was `*-dark`)  |
 | `tint`                             | Background of a selected choice                 |
 | `destructive` (+ `-foreground`)    | Errors and cancel actions                       |
@@ -42,18 +43,11 @@
 
 ## Spacing
 
-Defined in `src/lib/styles.ts`.
+Page width and section space come from `Container` and `Section` (`layout.md`). The rest is defined in `src/lib/styles.ts`.
 
-| Role                   | Use                                                  |
-| ---------------------- | ---------------------------------------------------- |
-| `SECTION.paddingFAQ`   | Extra top padding for the FAQ section (fixed header) |
-| `SECTION.anchorOffset` | Keeps an anchored heading clear of the fixed header  |
-| `SECTION.header`       | Wrapper of a section heading                         |
-| `SECTION.subtitle`     | Text under a section heading                         |
-| `SECTION.container`    | Page width and side padding                          |
-| `LANDING.column`       | Narrow single column of the ad landing page          |
-| `HIGHLIGHT.wrapper`    | A highlighted word                                   |
-| `HIGHLIGHT.underline`  | The underline under a highlighted word               |
+| Role             | Use                                         |
+| ---------------- | ------------------------------------------- |
+| `LANDING.column` | Narrow single column of the ad landing page |
 
 ## Breakpoints
 

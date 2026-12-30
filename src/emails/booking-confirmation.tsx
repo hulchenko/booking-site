@@ -20,9 +20,9 @@ export default function BookingConfirmationEmail({
 
   return (
     <EmailShell
-      preview={`Your CozyFresh cleaning request for ${bookingDate} is in`}
-      heading={`We got your request, ${firstName(booking.customer_name)}`}
-      subheading="Thanks for choosing CozyFresh. Here is a summary of what you asked for."
+      preview={`Your CozyFresh cleaning is booked for ${bookingDate}`}
+      heading={`You're booked, ${firstName(booking.customer_name)}`}
+      subheading="Thanks for choosing CozyFresh. We usually text or call before the visit to check the details below."
     >
       <EmailBookingSummary
         groups={[groups.visit, groups.cleaning, groups.instructions]}

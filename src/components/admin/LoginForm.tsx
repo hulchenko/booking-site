@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { loginAdmin } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 export function LoginForm() {
   const [state, formAction, pending] = useActionState(loginAdmin, {});
@@ -13,9 +13,7 @@ export function LoginForm() {
     <>
       {!pending && state.error && (
         <div className="bg-destructive-tint border border-destructive/30 rounded-lg p-3 mb-6">
-          <Text role="small" className="text-destructive">
-            {state.error}
-          </Text>
+          <FormError>{state.error}</FormError>
         </div>
       )}
 

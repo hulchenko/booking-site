@@ -50,9 +50,10 @@ export function ModalDialog({
           </div>
           <Button
             variant="quiet"
+            size="icon"
             aria-label="Close"
             onClick={onClose}
-            className="w-11 shrink-0 rounded-full bg-muted px-0"
+            className="shrink-0 rounded-full bg-muted"
           >
             <X aria-hidden />
           </Button>

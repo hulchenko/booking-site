@@ -5,6 +5,7 @@ import { BusyDayForm } from "@/components/admin/BusyDayForm";
 import { formatDate } from "@/lib/business-calendar";
 import type { ManualDayBlock } from "@/types/database";
 import { Text } from "@/components/ui/text";
+import { Card } from "@/components/ui/card";
 
 interface BlockedDaysProps {
   /** YYYY-MM-DD dates with an active website booking. */
@@ -14,7 +15,7 @@ interface BlockedDaysProps {
 
 export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
   return (
-    <div className="bg-muted border border-border rounded-lg p-4 sm:p-6 space-y-6">
+    <Card surface="quiet" className="space-y-6 p-4 sm:p-6">
       <div className="flex items-center gap-2 text-foreground">
         <Ban className="w-5 h-5 text-highlight shrink-0" />
         <Text role="subheading" as="h2" className="text-inherit">
@@ -58,6 +59,6 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
           ))}
         </ul>
       )}
-    </div>
+    </Card>
   );
 }

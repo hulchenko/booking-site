@@ -125,8 +125,8 @@ describe("ExtrasDialog", () => {
 
   it.each([
     ["Interior windows", "windows", 50],
-    ["Blinds/Curtains", "blindsWindows", 50],
-    ["Bedsheet Changes", "bedsheetChanges", 20],
+    ["Blinds or curtains (per window)", "blindsWindows", 50],
+    ["Bedsheet changes", "bedsheetChanges", 20],
     ["Staircases", "staircases", 10],
   ] as const)("counts %s up to its limit", async (label, key, max) => {
     render(<ExtrasHarness start={{ [key]: max - 1 }} />);

@@ -29,7 +29,7 @@ export function Header() {
             </Text>
           </Link>
 
-          <nav aria-label="Main" className="flex items-center gap-2">
+          <nav aria-label="Main" className="flex items-center xs:gap-2">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               const isBookCTA = item.href === "/book-service";

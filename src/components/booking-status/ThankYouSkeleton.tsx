@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Card } from "@/components/ui/card";
 
 export function ThankYouSkeleton() {
   return (
@@ -16,7 +17,7 @@ export function ThankYouSkeleton() {
         <Skeleton className="mb-3 h-5 w-72 max-w-full sm:mb-8 sm:h-6" />
         <Skeleton className="mb-7 h-5 w-40 sm:hidden" />
 
-        <div className="mb-8 w-full rounded-2xl border border-border bg-card p-5">
+        <Card surface="large" className="mb-8 w-full p-5">
           <div className="divide-y divide-border">
             {[0, 1, 2, 3].map((row) => (
               <div key={row} className="flex justify-between gap-4 py-2.5">
@@ -26,7 +27,7 @@ export function ThankYouSkeleton() {
             ))}
           </div>
           <Skeleton className="mt-3 h-8 w-full sm:h-4 sm:w-2/3" />
-        </div>
+        </Card>
 
         <div className="mb-8 w-full">
           <Skeleton className="mb-4 h-6 w-40" />

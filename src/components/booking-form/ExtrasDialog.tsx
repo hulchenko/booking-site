@@ -19,6 +19,7 @@ import { Counter } from "@/components/booking-form/Counter";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 interface ExtrasDialogProps {
   open: boolean;
@@ -185,13 +186,13 @@ export function ExtrasDialog({
           max={50}
         />
         <Counter
-          label="Blinds/Curtains"
+          label="Blinds or curtains (per window)"
           value={formData.blindsWindows}
           onChange={(value) => updateField("blindsWindows", value)}
           max={50}
         />
         <Counter
-          label="Bedsheet Changes"
+          label="Bedsheet changes"
           value={formData.bedsheetChanges}
           onChange={(value) => updateField("bedsheetChanges", value)}
           max={20}
@@ -254,14 +255,7 @@ export function ExtrasDialog({
               format={formatDuration}
             />
             {problem?.field === "customServiceMinutes" && (
-              <Text
-                role="small"
-                className="text-destructive"
-                ariaRole="alert"
-                data-invalid="true"
-              >
-                {problem.message}
-              </Text>
+              <FormError data-invalid="true">{problem.message}</FormError>
             )}
           </div>
         ) : (

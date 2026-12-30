@@ -58,7 +58,7 @@ describe("CancelBookingForm", () => {
       screen.getByRole("link", { name: "Book again" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Back to Home" })
+      screen.getByRole("link", { name: "Back to home" })
     ).toBeInTheDocument();
   });
 
@@ -86,7 +86,21 @@ describe("CancelBookingForm", () => {
       screen.getByRole("button", { name: "Cancel booking" })
     );
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Couldn't cancel"
+      "We couldn't cancel your booking. Please try again."
     );
+  });
+
+  it("does not ask for a retry when the booking is already cancelled", async () => {
+    cancelBookingByToken.mockResolvedValue({
+      status: "error",
+      reason: "already_cancelled",
+    });
+    view();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Cancel booking" })
+    );
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("This booking is already cancelled.");
+    expect(alert).not.toHaveTextContent(/try again/i);
   });
 });

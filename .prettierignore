@@ -9,5 +9,8 @@ public
 mockups
 copy-preview
 .claude
+.cursor/skills/impeccable
+.cursor/agents/impeccable-*
+.impeccable
 tsconfig.tsbuildinfo
 next-env.d.ts

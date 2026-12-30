@@ -4,7 +4,11 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ContactFallback, StatusCard } from "@/components/ui/status-card";
+import {
+  ContactFallback,
+  StatusCard,
+  StatusShell,
+} from "@/components/ui/status-card";
 import { formatDate } from "@/lib/business-calendar";
 import { formatCents } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
@@ -13,6 +17,7 @@ import {
   type CancelBookingState,
 } from "@/actions/cancel-booking";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 interface CancelBookingFormProps {
   token: string;
@@ -47,7 +52,7 @@ export function CancelBookingForm({
           <>
             <Button render={<Link href="/book-service" />}>Book again</Button>
             <Button variant="secondary" render={<Link href="/" />}>
-              Back to Home
+              Back to home
             </Button>
           </>
         }
@@ -58,66 +63,67 @@ export function CancelBookingForm({
   }
 
   return (
-    <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
-      <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8">
-        <Text role="subheading" as="h1" className="mb-1 text-center">
-          Cancel this booking?
+    <StatusShell>
+      <Text role="subheading" as="h1" className="mb-1 text-center">
+        Cancel this booking?
+      </Text>
+      <Text role="small" className="text-center mb-6">
+        {bookingDate} · {booking.address} · {formatCents(booking.estimateCents)}{" "}
+        + GST
+      </Text>
+
+      <Text role="small" className="bg-muted rounded-lg p-3 mb-6">
+        Need a different day instead? <ContactFallback /> and we&apos;ll move
+        it. Cancelling can&apos;t be undone.
+      </Text>
+
+      {late && (
+        <Text
+          role="small"
+          className="bg-muted rounded-lg p-3 text-foreground mb-6"
+          ariaRole="note"
+        >
+          Your cleaning is less than 24 hours away, so cancelling now may cost
+          the {PRICING_DISPLAY.minimumHours}-hour minimum,{" "}
+          {PRICING_DISPLAY.minimumCharge}.
         </Text>
-        <Text role="small" className="text-center mb-6">
-          {bookingDate} · {booking.address} ·{" "}
-          {formatCents(booking.estimateCents)} + GST
-        </Text>
+      )}
 
-        <Text role="small" className="bg-muted rounded-lg p-3 mb-6">
-          Need a different day instead? <ContactFallback /> and we&apos;ll move
-          it. Cancelling can&apos;t be undone.
-        </Text>
+      {!pending && state.status === "error" && (
+        <FormError className="mb-4">
+          {state.reason === "too_late" ? (
+            <>
+              It&apos;s too late to cancel online. <ContactFallback />.
+            </>
+          ) : state.reason === "already_cancelled" ? (
+            "This booking is already cancelled. Nothing more to do."
+          ) : (
+            <>
+              We couldn&apos;t cancel your booking. Please try again.{" "}
+              <ContactFallback /> if it keeps happening.
+            </>
+          )}
+        </FormError>
+      )}
 
-        {late && (
-          <Text
-            role="small"
-            className="bg-muted rounded-lg p-3 text-foreground mb-6"
-            ariaRole="note"
-          >
-            Your cleaning is less than 24 hours away, so cancelling now may
-            incur the {PRICING_DISPLAY.minimumHours}-hour minimum charge (
-            {PRICING_DISPLAY.minimumCharge}).
-          </Text>
-        )}
-
-        {!pending && state.status === "error" && (
-          <Text role="small" className="text-destructive mb-4" ariaRole="alert">
-            {state.reason === "too_late" ? (
-              <>
-                It&apos;s too late to cancel online. <ContactFallback />.
-              </>
-            ) : (
-              <>
-                Couldn&apos;t cancel. Please try again, or <ContactFallback />.
-              </>
-            )}
-          </Text>
-        )}
-
-        <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
+        <Button
+          className="w-full"
+          render={<Link href={`/thank-you/${token}`} />}
+        >
+          Keep my booking
+        </Button>
+        <form action={cancelAction}>
           <Button
+            type="submit"
+            loading={pending}
+            variant="destructive"
             className="w-full"
-            render={<Link href={`/thank-you/${token}`} />}
           >
-            Keep my booking
+            {pending ? "Cancelling…" : "Cancel booking"}
           </Button>
-          <form action={cancelAction}>
-            <Button
-              type="submit"
-              loading={pending}
-              variant="destructive"
-              className="w-full"
-            >
-              {pending ? "Cancelling..." : "Cancel booking"}
-            </Button>
-          </form>
-        </div>
+        </form>
       </div>
-    </section>
+    </StatusShell>
   );
 }

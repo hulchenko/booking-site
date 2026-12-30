@@ -44,3 +44,24 @@ A `<section>` with vertical padding. It passes `id` and `aria-*` through.
   </Container>
 </Section>
 ```
+
+**Card** (`src/components/ui/card.tsx`)
+
+A bordered surface. Add the padding with `className`. Use `as` to change the tag.
+
+| Surface   | Look                      | Use for                                  |
+| --------- | ------------------------- | ---------------------------------------- |
+| `default` | White, `rounded-xl`       | Small cards, such as a review in a slide |
+| `large`   | White, `rounded-2xl`      | Main cards: estimate, booking summary    |
+| `quiet`   | Warm sand, `rounded-lg`   | Admin panels                             |
+| `tinted`  | Pale green, `rounded-2xl` | Contact panels at the end of a page      |
+
+```tsx
+<Card surface="large" className="p-5">
+  ...
+</Card>
+```
+
+**StatusShell** (`src/components/ui/status-card.tsx`)
+
+One centered large card that fills the screen. `StatusCard` uses it for messages. Use it directly for a form or a loading state.

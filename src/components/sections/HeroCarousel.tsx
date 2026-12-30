@@ -236,7 +236,7 @@ export function HeroCarousel() {
       </div>
 
       {/* Dots */}
-      <div className="relative -mt-4 hidden justify-center gap-2 sm:flex">
+      <div className="relative -mt-8 hidden justify-center sm:flex">
         {SLIDES.map((slide, index) => (
           <button
             key={slide.src}
@@ -244,13 +244,17 @@ export function HeroCarousel() {
             onClick={() => emblaApi?.scrollTo(index)}
             aria-label={`Show photo ${index + 1}`}
             aria-current={index === selectedIndex ? "true" : undefined}
-            className={cn(
-              "h-2 rounded-full transition-all",
-              index === selectedIndex
-                ? "w-6 bg-primary"
-                : "w-2 bg-primary/30 hover:bg-primary/50"
-            )}
-          />
+            className="group/dot flex h-11 min-w-6 items-center justify-center px-1"
+          >
+            <span
+              className={cn(
+                "h-2 rounded-full transition-all",
+                index === selectedIndex
+                  ? "w-6 bg-primary"
+                  : "w-2 bg-primary/30 group-hover/dot:bg-primary/50"
+              )}
+            />
+          </button>
         ))}
       </div>
     </div>

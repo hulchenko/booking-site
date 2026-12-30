@@ -1,10 +1,9 @@
-import { CheckIcon, UnderlineDecoration } from "@/components/icons";
+import { CheckIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/business-calendar";
 import { describeBooking } from "@/lib/booking-presentation";
 import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
 import { Text } from "@/components/ui/text";
 import Link from "next/link";
@@ -12,6 +11,8 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { CircleSlash } from "lucide-react";
 import { StatusCard } from "@/components/ui/status-card";
+import { Highlight } from "@/components/ui/highlight";
+import { Card } from "@/components/ui/card";
 
 export default async function ThankYouPage({
   params,
@@ -63,19 +64,15 @@ export default async function ThankYouPage({
         </div>
 
         <Text role="heading" as="h1">
-          Request{" "}
-          <span className={HIGHLIGHT.wrapper}>
-            received
-            <UnderlineDecoration className={HIGHLIGHT.underline} />
-          </span>
+          You&apos;re <Highlight>booked</Highlight>
         </Text>
 
-        <Text role="body" className="mb-8">
+        <Text role="body" className="mt-4 mb-8">
           {firstName ? `Thanks, ${firstName}. ` : "Thanks! "}
-          We&apos;ll confirm your time within 24 hours.
+          We usually text or call before the visit to check the details.
         </Text>
 
-        <div className="bg-card border border-border rounded-2xl p-5 mb-8 text-left">
+        <Card surface="large" className="mb-8 p-5 text-left">
           <dl className="divide-y divide-border">
             {summary.map(({ label, value }) => (
               <Text
@@ -100,7 +97,7 @@ export default async function ThankYouPage({
               We&apos;ll be in touch shortly by phone or text.
             </Text>
           )}
-        </div>
+        </Card>
 
         <div className="space-y-4">
           <Button size="lg" render={<Link href="/" />}>
