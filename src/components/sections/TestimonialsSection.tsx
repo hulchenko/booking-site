@@ -26,7 +26,9 @@ export function TestimonialsSection() {
           >
             Kind <Highlight>words</Highlight>
           </Text>
-          <SectionSubtitle>Reviews from our customers</SectionSubtitle>
+          <SectionSubtitle>
+            Reviews from our customers on Google and Instagram
+          </SectionSubtitle>
         </div>
         <ReviewList
           reviews={reviewsData.reviews}

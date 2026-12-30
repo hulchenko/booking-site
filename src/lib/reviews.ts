@@ -20,6 +20,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Katrin",
@@ -64,6 +65,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-08T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Sofya C.",
@@ -72,6 +74,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Natalia G.",
@@ -80,6 +83,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Tatiana T.",
@@ -88,6 +92,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Ian D.",
@@ -96,6 +101,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Marina I.",
@@ -104,6 +110,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Panda Cars",
@@ -112,6 +119,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Viktor K.",
@@ -120,6 +128,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Mc Incorperated",
@@ -128,6 +137,7 @@ export const reviews: ReviewsSummary = {
       date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
     {
       author: "Yevgen G.",
@@ -136,6 +146,7 @@ export const reviews: ReviewsSummary = {
       date: "2024-12-25T00:00:00Z",
       verified: false,
       profilePhoto: null,
+      source: "google",
     },
   ],
 };
