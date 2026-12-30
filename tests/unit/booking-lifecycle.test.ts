@@ -95,7 +95,7 @@ describe("book", () => {
       makeSubmission({ website: "http://spam.example" }) as never
     );
 
-    expect(result.success).toBe(true);
+    expect(result).toMatchObject({ success: true, bot: true });
     expect(store.countUpcomingBookings).not.toHaveBeenCalled();
     expect(store.createBooking).not.toHaveBeenCalled();
     expect(mail.sendBookingConfirmation).not.toHaveBeenCalled();
@@ -113,7 +113,8 @@ describe("book", () => {
     expect(result).toMatchObject({
       success: false,
       reason: "invalid_details",
-      error: "Invalid booking details.",
+      error:
+        "Some booking details are missing or not valid. Please check the form and try again.",
     });
     expect(result.success === false && result.details).toBeTruthy();
     expect(store.createBooking).not.toHaveBeenCalled();

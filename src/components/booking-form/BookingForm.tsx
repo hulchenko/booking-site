@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type ReactNode,
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,10 @@ import { fromDateString, toDateString } from "@/lib/business-calendar";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { estimate } from "@/lib/estimate";
 import { trackLead } from "@/lib/meta-pixel";
+import { Container } from "@/components/ui/container";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
+import { TextLink } from "@/components/ui/text-link";
 
 type Dialog = "extras" | "notes" | null;
 
@@ -60,15 +64,44 @@ export function BookingForm(props: BookingFormProps) {
   return <BookingFormFields key={visit} {...props} />;
 }
 
+/** One step of the form. The space between steps is larger than the space inside. */
+function FormStep({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="space-y-3">
+      <Text role="subheading" as="h2" id={id}>
+        {title}
+      </Text>
+      {children}
+    </section>
+  );
+}
+
 function BookingFormFields({ availability }: BookingFormProps) {
   const { formData, errors, updateField, clearErrors, validate } =
     useBookingForm();
   const router = useRouter();
   const [submitting, startSubmit] = useTransition();
-  const [submitError, setSubmitError] = useState<string>();
+  const [submitError, setSubmitError] = useState<{ message: string }>();
+  const submitErrorRef = useRef<HTMLDivElement>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [dayMode, setDayMode] = useState<DayMode | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+
+  // The phone button is fixed, so the customer can be far from the message.
+  // Each failure is a new object, so the same message moves the focus again.
+  useEffect(() => {
+    if (!submitError) return;
+    submitErrorRef.current?.focus({ preventScroll: true });
+    submitErrorRef.current?.scrollIntoView({ block: "center" });
+  }, [submitError]);
 
   const changeDayMode = (mode: DayMode) => {
     setDayMode(mode);
@@ -80,11 +113,14 @@ function BookingFormFields({ availability }: BookingFormProps) {
   const handleSubmit = () =>
     startSubmit(async () => {
       // "Next available" is a real date, so it travels like a picked one.
-      const { nextAvailable } = await availability;
+      // When the days did not load there is no day to send.
+      const days = await availability;
+      const nextAvailable = days.failed ? null : days.nextAvailable;
+      const pickedDate = days.failed ? null : formData.selectedDate;
       const selectedDate =
         dayModeFor(dayMode, nextAvailable) === "next" && nextAvailable
           ? fromDateString(nextAvailable)
-          : formData.selectedDate;
+          : pickedDate;
       // Agreeing to the terms is the consent line under the button.
       const submission = { ...formData, selectedDate, termsAccepted: true };
       const found = validate(submission);
@@ -109,15 +145,17 @@ function BookingFormFields({ availability }: BookingFormProps) {
           selectedDate: toDateString(date),
         });
         if ("error" in result) {
-          setSubmitError(result.error);
+          setSubmitError({ message: result.error });
           return;
         }
         setRedirecting(true);
-        trackLead(result.token);
+        if (!submission.website?.trim()) trackLead(result.token);
         router.push(`/thank-you/${result.token}`);
       } catch (error) {
         console.error("[Booking Form] Error:", error);
-        setSubmitError("We could not send your booking. Please try again.");
+        setSubmitError({
+          message: "We could not complete your booking. Please try again.",
+        });
       }
     });
 
@@ -128,16 +166,14 @@ function BookingFormFields({ availability }: BookingFormProps) {
     <Button
       onClick={handleSubmit}
       loading={busy}
-      aria-label="Send my booking request"
-      className="flex-1 xl:flex-none xl:px-8"
+      className="flex-1 xl:min-h-14 xl:w-full"
     >
       {busy ? (
-        "Sending..."
+        "Booking…"
       ) : (
         <>
-          <span className="xs:hidden">Send request</span>
-          <span className="hidden xs:inline">Send my booking request</span>
-          <ArrowRight className="hidden size-5 xs:block" />
+          Book cleaning
+          <ArrowRight aria-hidden className="hidden size-5 xs:block" />
         </>
       )}
     </Button>
@@ -146,92 +182,87 @@ function BookingFormFields({ availability }: BookingFormProps) {
   return (
     <div
       data-booking-flow
-      className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
+      className="min-h-dvh bg-muted pb-28 pt-24 lg:pt-28 xl:pb-12"
     >
-      <div className="mx-auto max-w-2xl xl:max-w-6xl">
+      <Container className="max-w-3xl xl:max-w-7xl">
         <h1 className="sr-only">Book your cleaning</h1>
 
-        <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
-          <div className="min-w-0 space-y-3 xl:flex-1">
-            <Text role="subheading" as="h2">
-              Tell us about your home
-            </Text>
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-start xl:gap-12">
+          <div className="min-w-0 space-y-10 xl:flex-1">
+            <FormStep id="home-step" title="Tell us about your home">
+              <HomeSection
+                formData={formData}
+                errors={errors}
+                updateField={updateField}
+                extrasCount={countExtras(formData)}
+                onOpenExtras={() => setDialog("extras")}
+              />
+            </FormStep>
 
-            <HomeSection
-              formData={formData}
-              errors={errors}
-              updateField={updateField}
-              extrasCount={countExtras(formData)}
-              onOpenExtras={() => setDialog("extras")}
-            />
+            <FormStep id="day-step" title="Pick your day">
+              <DaySection
+                mode={dayMode}
+                onModeChange={changeDayMode}
+                availability={availability}
+                selectedDate={formData.selectedDate}
+                onSelectDate={(date) => updateField("selectedDate", date)}
+                error={errors.selectedDate}
+                startHour={formData.startHour}
+                onStartHourChange={(hour) => updateField("startHour", hour)}
+              />
 
-            <DaySection
-              mode={dayMode}
-              onModeChange={changeDayMode}
-              availability={availability}
-              selectedDate={formData.selectedDate}
-              onSelectDate={(date) => updateField("selectedDate", date)}
-              error={errors.selectedDate}
-              startHour={formData.startHour}
-              onStartHourChange={(hour) => updateField("startHour", hour)}
-            />
+              <RepeatSection
+                frequency={formData.frequency}
+                onChange={(value) => updateField("frequency", value)}
+              />
+            </FormStep>
 
-            <RepeatSection
-              frequency={formData.frequency}
-              onChange={(value) => updateField("frequency", value)}
-            />
+            <FormStep id="contact-step" title="Your details">
+              <ContactSection
+                formData={formData}
+                errors={errors}
+                updateField={updateField}
+              />
 
-            <hr className="border-border" />
+              <OptionalButton
+                title="Anything we should know?"
+                hint="Parking, access, allergies"
+                count={countNotes(formData)}
+                onClick={() => setDialog("notes")}
+              />
+            </FormStep>
 
-            <ContactSection
-              formData={formData}
-              errors={errors}
-              updateField={updateField}
-            />
+            <div className="space-y-3">
+              {submitError && (
+                <div ref={submitErrorRef} tabIndex={-1}>
+                  <FormError>
+                    {submitError.message} <ContactFallback /> if you need help.
+                  </FormError>
+                </div>
+              )}
 
-            <OptionalButton
-              title="Anything we should know?"
-              hint="Parking, access, allergies"
-              count={countNotes(formData)}
-              onClick={() => setDialog("notes")}
-            />
+              <div className="hidden xl:block">{sendButton}</div>
 
-            {submitError && (
-              <Text role="small" className="text-destructive" ariaRole="alert">
-                {submitError} <ContactFallback /> to book directly.
+              <Text role="small" className="text-center">
+                By booking, you agree to our{" "}
+                <TextLink href="/terms" target="_blank">
+                  Terms of Service
+                </TextLink>{" "}
+                and{" "}
+                <TextLink href="/privacy" target="_blank">
+                  Privacy Policy
+                </TextLink>
+                .
               </Text>
-            )}
-
-            <Text role="small" className="pt-1 text-center">
-              By sending, you agree to our{" "}
-              <a
-                href="/terms"
-                target="_blank"
-                className="text-primary underline underline-offset-2"
-              >
-                Terms of Service
-              </a>{" "}
-              and{" "}
-              <a
-                href="/privacy"
-                target="_blank"
-                className="text-primary underline underline-offset-2"
-              >
-                Privacy Policy
-              </a>
-              .
-            </Text>
-
-            <div className="hidden justify-end border-t border-border pt-5 xl:flex">
-              {sendButton}
             </div>
           </div>
 
-          <div className="hidden xl:block xl:w-85 xl:shrink-0">
+          {/* As tall as the form, so the sticky card has space to move. */}
+          <div className="hidden xl:block xl:w-85 xl:shrink-0 xl:self-stretch">
             <EstimateCard estimate={currentEstimate} details={formData} />
           </div>
         </div>
-      </div>
+      </Container>
 
       <EstimateBar estimate={currentEstimate} details={formData}>
         {sendButton}

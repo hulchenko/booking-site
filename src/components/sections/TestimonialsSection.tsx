@@ -1,4 +1,3 @@
-import { UnderlineDecoration } from "@/components/icons";
 import { StarRating } from "@/components/StarRating";
 import {
   getInitials,
@@ -6,35 +5,26 @@ import {
   reviews as reviewsData,
 } from "@/lib/reviews";
 import { Pill } from "@/components/ui/pill";
-import { Text, textRoles } from "@/components/ui/text";
-import { HIGHLIGHT } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
-import { Section, SectionSubtitle } from "@/components/ui/section";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
+import { Card } from "@/components/ui/card";
 
-const MOBILE_PREVIEW_COUNT = 2;
-const DESKTOP_PREVIEW_COUNT = 6;
+// One row on a desktop, two reviews on smaller screens.
+const PREVIEW_COUNT = 2;
+const DESKTOP_PREVIEW_COUNT = 3;
 
 export function TestimonialsSection() {
   const { reviews } = reviewsData;
-  const hasMoreOnMobile = reviews.length > MOBILE_PREVIEW_COUNT;
-  const hasMoreOnDesktop = reviews.length > DESKTOP_PREVIEW_COUNT;
 
   return (
     <Section spacing="compact" aria-labelledby="testimonials-heading">
       <Container>
-        <div className="mb-6 text-center sm:mb-10">
-          <Text role="heading" id="testimonials-heading">
-            Kind{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              words
-              <UnderlineDecoration className={HIGHLIGHT.underline} />
-            </span>
-          </Text>
-          <SectionSubtitle>
-            Every review here is from someone whose home we cleaned.
-          </SectionSubtitle>
-        </div>
+        <SectionHeader id="testimonials-heading">
+          Kind <Highlight>words</Highlight>
+        </SectionHeader>
 
         {/* "Show more" is a CSS-only checkbox toggle, so this stays a server component. */}
         <div className="group/reviews">
@@ -46,21 +36,23 @@ export function TestimonialsSection() {
 
           <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review, index) => (
-              <figure
+              <Card
+                as="figure"
+                surface="large"
                 key={`${review.author}-${review.date}`}
                 className={cn(
-                  "rounded-2xl border border-border bg-card p-4 sm:p-6",
-                  index >= MOBILE_PREVIEW_COUNT &&
-                    "max-md:hidden max-md:group-has-checked/reviews:block",
+                  "p-4 sm:p-6",
+                  index >= PREVIEW_COUNT &&
+                    "max-lg:hidden max-lg:group-has-checked/reviews:block",
                   index >= DESKTOP_PREVIEW_COUNT &&
-                    "md:hidden md:group-has-checked/reviews:block"
+                    "lg:hidden lg:group-has-checked/reviews:block"
                 )}
               >
                 <StarRating rating={review.rating} />
                 <Text
-                  role="small"
+                  role="body"
                   as="blockquote"
-                  className="my-3 leading-relaxed text-foreground"
+                  className="my-3 text-foreground"
                 >
                   {review.text}
                 </Text>
@@ -84,31 +76,24 @@ export function TestimonialsSection() {
                     </Text>
                   </span>
                 </figcaption>
-              </figure>
+              </Card>
             ))}
           </div>
 
-          {hasMoreOnMobile && (
-            <div
-              className={cn(
-                "mt-4 flex justify-center sm:mt-8",
-                !hasMoreOnDesktop && "md:hidden"
-              )}
+          <div className="mt-4 flex justify-center sm:mt-8">
+            <Pill
+              render={<label htmlFor="reviews-expanded" />}
+              tone="outline"
+              className="cursor-pointer px-6 group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
             >
-              <Pill
-                render={<label htmlFor="reviews-expanded" />}
-                tone="outline"
-                className="cursor-pointer px-6 group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
-              >
-                <span className="group-has-checked/reviews:hidden">
-                  Show more reviews
-                </span>
-                <span className="hidden group-has-checked/reviews:inline">
-                  Show fewer reviews
-                </span>
-              </Pill>
-            </div>
-          )}
+              <span className="group-has-checked/reviews:hidden">
+                Show more reviews
+              </span>
+              <span className="hidden group-has-checked/reviews:inline">
+                Show fewer reviews
+              </span>
+            </Pill>
+          </div>
         </div>
       </Container>
     </Section>

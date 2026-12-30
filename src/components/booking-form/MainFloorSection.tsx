@@ -9,7 +9,8 @@ import {
   type MainFloorState,
 } from "@/lib/main-floor";
 import { MainFloorArea, MainFloorChoice } from "@/types/booking";
-import { Text } from "@/components/ui/text";
+import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
+import { Badge } from "@/components/ui/badge";
 
 const AREAS = Object.values(MainFloorArea).map((value) => ({
   value,
@@ -28,12 +29,10 @@ const CHOICES = [
   {
     value: MainFloorChoice.PICK,
     label: "Pick areas",
-    description: "Only the areas you need",
   },
   {
     value: MainFloorChoice.SKIP,
     label: "Skip main floor",
-    description: "Not included in this visit",
   },
 ];
 
@@ -51,19 +50,12 @@ export function MainFloorSection({
 }: MainFloorSectionProps) {
   return (
     <div>
-      <div className="space-y-2 rounded-lg border border-border bg-card p-3">
+      <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <Text role="label" as="p" aria-hidden className="font-semibold">
+          <FieldGroupTitle as="p" className="mb-0" aria-hidden>
             Main floor
-          </Text>
-          {choice === null && (
-            <Text
-              role="badge"
-              className="rounded-full bg-accent px-2 py-0.5 font-semibold text-accent-foreground"
-            >
-              Required
-            </Text>
-          )}
+          </FieldGroupTitle>
+          {choice === null && <Badge>Required</Badge>}
         </div>
         <ChoiceGroup
           name="mainFloorChoice"

@@ -8,7 +8,7 @@ const sectionVariants = cva("", {
     spacing: {
       default: "pt-12 pb-8 sm:pt-24 sm:pb-16",
       compact: "py-8 sm:py-12",
-      belowHeader: "pt-40 pb-16",
+      belowHeader: "pt-28 pb-12 sm:pt-40 sm:pb-16",
     },
     anchor: {
       true: "scroll-mt-8 sm:scroll-mt-0",
@@ -40,7 +40,7 @@ export function SectionSubtitle({
     <Text
       {...props}
       role="body"
-      className={cn("mx-auto mt-2 max-w-2xl sm:mt-4", className)}
+      className={cn("mx-auto mt-2 max-w-2xl text-balance sm:mt-4", className)}
     />
   );
 }
@@ -53,15 +53,15 @@ export function SectionHeader({
 }: {
   id: string;
   as?: "h1" | "h2";
-  subtitle: ReactNode;
+  subtitle?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="mb-8 text-center sm:mb-16">
+    <div className="mb-6 text-center sm:mb-10">
       <Text role="heading" as={as} id={id}>
         {children}
       </Text>
-      <SectionSubtitle>{subtitle}</SectionSubtitle>
+      {subtitle && <SectionSubtitle>{subtitle}</SectionSubtitle>}
     </div>
   );
 }

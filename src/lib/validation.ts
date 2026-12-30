@@ -31,7 +31,7 @@ export const contactSchema = z.object({
     .string()
     .min(2, "Name must be at least 2 characters")
     .max(LIMITS.name, `Name must be at most ${LIMITS.name} characters`),
-  email: emailField("Invalid email address"),
+  email: emailField("Please enter a valid email address"),
   phone: z
     .string()
     .trim()

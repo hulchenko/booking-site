@@ -38,7 +38,7 @@ export function Counter({
         <Text
           role="body"
           as="span"
-          className="min-w-0 font-medium leading-tight text-foreground"
+          className="min-w-0 text-balance font-medium leading-tight text-foreground"
         >
           {label}
         </Text>
@@ -55,7 +55,7 @@ export function Counter({
           aria-label={label ? `${label} count` : undefined}
           className={cn(
             textRoles.controlLarge.classes,
-            "text-center font-semibold text-foreground",
+            "text-center font-semibold tabular-nums text-foreground",
             format ? "min-w-24" : "min-w-7"
           )}
         >
@@ -84,12 +84,7 @@ function StepButton({
   onClick: () => void;
 }) {
   return (
-    <Button
-      variant="secondary"
-      aria-label={label}
-      className="w-11 px-0"
-      {...props}
-    >
+    <Button variant="secondary" size="icon" aria-label={label} {...props}>
       {children}
     </Button>
   );

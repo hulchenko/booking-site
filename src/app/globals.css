@@ -6,6 +6,7 @@
   --color-card: #ffffff;
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
+  --color-primary-hover: #166534;
   --color-muted: #f1efe8;
   --color-muted-foreground: #57534e;
   --color-accent: #c9e2c3;
@@ -21,6 +22,8 @@
   --color-ring: #15803d;
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --leading-display: 1.1;
 
   --shadow-*: initial;
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -68,7 +71,13 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-pretty text-foreground;
+  }
+  :is(h1, h2, h3, h4) {
+    @apply text-balance;
+  }
+  a {
+    @apply underline-offset-4 transition-colors duration-300;
   }
   summary::-webkit-details-marker {
     display: none;
@@ -100,10 +109,6 @@ body {
   body:has([data-booking-flow]:not([style*="display: none"])) > footer {
     display: none;
   }
-}
-
-a {
-  @apply underline-offset-4 decoration-transparent hover:decoration-primary transition-colors duration-300;
 }
 
 /* Enhanced focus indicators for accessibility */

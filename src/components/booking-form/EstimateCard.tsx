@@ -11,11 +11,13 @@ import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import type { BookingDetails } from "@/types/booking";
-import { Text, textRoles } from "@/components/ui/text";
+import { Text } from "@/components/ui/text";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Container } from "@/components/ui/container";
 
 const TRUST_POINTS = [
   "No deposit, pay after the clean",
-  "Missed something? We come back",
   "Free rescheduling with 24 hours notice",
 ];
 
@@ -33,18 +35,10 @@ function Heading({
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        <Text
-          role="badge"
-          as="p"
-          className="font-semibold uppercase tracking-wide text-muted-foreground"
-        >
+        <Text role="groupTitle" as="p">
           Your estimate
         </Text>
-        <Text
-          role="price"
-          aria-live="polite"
-          className="font-extrabold tracking-tight text-primary"
-        >
+        <Text role="price" aria-live="polite" className="mt-1">
           {formatCents(estimate.subtotalCents)}
           <Text
             role="small"
@@ -64,9 +58,10 @@ function Heading({
       {onClose && (
         <Button
           variant="secondary"
+          size="icon"
           aria-label="Close"
           onClick={onClose}
-          className="w-11 shrink-0 rounded-full px-0"
+          className="shrink-0 rounded-full"
         >
           <X aria-hidden />
         </Button>
@@ -75,20 +70,13 @@ function Heading({
   );
 }
 
-function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
+function Chips({ items, tone }: { items: string[]; tone: "muted" | "accent" }) {
   return (
     <>
       {items.map((item) => (
-        <li
-          key={item}
-          className={
-            tone === "extra"
-              ? `rounded-full bg-accent px-3 py-1 ${textRoles.controlSmall.classes} font-semibold text-accent-foreground`
-              : `rounded-full bg-muted px-3 py-1 ${textRoles.controlSmall.classes} font-semibold text-foreground`
-          }
-        >
+        <Badge key={item} as="li" size="lg" tone={tone}>
           {item}
-        </li>
+        </Badge>
       ))}
     </>
   );
@@ -97,11 +85,7 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
 function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
-    <Text
-      role="small"
-      as="details"
-      className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-inherit"
-    >
+    <Text role="small" as="details" className="text-inherit">
       <summary className="cursor-pointer list-none font-bold text-accent-foreground">
         <Info className="mr-2 inline size-3.5 align-middle" aria-hidden />
         How is the time worked out?
@@ -153,10 +137,22 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
 
 function FinePrint() {
   return (
-    <Text role="small" className="leading-relaxed">
-      GST extra. {PRICING_DISPLAY.travelFee} travel fee outside Calgary
-      (Airdrie, Chestermere, Cochrane, Okotoks, Strathmore). Final price depends
-      on the actual time, billed in 15-minute steps.
+    <Text role="small">
+      {PRICING_DISPLAY.travelFee} travel fee outside Calgary. Final price
+      depends on the actual time, billed in 15-minute steps.
+    </Text>
+  );
+}
+
+function TrustPoints() {
+  return (
+    <Text role="small" as="ul" className="space-y-1.5">
+      {TRUST_POINTS.map((point) => (
+        <li key={point} className="flex items-center gap-2">
+          <CheckIcon className="size-4 shrink-0 text-primary" />
+          {point}
+        </li>
+      ))}
     </Text>
   );
 }
@@ -167,17 +163,12 @@ function Details({ estimate, details }: EstimateProps) {
   return (
     <>
       <section aria-labelledby="clean-heading">
-        <Text
-          role="badge"
-          as="h3"
-          id="clean-heading"
-          className="mb-2 font-bold uppercase tracking-wide text-muted-foreground"
-        >
+        <FieldGroupTitle id="clean-heading">
           What we&apos;ll clean
-        </Text>
+        </FieldGroupTitle>
         <ul className="flex flex-wrap gap-1.5">
-          <Chips items={rooms} tone="room" />
-          <Chips items={extras} tone="extra" />
+          <Chips items={rooms} tone="muted" />
+          <Chips items={extras} tone="accent" />
         </ul>
       </section>
 
@@ -206,16 +197,6 @@ function Details({ estimate, details }: EstimateProps) {
               </dd>
             </div>
           ))}
-          <Text
-            role="body"
-            as="div"
-            className="mt-2 flex justify-between gap-4 border-t border-border pt-3 font-extrabold text-inherit"
-          >
-            <dt>Estimate</dt>
-            <dd className="tabular-nums">
-              {formatCents(estimate.subtotalCents)}
-            </dd>
-          </Text>
         </Text>
       </section>
 
@@ -226,22 +207,20 @@ function Details({ estimate, details }: EstimateProps) {
 
 export function EstimateCard({ estimate, details }: EstimateProps) {
   return (
-    <aside
+    <Card
+      as="aside"
+      surface="large"
       aria-label="Your estimate"
-      className="sticky top-24 space-y-5 rounded-2xl border border-border bg-card p-5 shadow-soft"
+      className="sticky top-24 space-y-5 p-5 shadow-soft"
     >
-      <Heading estimate={estimate} />
+      {/* At the end of the form the card moves up. The price stays in view. */}
+      <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
+        <Heading estimate={estimate} />
+      </div>
       <Details estimate={estimate} details={details} />
       <FinePrint />
 
-      <Text role="small" as="ul" className="space-y-1.5">
-        {TRUST_POINTS.map((point) => (
-          <li key={point} className="flex items-center gap-2">
-            <CheckIcon className="size-4 shrink-0 text-primary" />
-            {point}
-          </li>
-        ))}
-      </Text>
+      <TrustPoints />
 
       <div className="flex items-center gap-3 border-t border-border pt-4">
         <div className="flex -space-x-3">
@@ -256,14 +235,14 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
             />
           ))}
         </div>
-        <Text role="small" className="leading-snug">
+        <Text role="small">
           <span className="block font-semibold text-foreground">
             Natalia &amp; Olena
           </span>
           will be the ones cleaning your home
         </Text>
       </div>
-    </aside>
+    </Card>
   );
 }
 
@@ -275,17 +254,14 @@ export function EstimateBar({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-safe shadow-bar xl:hidden">
-      <div className="mx-auto flex max-w-xl items-center gap-3">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pt-3 pb-safe shadow-bar xl:hidden">
+      <Container className="flex max-w-3xl items-center gap-3">
         <button
           type="button"
           onClick={() => setOpen(true)}
           className="min-w-0 flex-1 text-left"
         >
-          <Text
-            role="badge"
-            className="flex items-center gap-1 font-semibold uppercase tracking-wide text-muted-foreground"
-          >
+          <Text role="groupTitle" as="span" className="flex items-center gap-1">
             Your estimate
             <Info aria-label="Show details" className="size-3.5 text-primary" />
           </Text>
@@ -319,19 +295,13 @@ export function EstimateBar({
             <div className="space-y-5 p-5">
               <Heading estimate={estimate} onClose={() => setOpen(false)} />
               <Details estimate={estimate} details={details} />
-              <Text
-                role="small"
-                className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 font-bold text-accent-foreground"
-              >
-                <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
-                after the clean.
-              </Text>
               <FinePrint />
+              <TrustPoints />
             </div>
           </DialogContent>
         </Dialog>
         {children}
-      </div>
+      </Container>
     </div>
   );
 }

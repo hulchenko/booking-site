@@ -111,7 +111,7 @@ describe("the estimate comes from the stored cents", () => {
     "%s shows subtotal, travel fee, GST and total",
     async (_name, build) => {
       const html = await render(build(makeBookingRow()));
-      for (const amount of ["$462.50", "$50.00", "$23.13", "$485.63"]) {
+      for (const amount of ["$412.50", "$50.00", "$23.13", "$485.63"]) {
         expect(html, amount).toContain(amount);
       }
     }

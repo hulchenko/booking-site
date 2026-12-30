@@ -22,7 +22,11 @@ import { useBookingForm } from "@/hooks/useBookingForm";
 import { ContactSection } from "@/components/booking-form/ContactSection";
 import { HomeSection } from "@/components/booking-form/HomeSection";
 import { MainFloorSection } from "@/components/booking-form/MainFloorSection";
-import { DaySection, type DayMode } from "@/components/booking-form/DaySection";
+import {
+  DaySection,
+  type DayAvailability,
+  type DayMode,
+} from "@/components/booking-form/DaySection";
 import { NotesDialog } from "@/components/booking-form/NotesDialog";
 import {
   MainFloorArea,
@@ -32,6 +36,9 @@ import {
   type FormErrors,
 } from "@/types/booking";
 import { NOT_CHOSEN, type MainFloorState } from "@/lib/main-floor";
+
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
 let defaults: BookingFormData;
 beforeAll(() => {
@@ -356,13 +363,17 @@ function DayHarness({
   unavailableDates = [] as string[],
   error,
   initialMode = "next" as DayMode,
+  failed = false,
 }: {
   nextAvailable?: string;
   unavailableDates?: string[];
   error?: string;
   initialMode?: DayMode;
+  failed?: boolean;
 }) {
-  const [days] = useState(async () => ({ nextAvailable, unavailableDates }));
+  const [days] = useState(async (): Promise<DayAvailability> =>
+    failed ? { failed } : { nextAvailable, unavailableDates }
+  );
   const [mode, setMode] = useState<DayMode>(initialMode);
   const [date, setDate] = useState<Date | null>(null);
   const [hour, setHour] = useState(9);
@@ -396,7 +407,7 @@ describe("DaySection", () => {
     ).toBeChecked();
     expect(
       screen.getByRole("radio", { name: /Next available day/ })
-    ).toHaveTextContent("Earliest we can come");
+    ).toHaveTextContent("Mon, Dec 14");
   });
 
   it("disables next-day when nothing is open", async () => {
@@ -405,6 +416,21 @@ describe("DaySection", () => {
     expect(next).toHaveAttribute("aria-disabled", "true");
     expect(next).toHaveTextContent("None online");
     expect(next).toHaveTextContent("Call or text us");
+  });
+
+  it("offers a retry and contact links, and no days, when the calendar did not load", async () => {
+    await renderDays(<DayHarness failed />);
+    expect(
+      screen.getByText("We could not load our calendar")
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Next available day")).toBeNull();
+    expect(screen.queryByText("Choose a date")).toBeNull();
+    expect(screen.getByRole("link", { name: "Text us" })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^sms:/)
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(refresh).toHaveBeenCalledOnce();
   });
 
   it("hides the calendar until Choose a date", async () => {

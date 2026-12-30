@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
-import { UnderlineDecoration } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import {
   Accordion,
@@ -9,9 +9,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
+import { Card } from "@/components/ui/card";
 
 type FAQItem = {
   q: string;
@@ -51,7 +52,7 @@ const faqData: Record<string, FAQItem[]> = {
   services: [
     {
       q: "What are your hours of operation?",
-      a: "We accept bookings Monday through Saturday, 9:00 AM to 5:00 PM. We are closed on Sundays.",
+      a: "We accept bookings Monday through Saturday, 9:00 AM to 5:00 PM. We are closed on Sundays.\n\nWhen you book online, you can choose a 9:00, 10:00 or 11:00 AM start.",
     },
     {
       q: "How far in advance should I book?",
@@ -59,7 +60,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "What services do you offer?",
-      a: "We offer two types of cleaning. Regular cleaning covers weekly, bi-weekly and monthly visits, maintenance, and Airbnb turnovers. Deep cleaning covers first-time cleans, homes not cleaned in a while, move-in and move-out cleans, seasonal resets, and big events.\n\nFor offices and post-construction cleanups, ask us for a quote. See the Services section on our home page for a description of each service.",
+      a: "We offer two types of cleaning. Regular cleaning covers repeat visits (weekly, every 2 weeks or monthly), maintenance, and Airbnb turnovers. Deep cleaning covers first-time cleans, homes not cleaned in a while, move-in and move-out cleans, seasonal resets, and big events.\n\nFor offices and post-construction cleanups, ask us for a quote. See the Services section on our home page for a description of each service.",
       link: { href: "/#services", label: "View our services" },
     },
     {
@@ -70,12 +71,12 @@ const faqData: Record<string, FAQItem[]> = {
   booking: [
     {
       q: "How do I book a cleaning?",
-      a: `You can book in three ways:\n\n1. Online. Fill out our contact form.\n\n2. Phone. Text us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email. Send us a message at ${COMPANY_EMAIL}.\n\nWe will give you a free quote within 24 hours and schedule your appointment.`,
-      link: { href: "/#contact", label: "Contact us" },
+      a: `The fastest way is online. Tell us about your home, see your price, and choose a day. You get a confirmation by email, and we usually text or call to check the details.\n\nYou can also text us at ${COMPANY_PHONE_DISPLAY} or email ${COMPANY_EMAIL}. We usually reply within 24 hours.`,
+      link: { href: "/book-service", label: "Book a cleaning" },
     },
     {
       q: "What if I need to cancel or reschedule?",
-      a: `You can reschedule to another day with advance notice. Our policy:\n\n• Rescheduling is free with 24 hours notice or more.\n\n• Cancelling with less than 24 hours notice costs the ${PRICING_DISPLAY.minimumHours}-hour minimum charge, ${PRICING_DISPLAY.minimumCharge}.\n\n• Same-day cancellations and denied property access cost the full ${PRICING_DISPLAY.minimumHours}-hour minimum, because our team has already set aside the time and traveled to your location.\n\nWe value your time and ask you to value ours.`,
+      a: `To cancel, use the link in your confirmation email. It works until the day before your cleaning. To move your cleaning to another day, or to cancel on the same day, text or call us at ${COMPANY_PHONE_DISPLAY}.\n\n• Rescheduling is free with 24 hours notice or more.\n\n• Cancelling is free with 24 hours notice or more.\n\n• Cancelling with less than 24 hours notice may cost the ${PRICING_DISPLAY.minimumHours}-hour minimum, ${PRICING_DISPLAY.minimumCharge}. The same applies if we arrive and cannot get in, because we have already set aside the time and traveled to you.`,
     },
     {
       q: "Can you refuse to clean my home?",
@@ -93,11 +94,11 @@ const faqData: Record<string, FAQItem[]> = {
   quality: [
     {
       q: "Are you insured?",
-      a: "Yes, we are insured.",
+      a: "Yes, we are insured and bonded.",
     },
     {
       q: "What if I'm not satisfied with the cleaning?",
-      a: "If you are not happy with the cleaning:\n\n1. Contact us within 24 hours\n\n2. We'll return to address any concerns at no additional charge\n\n3. We'll work with you until you're satisfied",
+      a: `Text or call us at ${COMPANY_PHONE_DISPLAY} within 24 hours of the cleaning and tell us what was wrong. We will make every effort to resolve it with you.`,
     },
     {
       q: "Who will be cleaning my home?",
@@ -148,51 +149,44 @@ const faqGroups: FAQGroup[] = [
 export function FAQSection() {
   return (
     <Section spacing="belowHeader" aria-labelledby="faq-heading">
-      <Container width="prose">
+      <Container width="prose" className="max-w-2xl">
         <SectionHeader
           as="h1"
           id="faq-heading"
           subtitle="Answers to common questions about our cleaning services in Calgary"
         >
-          Frequently asked{" "}
-          <span className={HIGHLIGHT.wrapper}>
-            questions
-            <UnderlineDecoration className={HIGHLIGHT.underline} />
-          </span>
+          Frequently asked <Highlight>questions</Highlight>
         </SectionHeader>
 
         {faqGroups.map((group) => (
           <div key={group.id} className="mb-12">
-            <Text role="subheading" as="h2" className="mb-6">
+            <Text role="subheading" as="h2" className="mb-4">
               {group.title}
             </Text>
-            <Accordion className="space-y-4">
+            <Accordion className="space-y-2">
               {group.items.map((faq) => (
                 <AccordionItem
                   key={faq.q}
                   value={faq.q}
-                  className="border border-primary/20 rounded-2xl px-6 bg-linear-to-br from-muted to-card overflow-hidden"
+                  className="border border-primary/20 rounded-2xl px-4 sm:px-6 bg-linear-to-br from-muted to-card overflow-hidden"
                 >
-                  <AccordionTrigger className="py-6 text-foreground">
+                  <AccordionTrigger className="py-4 text-foreground">
                     {faq.q}
                   </AccordionTrigger>
                   <AccordionContent>
                     <Text
-                      role="small"
+                      role="body"
                       as="div"
-                      className="pb-6 pt-2 whitespace-pre-line"
+                      className="pb-4 whitespace-pre-line"
                     >
                       {faq.a}
                       {faq.link && (
-                        <>
-                          &nbsp;
-                          <Link
-                            href={faq.link.href}
-                            className="inline-block mt-4 text-primary hover:text-primary/80 underline"
-                          >
-                            {faq.link.label}
-                          </Link>
-                        </>
+                        <Link
+                          href={faq.link.href}
+                          className="mt-1 flex min-h-11 w-fit items-center text-accent-foreground underline"
+                        >
+                          {faq.link.label}
+                        </Link>
                       )}
                     </Text>
                   </AccordionContent>
@@ -203,20 +197,17 @@ export function FAQSection() {
         ))}
 
         {/* CTA */}
-        <div className="mt-16 text-center p-8 bg-linear-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
+        <Card surface="tinted" className="mt-16 p-8 text-center">
           <Text role="subheading" className="mb-4">
             Still have questions?
           </Text>
-          <p className="text-muted-foreground mb-6">
-            Contact us and we will reply within 24 hours.
-          </p>
-          <Link
-            href="/#contact"
-            className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
-          >
+          <Text role="body" className="mb-6">
+            Contact us. We usually reply within 24 hours.
+          </Text>
+          <Button className="px-8" render={<Link href="/#contact" />}>
             Contact us
-          </Link>
-        </div>
+          </Button>
+        </Card>
       </Container>
     </Section>
   );

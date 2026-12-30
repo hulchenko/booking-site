@@ -48,4 +48,16 @@ A chip that is on or off: nav links, tabs, status filters. Say what it is with `
 
 It is a button by default, with `type="button"`. A disabled Pill (`disabled` or `aria-disabled`) is dimmed and ignores the pointer. Pass `aria-current` yourself on links. Pill text sizes come from the `controlSmall` and `controlLarge` Text roles. Every size is at least 44px tall. `icon` is also 44px wide. `selected` only changes the look, so set `aria-current` or `aria-pressed` yourself.
 
+**FormError** (`src/components/ui/form-error.tsx`)
+
+Error text for a form or an action. Screen readers announce it when it appears. `Field` already shows its own `error`, so use this only outside a `Field`.
+
+```tsx
+{
+  error && <FormError className="mt-1">{error}</FormError>;
+}
+```
+
+**Icon buttons**: use `<Button size="icon" aria-label="Close">`. Do not set the width by hand.
+
 **Exceptions**: the carousel dots, the "Your estimate" opener and the hidden honeypot inputs stay raw. The Messenger button keeps its brand color.

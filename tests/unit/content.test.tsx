@@ -26,6 +26,10 @@ describe("content", () => {
     expect(faq).toContain("Rescheduling is free with 24 hours notice or more");
   });
 
+  it.each(pages)("%s does not promise a free return visit", (_url, html) => {
+    expect(html).not.toMatch(/no additional charge|satisfaction guarantee/i);
+  });
+
   it("the business phone, text and email links are well formed", () => {
     expect(`tel:${COMPANY_PHONE}`).toMatch(/^tel:\+?\d[\d-]{9,}$/);
     expect(COMPANY_SMS_HREF).toMatch(/^sms:\+?\d{10,}$/);

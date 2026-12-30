@@ -94,7 +94,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
     await fillAndSend();
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Something went wrong. Please try again or call us."
+      "We couldn't send your message. Please try again, or text or call 825-561-2558."
     );
   });
 

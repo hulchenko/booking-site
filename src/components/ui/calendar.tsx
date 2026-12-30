@@ -22,7 +22,7 @@ function Calendar({
 }: React.ComponentProps<typeof DayPicker>) {
   const defaultClassNames = getDefaultClassNames();
   const navButton =
-    "inline-flex size-9 items-center justify-center rounded-md text-primary hover:bg-primary/10 aria-disabled:opacity-50";
+    "inline-flex size-11 items-center justify-center rounded-md text-primary hover:bg-primary/10 aria-disabled:opacity-50";
 
   return (
     <DayPicker
@@ -48,7 +48,7 @@ function Calendar({
         button_previous: cn(navButton, defaultClassNames.button_previous),
         button_next: cn(navButton, defaultClassNames.button_next),
         month_caption: cn(
-          "flex h-11 items-center pr-20",
+          "flex h-11 items-center pr-24",
           defaultClassNames.month_caption
         ),
         caption_label: cn(
@@ -61,7 +61,7 @@ function Calendar({
         ),
         weekdays: cn(defaultClassNames.weekdays),
         weekday: cn(
-          "py-2 text-center text-[length:smaller] leading-5 font-medium text-muted-foreground opacity-75 select-none",
+          "py-2 text-center text-sm font-medium text-muted-foreground select-none",
           defaultClassNames.weekday
         ),
         week: cn("h-11", defaultClassNames.week),
@@ -118,14 +118,13 @@ function CalendarDayButton({
       size="icon"
       data-day={day.date.toLocaleDateString(locale?.code)}
       className={cn(
-        "size-[42px] min-h-0 min-w-0 rounded-full border-2 border-transparent bg-transparent p-0 leading-none font-normal text-foreground shadow-none hover:bg-transparent hover:text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-100",
+        "mx-auto flex aspect-square h-auto w-full max-w-10.5 min-h-0 min-w-0 rounded-full border-2 border-transparent bg-transparent p-0 leading-none font-normal text-foreground shadow-none hover:bg-transparent hover:text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-100",
         struck && "line-through",
         modifiers.booked && "bg-primary/20 font-semibold",
         modifiers.blocked && "bg-highlight/40 font-semibold",
-        // Prod day-picker paints today with the CSS color keyword `blue`.
-        modifiers.today && "text-[blue] hover:text-[blue]",
+        modifiers.today && "border-border font-semibold",
         modifiers.selected &&
-          "border-primary bg-primary/20 font-bold text-primary hover:bg-primary/20 hover:text-primary",
+          "border-primary bg-primary/20 font-bold text-accent-foreground hover:bg-primary/20 hover:text-accent-foreground",
         className
       )}
       {...props}

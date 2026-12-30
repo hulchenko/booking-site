@@ -125,8 +125,8 @@ describe("ExtrasDialog", () => {
 
   it.each([
     ["Interior windows", "windows", 50],
-    ["Blinds/Curtains", "blindsWindows", 50],
-    ["Bedsheet Changes", "bedsheetChanges", 20],
+    ["Blinds or curtains (per window)", "blindsWindows", 50],
+    ["Bedsheet changes", "bedsheetChanges", 20],
     ["Staircases", "staircases", 10],
   ] as const)("counts %s up to its limit", async (label, key, max) => {
     render(<ExtrasHarness start={{ [key]: max - 1 }} />);
@@ -136,8 +136,25 @@ describe("ExtrasDialog", () => {
     expect(up).toBeDisabled();
   });
 
+  it("starts with upholstery closed, and open when a piece is already added", () => {
+    const group = () =>
+      screen.getByText("Upholstery cleaning").closest("details");
+    const { unmount } = render(<ExtrasHarness />);
+    expect(group()).not.toHaveAttribute("open");
+    unmount();
+    render(
+      <ExtrasHarness
+        start={{
+          furnitureCleaning: { ...latest.furnitureCleaning, chair: 2 },
+        }}
+      />
+    );
+    expect(group()).toHaveAttribute("open");
+  });
+
   it("counts upholstery pieces", async () => {
     render(<ExtrasHarness />);
+    await userEvent.click(screen.getByText("Upholstery cleaning"));
     const before = latest.furnitureCleaning;
     const key = (Object.keys(before) as (keyof typeof before)[])[0];
     const label = estimate(latest).upholsteryPrices.find(

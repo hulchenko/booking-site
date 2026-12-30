@@ -1,12 +1,15 @@
 "use client";
 
-import { Suspense, use } from "react";
+import { Suspense, use, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { CalendarDays } from "lucide-react";
 import { START_HOURS } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 import { ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { Calendar } from "@/components/ui/calendar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ContactFallback } from "@/components/ui/status-card";
 import {
   formatDate,
   getBookableRange,
@@ -21,11 +24,14 @@ export type DayMode = "next" | "date";
 export const dayModeFor = (picked: DayMode | null, next: string | null) =>
   picked ?? (next ? "next" : "date");
 
-export interface DayAvailability {
-  /** YYYY-MM-DD of the earliest open day, or null when nothing is open. */
-  nextAvailable: string | null;
-  unavailableDates: string[];
-}
+export type DayAvailability =
+  | { failed: true }
+  | {
+      failed?: false;
+      /** YYYY-MM-DD of the earliest open day, or null when nothing is open. */
+      nextAvailable: string | null;
+      unavailableDates: string[];
+    };
 
 interface DaySectionProps {
   mode: DayMode | null;
@@ -38,6 +44,29 @@ interface DaySectionProps {
   error?: string;
 }
 
+/** Shows in place of the days when they did not load. */
+function CalendarFailed() {
+  const router = useRouter();
+  const [retrying, startRetry] = useTransition();
+  return (
+    <div className="space-y-2 rounded-lg border border-border bg-card p-4">
+      <Text role="body" className="font-semibold text-foreground">
+        We could not load our calendar
+      </Text>
+      <Button
+        variant="secondary"
+        loading={retrying}
+        onClick={() => startRetry(() => router.refresh())}
+      >
+        Try again
+      </Button>
+      <Text role="small">
+        If it still does not load: <ContactFallback />.
+      </Text>
+    </div>
+  );
+}
+
 function DayChoice({
   mode: picked,
   onModeChange,
@@ -45,7 +74,10 @@ function DayChoice({
   selectedDate,
   onSelectDate,
 }: Omit<DaySectionProps, "startHour" | "onStartHourChange" | "error">) {
-  const { nextAvailable, unavailableDates } = use(availability);
+  const days = use(availability);
+  if (days.failed) return <CalendarFailed />;
+
+  const { nextAvailable, unavailableDates } = days;
   const mode = dayModeFor(picked, nextAvailable);
   const { from: minDate, to: maxDate } = getBookableRange();
 
@@ -78,10 +110,7 @@ function DayChoice({
             disabled: !nextAvailable,
             label: (
               <>
-                <Text
-                  role="badge"
-                  className="font-bold uppercase tracking-wide opacity-80"
-                >
+                <Text role="groupTitle" as="span" className="text-inherit">
                   Next available day
                 </Text>
                 <Text
@@ -91,10 +120,7 @@ function DayChoice({
                 >
                   {nextAvailable
                     ? formatDate(nextAvailable, "dayShort")
-                    : "None online"}
-                </Text>
-                <Text role="small" as="span" className="mt-0.5 font-normal">
-                  {nextAvailable ? "Earliest we can come" : "Call or text us"}
+                    : "None online. Call or text us."}
                 </Text>
               </>
             ),
@@ -104,8 +130,9 @@ function DayChoice({
             label: (
               <>
                 <Text
-                  role="badge"
-                  className="flex items-center justify-center gap-1 font-bold uppercase tracking-wide opacity-80"
+                  role="groupTitle"
+                  as="span"
+                  className="flex items-center justify-center gap-1 text-inherit"
                 >
                   <CalendarDays className="size-3.5" aria-hidden />
                   Choose a date
@@ -117,10 +144,7 @@ function DayChoice({
                 >
                   {selectedDate
                     ? formatDate(toDateString(selectedDate), "dayShort")
-                    : "Pick another day"}
-                </Text>
-                <Text role="small" as="span" className="mt-0.5 font-normal">
-                  Mon to Sat
+                    : "Mon to Sat"}
                 </Text>
               </>
             ),
@@ -159,8 +183,8 @@ export function DaySection({
             <p className="sr-only" role="status">
               Loading available days
             </p>
-            <Skeleton className="h-22 rounded-lg sm:h-23" />
-            <Skeleton className="h-22 rounded-lg sm:h-23" />
+            <Skeleton className="h-16.5 rounded-lg sm:h-17.5" />
+            <Skeleton className="h-16.5 rounded-lg sm:h-17.5" />
           </div>
         }
       >
@@ -178,7 +202,6 @@ export function DaySection({
         options={START_HOURS.map((hour) => ({
           value: hour,
           label: formatStartHour(hour),
-          className: "rounded-full py-2",
         }))}
       />
     </div>

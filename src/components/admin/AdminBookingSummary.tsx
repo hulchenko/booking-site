@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Text, textRoles } from "@/components/ui/text";
 
 const TITLE =
-  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 font-bold uppercase tracking-widest text-accent-foreground first:mt-0";
+  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 text-accent-foreground first:mt-0";
 
 /** The booking's groups with one wording, the same as in the emails. */
 export function AdminBookingSummary({
@@ -19,7 +19,7 @@ export function AdminBookingSummary({
         ({ title, rows }) =>
           rows.length > 0 && (
             <section key={title}>
-              <Text role="badge" as="h4" className={TITLE}>
+              <Text role="groupTitle" as="h4" className={TITLE}>
                 {title}
               </Text>
               <dl>
@@ -57,7 +57,7 @@ export function AdminBookingSummary({
 function Price({ price }: { price: PriceBreakdown }) {
   return (
     <section>
-      <Text role="badge" as="h4" className={TITLE}>
+      <Text role="groupTitle" as="h4" className={TITLE}>
         Estimate{" "}
         <Text
           role="badge"

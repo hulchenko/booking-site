@@ -3,6 +3,7 @@
 import { useState, useTransition, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 interface ActionButtonProps extends Pick<
   ComponentProps<typeof Button>,
@@ -44,14 +45,18 @@ export function ActionButton({
   return (
     <div className={className}>
       {confirming ? (
-        <div className="flex items-center gap-2" role="alert">
-          <Text role="small" as="span" className="text-foreground">
+        <div className="flex flex-wrap gap-2" role="alert">
+          <Text role="small" as="span" className="w-full text-foreground">
             {confirmMessage}
           </Text>
-          <Button variant={variant} onClick={run}>
+          <Button variant={variant} onClick={run} className="flex-1">
             Yes
           </Button>
-          <Button variant="secondary" onClick={() => setConfirming(false)}>
+          <Button
+            variant="secondary"
+            onClick={() => setConfirming(false)}
+            className="flex-1"
+          >
             No
           </Button>
         </div>
@@ -65,11 +70,7 @@ export function ActionButton({
           {children}
         </Button>
       )}
-      {error && (
-        <Text role="small" className="mt-1 text-destructive" ariaRole="alert">
-          {error}
-        </Text>
-      )}
+      {error && <FormError className="mt-1">{error}</FormError>}
     </div>
   );
 }

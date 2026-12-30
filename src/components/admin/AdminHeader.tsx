@@ -6,6 +6,8 @@ import type { BookingStatus } from "@/types/database";
 import { Pill } from "@/components/ui/pill";
 import { Text, textRoles } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 export type AdminSection = "bookings" | "calendar";
 
@@ -36,7 +38,7 @@ export function AdminHeader({
   blockedCount,
 }: AdminHeaderProps) {
   return (
-    <div className="sticky top-0 z-40 bg-muted border-b border-border">
+    <div className="z-40 border-b border-border bg-muted sm:sticky sm:top-0">
       <Container>
         <div className="flex items-center justify-between py-4 border-b border-border">
           <Text role="subheading" as="h1">
@@ -52,7 +54,10 @@ export function AdminHeader({
 
         <nav
           aria-label="Admin sections"
-          className="flex flex-wrap gap-2 py-3 border-b border-border"
+          className={cn(
+            "flex flex-wrap gap-2 py-3",
+            section === "bookings" && "border-b border-border"
+          )}
         >
           <Pill
             render={<Link href="/admin/dashboard?section=bookings" />}
@@ -72,12 +77,9 @@ export function AdminHeader({
           >
             Calendar
             {blockedCount > 0 && (
-              <Text
-                role="badge"
-                className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-muted"
-              >
+              <Badge tone="muted" className="ml-2">
                 {blockedCount}
-              </Text>
+              </Badge>
             )}
           </Pill>
         </nav>
@@ -104,12 +106,9 @@ export function AdminHeader({
                 >
                   {tab.label}
                   {counts[tab.status] > 0 && (
-                    <Text
-                      role="badge"
-                      className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-primary-foreground/20"
-                    >
+                    <Badge tone="overlay" className="ml-2">
                       {counts[tab.status]}
-                    </Text>
+                    </Badge>
                   )}
                 </Pill>
               );

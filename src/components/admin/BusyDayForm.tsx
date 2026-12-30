@@ -7,6 +7,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { getBookableRange, toDateString } from "@/lib/business-calendar";
 import { Field } from "@/components/ui/field";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 interface BusyDayFormProps {
   /** YYYY-MM-DD dates that have an active website booking. */
@@ -116,11 +117,7 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
         onChange={(event) => setNote(event.target.value)}
       />
 
-      {error && (
-        <Text role="small" className="text-destructive" ariaRole="alert">
-          {error}
-        </Text>
-      )}
+      {error && <FormError>{error}</FormError>}
 
       <Button
         type="submit"

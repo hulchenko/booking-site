@@ -23,12 +23,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "rounded-lg bg-primary px-4 py-3 text-primary-foreground hover:bg-primary/90",
+          "rounded-lg bg-primary px-4 py-3 text-primary-foreground hover:bg-primary-hover",
         secondary:
           "border border-border bg-card px-4 shadow-xs hover:bg-accent hover:text-accent-foreground",
         quiet: "hover:bg-accent hover:text-accent-foreground",
         destructive:
-          "bg-destructive px-4 text-destructive-foreground shadow-xs hover:bg-destructive/90",
+          "rounded-lg bg-destructive px-4 py-3 text-destructive-foreground shadow-xs hover:bg-destructive/90",
         link: "text-primary underline underline-offset-4 hover:no-underline",
       },
       size: {
