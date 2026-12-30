@@ -1,4 +1,3 @@
-import { UnderlineDecoration } from "@/components/icons";
 import { StarRating } from "@/components/StarRating";
 import {
   getInitials,
@@ -7,10 +6,11 @@ import {
 } from "@/lib/reviews";
 import { Pill } from "@/components/ui/pill";
 import { Text, textRoles } from "@/components/ui/text";
-import { HIGHLIGHT } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 import { Section, SectionSubtitle } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
+import { Card } from "@/components/ui/card";
 
 const MOBILE_PREVIEW_COUNT = 2;
 const DESKTOP_PREVIEW_COUNT = 6;
@@ -25,11 +25,7 @@ export function TestimonialsSection() {
       <Container>
         <div className="mb-6 text-center sm:mb-10">
           <Text role="heading" id="testimonials-heading">
-            Kind{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              words
-              <UnderlineDecoration className={HIGHLIGHT.underline} />
-            </span>
+            Kind <Highlight>words</Highlight>
           </Text>
           <SectionSubtitle>
             Every review here is from someone whose home we cleaned.
@@ -46,10 +42,12 @@ export function TestimonialsSection() {
 
           <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review, index) => (
-              <figure
+              <Card
+                as="figure"
+                surface="large"
                 key={`${review.author}-${review.date}`}
                 className={cn(
-                  "rounded-2xl border border-border bg-card p-4 sm:p-6",
+                  "p-4 sm:p-6",
                   index >= MOBILE_PREVIEW_COUNT &&
                     "max-md:hidden max-md:group-has-checked/reviews:block",
                   index >= DESKTOP_PREVIEW_COUNT &&
@@ -84,7 +82,7 @@ export function TestimonialsSection() {
                     </Text>
                   </span>
                 </figcaption>
-              </figure>
+              </Card>
             ))}
           </div>
 

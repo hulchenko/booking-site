@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { UnderlineDecoration } from "@/components/icons";
 import { Text } from "@/components/ui/text";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
 import { Section, SectionSubtitle } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
 
 const FOUNDERS = [
   {
@@ -25,14 +24,7 @@ export function AboutSection() {
         {/* Header */}
         <div className="text-center mb-4 sm:mb-8">
           <Text role="heading" id="about-heading">
-            The two of{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              us
-              <UnderlineDecoration
-                className={HIGHLIGHT.underline}
-                strokeWidth="10"
-              />
-            </span>
+            The two of <Highlight strokeWidth="10">us</Highlight>
           </Text>
           <SectionSubtitle>
             We started CozyFresh to clean homes the way we&apos;d want ours

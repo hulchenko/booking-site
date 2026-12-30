@@ -11,7 +11,9 @@ import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import type { BookingDetails } from "@/types/booking";
-import { Text, textRoles } from "@/components/ui/text";
+import { Text } from "@/components/ui/text";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const TRUST_POINTS = [
   "No deposit, pay after the clean",
@@ -59,9 +61,10 @@ function Heading({
       {onClose && (
         <Button
           variant="secondary"
+          size="icon"
           aria-label="Close"
           onClick={onClose}
-          className="w-11 shrink-0 rounded-full px-0"
+          className="shrink-0 rounded-full"
         >
           <X aria-hidden />
         </Button>
@@ -70,20 +73,13 @@ function Heading({
   );
 }
 
-function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
+function Chips({ items, tone }: { items: string[]; tone: "muted" | "accent" }) {
   return (
     <>
       {items.map((item) => (
-        <li
-          key={item}
-          className={
-            tone === "extra"
-              ? `rounded-full bg-accent px-3 py-1 ${textRoles.controlSmall.classes} font-semibold text-accent-foreground`
-              : `rounded-full bg-muted px-3 py-1 ${textRoles.controlSmall.classes} font-semibold text-foreground`
-          }
-        >
+        <Badge key={item} as="li" size="lg" tone={tone}>
           {item}
-        </li>
+        </Badge>
       ))}
     </>
   );
@@ -162,17 +158,12 @@ function Details({ estimate, details }: EstimateProps) {
   return (
     <>
       <section aria-labelledby="clean-heading">
-        <Text
-          role="badge"
-          as="h3"
-          id="clean-heading"
-          className="mb-2 font-bold uppercase tracking-wide text-muted-foreground"
-        >
+        <FieldGroupTitle id="clean-heading">
           What we&apos;ll clean
-        </Text>
+        </FieldGroupTitle>
         <ul className="flex flex-wrap gap-1.5">
-          <Chips items={rooms} tone="room" />
-          <Chips items={extras} tone="extra" />
+          <Chips items={rooms} tone="muted" />
+          <Chips items={extras} tone="accent" />
         </ul>
       </section>
 
@@ -221,9 +212,11 @@ function Details({ estimate, details }: EstimateProps) {
 
 export function EstimateCard({ estimate, details }: EstimateProps) {
   return (
-    <aside
+    <Card
+      as="aside"
+      surface="large"
       aria-label="Your estimate"
-      className="sticky top-24 space-y-5 rounded-2xl border border-border bg-card p-5 shadow-soft"
+      className="sticky top-24 space-y-5 p-5 shadow-soft"
     >
       <Heading estimate={estimate} />
       <Details estimate={estimate} details={details} />
@@ -258,7 +251,7 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
           will be the ones cleaning your home
         </Text>
       </div>
-    </aside>
+    </Card>
   );
 }
 

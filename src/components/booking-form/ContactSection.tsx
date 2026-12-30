@@ -17,6 +17,7 @@ import {
 import { LIMITS, formatPhoneNumber } from "@/lib/validation";
 import type { UpdateField } from "@/types/booking";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 interface ContactSectionProps {
   formData: BookingFormData;
@@ -107,14 +108,9 @@ export function ContactSection({
           {cityFee}
         </Text>
         {errors.city && (
-          <Text
-            role="small"
-            id="city-error"
-            ariaRole="alert"
-            className="mt-1 text-destructive"
-          >
+          <FormError id="city-error" className="mt-1">
             {errors.city}
-          </Text>
+          </FormError>
         )}
       </div>
 

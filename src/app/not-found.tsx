@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Text } from "@/components/ui/text";
-import { UnderlineDecoration } from "@/components/icons";
+import { Highlight } from "@/components/ui/highlight";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -15,11 +14,7 @@ export default function NotFound() {
     <section className="flex min-h-screen items-center justify-center bg-background px-4 pt-20 pb-16">
       <div className="max-w-md text-center">
         <Text role="heading" as="h1">
-          Page{" "}
-          <span className={HIGHLIGHT.wrapper}>
-            not found
-            <UnderlineDecoration className={HIGHLIGHT.underline} />
-          </span>
+          Page <Highlight>not found</Highlight>
         </Text>
         <Text role="body" className="mt-4 mb-6">
           The page you&apos;re looking for doesn&apos;t exist or has moved.

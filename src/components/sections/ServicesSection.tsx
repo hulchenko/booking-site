@@ -1,9 +1,9 @@
-import { UnderlineDecoration } from "@/components/icons";
 import { services } from "@/lib/constants";
 import { Text } from "@/components/ui/text";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
+import { Badge } from "@/components/ui/badge";
 
 export function ServicesSection() {
   return (
@@ -13,11 +13,7 @@ export function ServicesSection() {
           id="services-heading"
           subtitle="Weekly upkeep and move-out cleaning, done properly"
         >
-          Our{" "}
-          <span className={HIGHLIGHT.wrapper}>
-            services
-            <UnderlineDecoration className={HIGHLIGHT.underline} />
-          </span>
+          Our <Highlight>services</Highlight>
         </SectionHeader>
 
         {/* Services */}
@@ -33,12 +29,9 @@ export function ServicesSection() {
               >
                 {service.title}
                 {service.popular && (
-                  <Text
-                    role="badge"
-                    className="rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-accent-foreground"
-                  >
+                  <Badge tone="soft" className="px-2.5">
                     Most popular
-                  </Text>
+                  </Badge>
                 )}
               </Text>
               <p className="leading-relaxed text-muted-foreground sm:w-2/3">

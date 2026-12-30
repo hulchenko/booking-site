@@ -23,6 +23,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Card } from "@/components/ui/card";
+import { TextLink } from "@/components/ui/text-link";
 
 export function BookingCard({ booking }: { booking: Booking }) {
   const { visit, price, groups } = describeBooking(booking);
@@ -35,7 +37,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
   ].filter(Boolean);
 
   return (
-    <div className="min-w-0 bg-muted border border-border rounded-lg p-4 sm:p-6 space-y-4 h-fit">
+    <Card surface="quiet" className="h-fit min-w-0 space-y-4 p-4 sm:p-6">
       {/* Date */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -78,22 +80,20 @@ export function BookingCard({ booking }: { booking: Booking }) {
 
         <div className="flex items-start gap-2 min-w-0">
           <Mail className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
-          <a
+          <TextLink
+            underline="hover"
             href={`mailto:${booking.customer_email}`}
-            className="text-accent-foreground hover:underline truncate block"
+            className="block truncate"
           >
             {booking.customer_email}
-          </a>
+          </TextLink>
         </div>
 
         <div className="flex items-start gap-2">
           <Phone className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
-          <a
-            href={`tel:${booking.customer_phone}`}
-            className="text-accent-foreground hover:underline"
-          >
+          <TextLink underline="hover" href={`tel:${booking.customer_phone}`}>
             {booking.customer_phone}
-          </a>
+          </TextLink>
         </div>
 
         <div className="flex items-start gap-2">
@@ -160,6 +160,6 @@ export function BookingCard({ booking }: { booking: Booking }) {
           </ActionButton>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

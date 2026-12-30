@@ -6,6 +6,7 @@ import type { BookingStatus } from "@/types/database";
 import { Pill } from "@/components/ui/pill";
 import { Text, textRoles } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
+import { Badge } from "@/components/ui/badge";
 
 export type AdminSection = "bookings" | "calendar";
 
@@ -72,12 +73,9 @@ export function AdminHeader({
           >
             Calendar
             {blockedCount > 0 && (
-              <Text
-                role="badge"
-                className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-muted"
-              >
+              <Badge tone="muted" className="ml-2">
                 {blockedCount}
-              </Text>
+              </Badge>
             )}
           </Pill>
         </nav>
@@ -104,12 +102,9 @@ export function AdminHeader({
                 >
                   {tab.label}
                   {counts[tab.status] > 0 && (
-                    <Text
-                      role="badge"
-                      className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-primary-foreground/20"
-                    >
+                    <Badge tone="overlay" className="ml-2">
                       {counts[tab.status]}
-                    </Text>
+                    </Badge>
                   )}
                 </Pill>
               );

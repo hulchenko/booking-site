@@ -9,6 +9,7 @@ import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { trackContact } from "@/lib/meta-pixel";
 import { LIMITS } from "@/lib/validation";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
 
@@ -115,14 +116,10 @@ export function ContactForm() {
           </Text>
         )}
         {!pending && state.status === "error" && !state.errors && (
-          <Text
-            role="small"
-            className="text-destructive font-medium"
-            ariaRole="alert"
-          >
+          <FormError className="font-medium">
             {state.formError ??
               `We couldn't send your message. Please try again, or text or call ${COMPANY_PHONE_DISPLAY}.`}
-          </Text>
+          </FormError>
         )}
       </div>
     </form>

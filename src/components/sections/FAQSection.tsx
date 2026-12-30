@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
-import { UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import {
@@ -10,9 +9,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
+import { Card } from "@/components/ui/card";
 
 type FAQItem = {
   q: string;
@@ -155,11 +155,7 @@ export function FAQSection() {
           id="faq-heading"
           subtitle="Answers to common questions about our cleaning services in Calgary"
         >
-          Frequently asked{" "}
-          <span className={HIGHLIGHT.wrapper}>
-            questions
-            <UnderlineDecoration className={HIGHLIGHT.underline} />
-          </span>
+          Frequently asked <Highlight>questions</Highlight>
         </SectionHeader>
 
         {faqGroups.map((group) => (
@@ -201,7 +197,7 @@ export function FAQSection() {
         ))}
 
         {/* CTA */}
-        <div className="mt-16 text-center p-8 bg-linear-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
+        <Card surface="tinted" className="mt-16 p-8 text-center">
           <Text role="subheading" className="mb-4">
             Still have questions?
           </Text>
@@ -211,7 +207,7 @@ export function FAQSection() {
           <Button className="px-8" render={<Link href="/#contact" />}>
             Contact us
           </Button>
-        </div>
+        </Card>
       </Container>
     </Section>
   );

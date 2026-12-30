@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
+import { FormError } from "@/components/ui/form-error";
 
 type FieldProps = Omit<ComponentProps<"input">, "placeholder"> & {
   id: string;
@@ -49,14 +50,9 @@ export function Field({
         </Text>
       )}
       {error && (
-        <Text
-          id={`${id}-error`}
-          role="small"
-          className="mt-1 text-destructive"
-          ariaRole="alert"
-        >
+        <FormError id={`${id}-error`} className="mt-1">
           {error}
-        </Text>
+        </FormError>
       )}
     </div>
   );

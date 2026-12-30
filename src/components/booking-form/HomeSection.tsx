@@ -10,6 +10,7 @@ import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import type { UpdateField } from "@/types/booking";
 import { Text } from "@/components/ui/text";
+import { TextLink } from "@/components/ui/text-link";
 
 const SERVICES = [
   {
@@ -57,12 +58,9 @@ export function HomeSection({
         />
         <Text role="small" className="mt-1.5 px-0.5">
           Office or post-construction?{" "}
-          <Link
-            href="/#contact"
-            className="text-accent-foreground underline underline-offset-2"
-          >
+          <TextLink render={<Link href="/#contact" />}>
             Get a quote &rarr;
-          </Link>
+          </TextLink>
         </Text>
       </div>
 

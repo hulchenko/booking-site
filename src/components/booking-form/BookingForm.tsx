@@ -34,6 +34,8 @@ import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { estimate } from "@/lib/estimate";
 import { trackLead } from "@/lib/meta-pixel";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
+import { TextLink } from "@/components/ui/text-link";
 
 type Dialog = "extras" | "notes" | null;
 
@@ -195,28 +197,20 @@ function BookingFormFields({ availability }: BookingFormProps) {
             />
 
             {submitError && (
-              <Text role="small" className="text-destructive" ariaRole="alert">
+              <FormError>
                 {submitError} <ContactFallback /> if you need help.
-              </Text>
+              </FormError>
             )}
 
             <Text role="small" className="pt-1 text-center">
               By booking, you agree to our{" "}
-              <a
-                href="/terms"
-                target="_blank"
-                className="text-accent-foreground underline underline-offset-2"
-              >
+              <TextLink href="/terms" target="_blank">
                 Terms of Service
-              </a>{" "}
+              </TextLink>{" "}
               and{" "}
-              <a
-                href="/privacy"
-                target="_blank"
-                className="text-accent-foreground underline underline-offset-2"
-              >
+              <TextLink href="/privacy" target="_blank">
                 Privacy Policy
-              </a>
+              </TextLink>
               .
             </Text>
 

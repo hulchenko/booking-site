@@ -7,11 +7,13 @@ import {
   COMPANY_SMS_HREF,
 } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
-import { LegalSection } from "@/components/LegalSection";
+import { LegalList, LegalSection } from "@/components/LegalSection";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { Card } from "@/components/ui/card";
+import { TextLink } from "@/components/ui/text-link";
 
 export const metadata: Metadata = {
   title: "Terms of service",
@@ -77,13 +79,13 @@ export default function TermsPage() {
                 estimates based on the information you provide. Final pricing
                 depends on:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <LegalList>
                 <li>Actual property size and layout</li>
                 <li>Number of rooms, bathrooms, and levels</li>
                 <li>Property condition and cleaning requirements</li>
                 <li>Type of service requested (regular or deep clean)</li>
                 <li>Any additional services or special requests</li>
-              </ul>
+              </LegalList>
               <p>
                 <strong className="text-foreground">
                   On-site adjustments:
@@ -92,7 +94,7 @@ export default function TermsPage() {
                 substantially from what was described at booking, we reserve the
                 right to:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <LegalList>
                 <li>Provide a revised quote before starting work</li>
                 <li>
                   Reschedule the service if additional time/resources are needed
@@ -102,7 +104,7 @@ export default function TermsPage() {
                   increments after the {PRICING_DISPLAY.minimumHours}-hour
                   minimum)
                 </li>
-              </ul>
+              </LegalList>
               <p>
                 You will always be informed of any pricing changes before work
                 begins. You have the right to decline the adjusted quote without
@@ -115,7 +117,7 @@ export default function TermsPage() {
           <LegalSection title="3. Travel fees">
             <div className="space-y-4">
               <p>Travel fees depend on your location:</p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <LegalList>
                 <li>
                   <strong className="text-foreground">
                     Within Calgary city limits:
@@ -128,7 +130,7 @@ export default function TermsPage() {
                   </strong>{" "}
                   {PRICING_DISPLAY.travelFee} flat rate
                 </li>
-              </ul>
+              </LegalList>
               <p>
                 Travel fees are in addition to standard service rates and will
                 be confirmed at booking.
@@ -297,7 +299,7 @@ export default function TermsPage() {
                   What&apos;s not included (unless requested):
                 </strong>
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <LegalList>
                 <li>Basement cleaning</li>
                 <li>
                   Deep appliance cleaning (interior of oven, fridge, dishwasher,
@@ -313,7 +315,7 @@ export default function TermsPage() {
                 <li>Laundry room deep cleaning</li>
                 <li>Laundry services (washing, drying, folding)</li>
                 <li>Organization or decluttering services</li>
-              </ul>
+              </LegalList>
               <p>
                 Additional services can be requested and will be quoted
                 separately.
@@ -326,14 +328,14 @@ export default function TermsPage() {
                 Our company does not provide cleaning services in spaces that
                 contain:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <LegalList>
                 <li>Human or animal feces</li>
                 <li>Dead animals or rodents</li>
                 <li>
                   Signs of infestation (mouse droppings, blood, or other
                   biological fluids)
                 </li>
-              </ul>
+              </LegalList>
               <p>
                 If such materials are discovered during cleaning, our cleaners
                 have the right to stop work immediately and refuse to continue
@@ -369,7 +371,7 @@ export default function TermsPage() {
                 <strong className="text-foreground">Limitations:</strong> We are
                 not liable for:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <LegalList>
                 <li>Pre-existing damage or wear and tear</li>
                 <li>
                   Damage resulting from improper manufacturer instructions or
@@ -381,7 +383,7 @@ export default function TermsPage() {
                   Issues arising from failure to disclose hazards or property
                   conditions
                 </li>
-              </ul>
+              </LegalList>
             </div>
           </LegalSection>
 
@@ -438,7 +440,7 @@ export default function TermsPage() {
           </LegalSection>
 
           {/* Contact Information */}
-          <div className="mt-12 p-6 bg-linear-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
+          <Card surface="tinted" className="mt-12 p-6">
             <Text role="subheading" as="h2" className="mb-4">
               Questions about our terms?
             </Text>
@@ -449,24 +451,18 @@ export default function TermsPage() {
             <ul className="space-y-2">
               <li>
                 <strong className="text-foreground">Email:</strong>{" "}
-                <a
-                  href={`mailto:${COMPANY_EMAIL}`}
-                  className="text-accent-foreground hover:underline"
-                >
+                <TextLink underline="hover" href={`mailto:${COMPANY_EMAIL}`}>
                   {COMPANY_EMAIL}
-                </a>
+                </TextLink>
               </li>
               <li>
                 <strong className="text-foreground">Phone:</strong>{" "}
-                <a
-                  href={COMPANY_SMS_HREF}
-                  className="text-accent-foreground hover:underline"
-                >
+                <TextLink underline="hover" href={COMPANY_SMS_HREF}>
                   {COMPANY_PHONE_DISPLAY}
-                </a>
+                </TextLink>
               </li>
             </ul>
-          </div>
+          </Card>
 
           {/* Back to Home */}
           <div className="text-center pt-8">

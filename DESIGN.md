@@ -297,12 +297,13 @@ Components are calm and easy to touch. Each control is at least 44px tall. Focus
 
 - **Room chip:** Warm Sand with Ink text, full radius.
 - **Extra chip:** Sage with Deep Green text, full radius.
+- **Badge:** a static tag or count, such as "Required" or "Most popular". Full radius. The user cannot touch it.
 - **Pill:** an on or off control for tabs and status filters. The selected state has a fill.
 
 ### Cards / Containers
 
 - **Corner Style:** 12px; large cards 16px.
-- **Background:** White on Warm White or Warm Sand.
+- **Background:** White on Warm White or Warm Sand. Admin panels are Warm Sand with an 8px radius. Contact panels at the end of a page have a pale Brand Green tint.
 - **Shadow Strategy:** none. See the Float Rule.
 - **Border:** 1px Warm Line.
 - **Internal Padding:** 16px on a phone, 20px to 24px on wider screens. Status cards use 32px.
@@ -339,7 +340,7 @@ Motion is short and quiet. Colors change in 150ms, or 300ms for text links. The 
 - **Do** use Brand Green (#15803d) for the main action and for the selected state.
 - **Do** separate panels with White, Warm White, or Warm Sand and a 1px Warm Line border.
 - **Do** make each control at least 44px tall.
-- **Do** use `Text`, `Button`, `Field`, `Choice`, `Pill`, `Container`, and `Section` before you make a new component.
+- **Do** use `Text`, `Button`, `Field`, `Choice`, `Pill`, `Badge`, `Card`, `TextLink`, `FormError`, `Highlight`, `Container`, and `Section` before you make a new component.
 - **Do** show real rooms and the two founders in photos.
 - **Do** keep Brand Green text on White or Warm White, and use Deep Green on tints.
 

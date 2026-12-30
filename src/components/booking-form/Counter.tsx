@@ -84,12 +84,7 @@ function StepButton({
   onClick: () => void;
 }) {
   return (
-    <Button
-      variant="secondary"
-      aria-label={label}
-      className="w-11 px-0"
-      {...props}
-    >
+    <Button variant="secondary" size="icon" aria-label={label} {...props}>
       {children}
     </Button>
   );

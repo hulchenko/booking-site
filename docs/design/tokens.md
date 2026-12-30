@@ -45,11 +45,9 @@
 
 Page width and section space come from `Container` and `Section` (`layout.md`). The rest is defined in `src/lib/styles.ts`.
 
-| Role                  | Use                                         |
-| --------------------- | ------------------------------------------- |
-| `LANDING.column`      | Narrow single column of the ad landing page |
-| `HIGHLIGHT.wrapper`   | A highlighted word                          |
-| `HIGHLIGHT.underline` | The underline under a highlighted word      |
+| Role             | Use                                         |
+| ---------------- | ------------------------------------------- |
+| `LANDING.column` | Narrow single column of the ad landing page |
 
 ## Breakpoints
 

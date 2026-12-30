@@ -4,6 +4,27 @@ import {
   COMPANY_SMS_HREF,
 } from "@/lib/constants";
 import { Text } from "@/components/ui/text";
+import { Card } from "@/components/ui/card";
+import { TextLink } from "@/components/ui/text-link";
+import { cn } from "@/lib/utils";
+
+/** One centered card that fills the screen: status messages, cancel form, loading state. */
+export function StatusShell({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"section">) {
+  return (
+    <section
+      {...props}
+      className="flex min-h-screen items-center justify-center bg-background px-4 pt-24 pb-12"
+    >
+      <Card surface="large" className={cn("w-full max-w-md p-8", className)}>
+        {children}
+      </Card>
+    </section>
+  );
+}
 
 interface StatusCardProps {
   icon?: React.ReactNode;
@@ -19,41 +40,34 @@ export function StatusCard({
   actions,
 }: StatusCardProps) {
   return (
-    <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
-      <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8 text-center">
-        {icon && <div className="mb-4 flex justify-center">{icon}</div>}
-        <Text role="subheading" as="h1" className="mb-2">
-          {title}
-        </Text>
-        {children && (
-          <div className="text-muted-foreground mb-6">{children}</div>
-        )}
-        {actions && (
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            {actions}
-          </div>
-        )}
-      </div>
-    </section>
+    <StatusShell className="text-center">
+      {icon && <div className="mb-4 flex justify-center">{icon}</div>}
+      <Text role="subheading" as="h1" className="mb-2">
+        {title}
+      </Text>
+      {children && <div className="text-muted-foreground mb-6">{children}</div>}
+      {actions && (
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          {actions}
+        </div>
+      )}
+    </StatusShell>
   );
 }
 
 export function ContactFallback() {
   return (
     <>
-      <a
-        href={COMPANY_SMS_HREF}
-        className="font-semibold text-accent-foreground underline underline-offset-2"
-      >
+      <TextLink href={COMPANY_SMS_HREF} className="font-semibold">
         Text us
-      </a>{" "}
+      </TextLink>{" "}
       or call{" "}
-      <a
+      <TextLink
         href={`tel:${COMPANY_PHONE}`}
-        className="whitespace-nowrap font-semibold text-accent-foreground underline underline-offset-2"
+        className="whitespace-nowrap font-semibold"
       >
         {COMPANY_PHONE_DISPLAY}
-      </a>
+      </TextLink>
     </>
   );
 }

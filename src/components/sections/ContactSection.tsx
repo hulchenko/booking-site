@@ -1,10 +1,9 @@
 import { ContactForm } from "@/components/sections/ContactForm";
 import { QuickContact } from "@/components/QuickContact";
-import { UnderlineDecoration } from "@/components/icons";
 import { Text } from "@/components/ui/text";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
 import { Section, SectionSubtitle } from "@/components/ui/section";
+import { Highlight } from "@/components/ui/highlight";
 
 export function ContactSection() {
   return (
@@ -13,11 +12,7 @@ export function ContactSection() {
         {/* Header */}
         <div className="text-center mb-4 sm:mb-6">
           <Text role="heading" id="contact-heading">
-            Not sure{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              yet?
-              <UnderlineDecoration className={HIGHLIGHT.underline} />
-            </span>
+            Not sure <Highlight>yet?</Highlight>
           </Text>
           <SectionSubtitle className="mb-4 sm:mb-6">
             No pressure. Ask about pricing, timing, or anything else.

@@ -4,6 +4,7 @@ import { ChoiceGroup } from "@/components/ui/choice";
 import { FREQUENCY_LABELS } from "@/lib/booking-wording";
 import { CleaningFrequency } from "@/types/booking";
 import { Text } from "@/components/ui/text";
+import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 
 const FREQUENCY_OPTIONS = Object.values(CleaningFrequency).map((value) => ({
   value,
@@ -19,14 +20,9 @@ interface RepeatSectionProps {
 export function RepeatSection({ frequency, onChange }: RepeatSectionProps) {
   return (
     <div>
-      <Text
-        role="badge"
-        as="p"
-        className="mb-1.5 font-bold uppercase tracking-wide text-muted-foreground"
-        aria-hidden
-      >
+      <FieldGroupTitle as="p" className="mb-1.5" aria-hidden>
         Repeat this visit
-      </Text>
+      </FieldGroupTitle>
       <ChoiceGroup
         name="frequency"
         legend="Repeat this visit"

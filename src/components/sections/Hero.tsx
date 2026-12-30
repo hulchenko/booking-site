@@ -1,17 +1,13 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  CheckIcon,
-  ArrowRightIcon,
-  UnderlineDecoration,
-} from "@/components/icons";
+import { CheckIcon, ArrowRightIcon } from "@/components/icons";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { reviews } from "@/lib/reviews";
-import { HIGHLIGHT } from "@/lib/styles";
 import { Text, textRoles } from "@/components/ui/text";
 import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
 import { Container } from "@/components/ui/container";
+import { Highlight } from "@/components/ui/highlight";
 
 export function Hero() {
   const rating = reviews.averageRating;
@@ -39,11 +35,7 @@ export function Hero() {
               <Text role="title">
                 Your home, in
                 <br />
-                <span className={`${HIGHLIGHT.wrapper} text-primary`}>
-                  careful
-                  <UnderlineDecoration className={HIGHLIGHT.underline} />
-                </span>{" "}
-                hands.
+                <Highlight>careful</Highlight> hands.
               </Text>
               <Text
                 role="body"

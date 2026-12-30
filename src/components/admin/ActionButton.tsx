@@ -3,6 +3,7 @@
 import { useState, useTransition, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { FormError } from "@/components/ui/form-error";
 
 interface ActionButtonProps extends Pick<
   ComponentProps<typeof Button>,
@@ -69,11 +70,7 @@ export function ActionButton({
           {children}
         </Button>
       )}
-      {error && (
-        <Text role="small" className="mt-1 text-destructive" ariaRole="alert">
-          {error}
-        </Text>
-      )}
+      {error && <FormError className="mt-1">{error}</FormError>}
     </div>
   );
 }
