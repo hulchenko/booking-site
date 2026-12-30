@@ -9,9 +9,6 @@ public
 mockups
 copy-preview
 .claude
-.agents/skills/impeccable
-.github/skills/impeccable
-.github/agents/impeccable-*
 .cursor/skills/impeccable
 .cursor/agents/impeccable-*
 .impeccable
