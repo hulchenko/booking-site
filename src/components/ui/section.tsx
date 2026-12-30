@@ -53,7 +53,7 @@ export function SectionHeader({
 }: {
   id: string;
   as?: "h1" | "h2";
-  subtitle: ReactNode;
+  subtitle?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -61,7 +61,7 @@ export function SectionHeader({
       <Text role="heading" as={as} id={id}>
         {children}
       </Text>
-      <SectionSubtitle>{subtitle}</SectionSubtitle>
+      {subtitle && <SectionSubtitle>{subtitle}</SectionSubtitle>}
     </div>
   );
 }

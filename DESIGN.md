@@ -297,7 +297,7 @@ Components are calm and easy to touch. Each control is at least 44px tall. Focus
 
 - **Room chip:** Warm Sand with Ink text, full radius.
 - **Extra chip:** Sage with Deep Green text, full radius.
-- **Badge:** a static tag or count, such as "Required" or "Most popular". Full radius. The user cannot touch it.
+- **Badge:** a static tag or count, such as "Required". Full radius. The user cannot touch it.
 - **Pill:** an on or off control for tabs and status filters. The selected state has a fill.
 
 ### Cards / Containers

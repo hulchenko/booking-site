@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   BookingFormData,
   FormErrors,
@@ -205,18 +206,12 @@ export function ExtrasDialog({
         />
       </section>
 
-      <section className="space-y-1">
-        <FieldGroupTitle>Upholstery cleaning</FieldGroupTitle>
-        {estimate.upholsteryPrices.map(({ key, label }) => (
-          <Counter
-            key={key}
-            label={label}
-            value={furniture[key]}
-            onChange={(value) => setFurniture(key, value)}
-            max={UPHOLSTERY_MAX[key]}
-          />
-        ))}
-      </section>
+      <UpholsterySection
+        prices={estimate.upholsteryPrices}
+        furniture={furniture}
+        onChange={setFurniture}
+      />
+
       <section>
         {showCard ? (
           <div className="space-y-3 rounded-lg border border-border bg-card p-3">
@@ -268,5 +263,42 @@ export function ExtrasDialog({
         )}
       </section>
     </ModalDialog>
+  );
+}
+
+/** Few customers need this, so it starts closed unless something is already added. */
+function UpholsterySection({
+  prices,
+  furniture,
+  onChange,
+}: {
+  prices: Estimate["upholsteryPrices"];
+  furniture: BookingFormData["furnitureCleaning"];
+  onChange: (key: keyof typeof furniture, value: number) => void;
+}) {
+  // Set once: a count that goes back to zero must not close the group.
+  const [startsOpen] = useState(() =>
+    Object.values(furniture).some((count) => count > 0)
+  );
+
+  return (
+    <details open={startsOpen} className="group/upholstery space-y-1">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+        <FieldGroupTitle className="mb-0">Upholstery cleaning</FieldGroupTitle>
+        <ChevronDown
+          className="size-5 text-muted-foreground group-open/upholstery:rotate-180"
+          aria-hidden
+        />
+      </summary>
+      {prices.map(({ key, label }) => (
+        <Counter
+          key={key}
+          label={label}
+          value={furniture[key]}
+          onChange={(value) => onChange(key, value)}
+          max={UPHOLSTERY_MAX[key]}
+        />
+      ))}
+    </details>
   );
 }

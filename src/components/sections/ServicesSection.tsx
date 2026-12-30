@@ -1,18 +1,16 @@
+import Link from "next/link";
 import { services } from "@/lib/constants";
 import { Text } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { Highlight } from "@/components/ui/highlight";
-import { Badge } from "@/components/ui/badge";
+import { TextLink } from "@/components/ui/text-link";
 
 export function ServicesSection() {
   return (
     <Section id="services" anchor aria-labelledby="services-heading">
       <Container>
-        <SectionHeader
-          id="services-heading"
-          subtitle="Weekly upkeep and move-out cleaning, done properly"
-        >
+        <SectionHeader id="services-heading">
           Our <Highlight>services</Highlight>
         </SectionHeader>
 
@@ -23,19 +21,19 @@ export function ServicesSection() {
               key={service.title}
               className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8 sm:py-6"
             >
-              <Text
-                role="subheading"
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:w-1/3"
-              >
+              <Text role="subheading" className="sm:w-1/3">
                 {service.title}
-                {service.popular && (
-                  <Badge tone="soft" className="px-2.5">
-                    Most popular
-                  </Badge>
-                )}
               </Text>
               <p className="leading-relaxed text-muted-foreground sm:w-2/3">
                 {service.description}
+                {service.byQuote && (
+                  <>
+                    {" "}
+                    <TextLink render={<Link href="/#contact" />}>
+                      Get a quote
+                    </TextLink>
+                  </>
+                )}
               </p>
             </li>
           ))}

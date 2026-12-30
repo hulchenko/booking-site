@@ -407,7 +407,7 @@ describe("DaySection", () => {
     ).toBeChecked();
     expect(
       screen.getByRole("radio", { name: /Next available day/ })
-    ).toHaveTextContent("Earliest we can come");
+    ).toHaveTextContent("Mon, Dec 14");
   });
 
   it("disables next-day when nothing is open", async () => {

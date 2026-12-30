@@ -6,7 +6,6 @@ import { useEmblaSelector } from "@/hooks/useEmblaSelector";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
 import { cn } from "@/lib/utils";
 
 type EmblaCarouselType = NonNullable<UseEmblaCarouselType[1]>;
@@ -28,30 +27,8 @@ const SLIDES: Slide[] = [
     alt: "Clean modern bathroom with a freestanding tub",
   },
   {
-    src: "/images/cozyfresh-5.webp",
-    alt: "Freshly cleaned double vanity with brass fixtures",
-  },
-  {
     src: "/images/cozyfresh-1.webp",
     alt: "Tidy bedroom with a made bed and a large window",
-  },
-  {
-    src: "/images/cozyfresh-9.webp",
-    alt: "Spotless bathroom sink with neatly folded towels",
-    position: "object-y-45",
-  },
-  {
-    src: "/images/cozyfresh-3.webp",
-    alt: "Clean, open basement with fresh floors and a laundry area",
-  },
-  {
-    src: "/images/cozyfresh-7.webp",
-    alt: "Bright bathroom with marble tile, a walk-in shower and a plant",
-  },
-  {
-    src: "/images/cozyfresh-4.webp",
-    alt: "Gleaming black cooktop and built-in oven",
-    position: "object-y-55",
   },
   {
     src: "/images/cozyfresh-10.webp",
@@ -62,14 +39,7 @@ const SLIDES: Slide[] = [
     src: "/images/cozyfresh-8.webp",
     alt: "Tidy laundry room with washer, dryer and utility sink",
   },
-  {
-    src: "/images/cozyfresh-11.webp",
-    alt: "Stainless steel stove with spotless backsplash",
-    position: "object-y-62",
-  },
 ];
-
-const AUTOPLAY_DELAY_MS = 3000;
 
 // Below this width slides sit side by side at full strength, no scale/fade.
 const TWEEN_MEDIA_QUERY = "(min-width: 640px)";
@@ -84,16 +54,10 @@ const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
 export function HeroCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "center" },
-    [
-      Autoplay({
-        delay: AUTOPLAY_DELAY_MS,
-        stopOnInteraction: false,
-        stopOnMouseEnter: true,
-      }),
-    ]
-  );
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "center",
+  });
   const selectedIndex = useEmblaSelector(
     emblaApi,
     (api) => api.selectedScrollSnap(),
@@ -177,20 +141,6 @@ export function HeroCarousel() {
         .off("slideFocus", tween);
     };
   }, [emblaApi, setTweenNodes, tween]);
-
-  // Respect users who ask their OS to reduce motion: no autoplay.
-  useEffect(() => {
-    if (!emblaApi) return;
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      const autoplay = emblaApi.plugins().autoplay;
-      if (query.matches) autoplay?.stop();
-      else autoplay?.play();
-    };
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, [emblaApi]);
 
   return (
     <div

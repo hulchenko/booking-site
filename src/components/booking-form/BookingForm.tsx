@@ -230,9 +230,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
               .
             </Text>
 
-            <div className="hidden justify-end border-t border-border pt-5 xl:flex">
-              {sendButton}
-            </div>
+            <div className="hidden justify-end pt-2 xl:flex">{sendButton}</div>
           </div>
 
           {/* As tall as the form, so the sticky card has space to move. */}
