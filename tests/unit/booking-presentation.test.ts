@@ -219,9 +219,10 @@ describe("the price", () => {
     const { price } = describeBooking(FULL);
     expect(price).toMatchObject({
       time: "About 15 h 15 min",
+      estimate: "$1,832.50",
     });
     expect(price.lines).toEqual([
-      { label: "Before GST", value: "$1,832.50" },
+      { label: "Before GST", value: "$1,782.50" },
       { label: "Travel fee", value: "$50.00" },
       { label: "GST (5%)", value: "$91.63" },
       { label: "Total", value: "$1,924.13", total: true },
