@@ -1,14 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
+import { TeamRow } from "@/components/booking-form/TeamRow";
 import { estimateChips } from "@/lib/booking-presentation";
-import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
+import {
+  formatCents,
+  formatDuration,
+  formatEstimate,
+  type Estimate,
+} from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import type { BookingDetails } from "@/types/booking";
 import { Text } from "@/components/ui/text";
@@ -20,17 +25,28 @@ const TRUST_POINTS = [
   "Free rescheduling with 24 hours notice",
 ];
 
-const TEAM_PHOTOS = ["/images/staff-1.webp", "/images/staff-2.webp"];
-
 interface EstimateProps {
   estimate: Estimate;
   details: BookingDetails;
+  /** The main floor has no answer yet, so the price is only a start. */
+  startingPrice?: boolean;
+}
+
+function MainFloorNotAdded() {
+  return (
+    <Text role="small" className="font-semibold text-foreground">
+      Main floor not added yet
+    </Text>
+  );
 }
 
 function Heading({
   estimate,
+  startingPrice,
   onClose,
-}: Pick<EstimateProps, "estimate"> & { onClose?: () => void }) {
+}: Pick<EstimateProps, "estimate" | "startingPrice"> & {
+  onClose?: () => void;
+}) {
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
@@ -42,7 +58,7 @@ function Heading({
           Your estimate
         </Text>
         <Text role="price" aria-live="polite" className="mt-1">
-          {formatCents(estimate.subtotalCents)}
+          {formatEstimate(estimate, startingPrice)}
           <Text
             role="small"
             as="small"
@@ -57,6 +73,7 @@ function Heading({
           </strong>{" "}
           with {estimate.time.cleaners} cleaners
         </Text>
+        {startingPrice && <MainFloorNotAdded />}
       </div>
       {onClose && (
         <Button
@@ -153,7 +170,7 @@ function FinePrint() {
 }
 
 /** What gets cleaned, what you pay, and the working behind the time. */
-function Details({ estimate, details }: EstimateProps) {
+function Details({ estimate, details, startingPrice }: EstimateProps) {
   const { rooms, extras } = estimateChips(details);
   return (
     <>
@@ -199,7 +216,7 @@ function Details({ estimate, details }: EstimateProps) {
           >
             <dt>Estimate</dt>
             <dd className="tabular-nums">
-              {formatCents(estimate.subtotalCents)}
+              {formatEstimate(estimate, startingPrice)}
             </dd>
           </Text>
         </Text>
@@ -210,7 +227,11 @@ function Details({ estimate, details }: EstimateProps) {
   );
 }
 
-export function EstimateCard({ estimate, details }: EstimateProps) {
+export function EstimateCard({
+  estimate,
+  details,
+  startingPrice,
+}: EstimateProps) {
   return (
     <Card
       as="aside"
@@ -218,8 +239,15 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
       aria-label="Your estimate"
       className="sticky top-24 space-y-5 p-5 shadow-soft"
     >
-      <Heading estimate={estimate} />
-      <Details estimate={estimate} details={details} />
+      {/* At the end of the form the card moves up. The price stays in view. */}
+      <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
+        <Heading estimate={estimate} startingPrice={startingPrice} />
+      </div>
+      <Details
+        estimate={estimate}
+        details={details}
+        startingPrice={startingPrice}
+      />
       <FinePrint />
 
       <Text role="small" as="ul" className="space-y-1.5">
@@ -231,25 +259,8 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
         ))}
       </Text>
 
-      <div className="flex items-center gap-3 border-t border-border pt-4">
-        <div className="flex -space-x-3">
-          {TEAM_PHOTOS.map((src) => (
-            <Image
-              key={src}
-              src={src}
-              alt=""
-              width={36}
-              height={36}
-              className="size-9 rounded-full border-2 border-card object-cover object-y-25"
-            />
-          ))}
-        </div>
-        <Text role="small" className="leading-snug">
-          <span className="block font-semibold text-foreground">
-            Natalia &amp; Olena
-          </span>
-          will be the ones cleaning your home
-        </Text>
+      <div className="border-t border-border pt-4">
+        <TeamRow />
       </div>
     </Card>
   );
@@ -258,12 +269,18 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
 export function EstimateBar({
   estimate,
   details,
+  startingPrice,
   children,
 }: EstimateProps & { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-safe shadow-bar xl:hidden">
+      {startingPrice && (
+        <div className="mx-auto mb-1 max-w-xl">
+          <MainFloorNotAdded />
+        </div>
+      )}
       <div className="mx-auto flex max-w-xl items-center gap-3">
         <button
           type="button"
@@ -286,7 +303,7 @@ export function EstimateBar({
               as="span"
               className="font-extrabold tracking-tight"
             >
-              {formatCents(estimate.subtotalCents)}
+              {formatEstimate(estimate, startingPrice)}
             </Text>
             <Text
               role="small"
@@ -305,8 +322,16 @@ export function EstimateBar({
           >
             <DialogTitle className="sr-only">Your estimate</DialogTitle>
             <div className="space-y-5 p-5">
-              <Heading estimate={estimate} onClose={() => setOpen(false)} />
-              <Details estimate={estimate} details={details} />
+              <Heading
+                estimate={estimate}
+                startingPrice={startingPrice}
+                onClose={() => setOpen(false)}
+              />
+              <Details
+                estimate={estimate}
+                details={details}
+                startingPrice={startingPrice}
+              />
               <Text
                 role="small"
                 className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 font-bold text-accent-foreground"
@@ -315,6 +340,9 @@ export function EstimateBar({
                 after the clean.
               </Text>
               <FinePrint />
+              <div className="border-t border-border pt-4">
+                <TeamRow />
+              </div>
             </div>
           </DialogContent>
         </Dialog>
