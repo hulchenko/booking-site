@@ -8,7 +8,7 @@ const sectionVariants = cva("", {
     spacing: {
       default: "pt-12 pb-8 sm:pt-24 sm:pb-16",
       compact: "py-8 sm:py-12",
-      belowHeader: "pt-40 pb-16",
+      belowHeader: "pt-28 pb-12 sm:pt-40 sm:pb-16",
     },
     anchor: {
       true: "scroll-mt-8 sm:scroll-mt-0",
@@ -57,7 +57,7 @@ export function SectionHeader({
   children: ReactNode;
 }) {
   return (
-    <div className="mb-8 text-center sm:mb-16">
+    <div className="mb-6 text-center sm:mb-10">
       <Text role="heading" as={as} id={id}>
         {children}
       </Text>

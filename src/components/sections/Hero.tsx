@@ -14,7 +14,7 @@ export function Hero() {
   return (
     <section className="lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:pt-28 lg:pb-12">
+        <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-24 pb-8 sm:py-24 lg:pt-28 lg:pb-12">
           {/* Content Side */}
           <div className="space-y-4 sm:space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Main Heading */}

@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <Section>
-      <Container width="prose">
+    <Section spacing="belowHeader">
+      <Container width="prose" className="max-w-2xl">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <Text role="heading" as="h1">
             Privacy Policy
           </Text>

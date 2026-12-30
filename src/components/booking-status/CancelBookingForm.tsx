@@ -67,9 +67,10 @@ export function CancelBookingForm({
       <Text role="subheading" as="h1" className="mb-1 text-center">
         Cancel this booking?
       </Text>
-      <Text role="small" className="text-center mb-6">
-        {bookingDate} · {booking.address} · {formatCents(booking.estimateCents)}{" "}
-        + GST
+      <Text role="small" as="div" className="mt-3 mb-6 space-y-1 text-center">
+        <p className="font-semibold text-foreground">{bookingDate}</p>
+        <p>{booking.address}</p>
+        <p>{formatCents(booking.estimateCents)} + GST</p>
       </Text>
 
       <Text role="small" className="bg-muted rounded-lg p-3 mb-6">

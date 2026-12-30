@@ -19,17 +19,19 @@ export const metadata: Metadata = {
 export default function GetYourPricePage() {
   return (
     <div className="bg-background text-foreground">
-      <div className={cn(LANDING.column, "space-y-6 pb-8 pt-24")}>
-        <Text
-          role="subheading"
-          as="h1"
-          className="text-balance font-bold text-inherit"
-        >
-          Glad you&apos;re here.{" "}
-          <span className="text-primary">Let&apos;s find your price.</span>
-        </Text>
-        <PriceCard />
-        <TeamIntro />
+      <div className={cn(LANDING.column, "space-y-10 pb-8 pt-24 lg:pt-28")}>
+        <div className="space-y-5">
+          <Text
+            role="subheading"
+            as="h1"
+            className="text-balance font-bold text-inherit"
+          >
+            Glad you&apos;re here.{" "}
+            <span className="text-primary">Let&apos;s find your price.</span>
+          </Text>
+          <PriceCard />
+          <TeamIntro />
+        </div>
         <ReviewCarousel reviews={reviews.reviews} />
         <QuestionSection />
       </div>
