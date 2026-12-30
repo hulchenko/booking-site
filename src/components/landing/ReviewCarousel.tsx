@@ -80,7 +80,7 @@ function ReviewCard({ review }: { review: Review }) {
           >
             {getInitials(review.author)}
           </Text>
-          <Text role="small" className="leading-tight">
+          <Text role="small">
             <Text
               role="small"
               as="span"

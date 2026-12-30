@@ -26,13 +26,13 @@ typography:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
     fontSize: "4.5rem"
     fontWeight: 600
-    lineHeight: 1.25
+    lineHeight: 1.1
     letterSpacing: "-0.025em"
   heading:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3rem"
     fontWeight: 600
-    lineHeight: 1.25
+    lineHeight: 1.1
     letterSpacing: "-0.025em"
   subheading:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
@@ -65,6 +65,11 @@ typography:
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.025em"
+  group-title:
+    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    letterSpacing: "0.025em"
   badge:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
@@ -208,20 +213,25 @@ Status colors. They have a meaning and are never decoration.
 
 The frontmatter gives the size on a wide screen. Each role starts smaller on a phone.
 
-- **Title** (600, 2.25rem on a phone, 3.75rem from 640px, 4.5rem from 1024px): the one large heading in the hero.
-- **Heading** (600, 1.875rem, then 3rem from 640px): section and page headings.
+- **Title** (600, 2.25rem on a phone, 3.75rem from 640px, 4.5rem from 1024px, line height 1.1): the one large heading in the hero.
+- **Heading** (600, 1.875rem, then 3rem from 640px, line height 1.1): section and page headings.
 - **Subheading** (600, 1.25rem, then 1.5rem from 640px): headings in a section or a card.
 - **Body** (400, 1rem, line height 1.625): paragraphs, in Warm Gray. Text below a section heading has a maximum width of 672px.
 - **Small** (400, 0.875rem, line height 1.5): captions, helper text, and fine print.
 - **Label** (500, 0.875rem): form labels.
 - **Stat** (600, 1.25rem, then 1.5rem from 640px): numbers and totals.
 - **Price** (800, 1.875rem, line height 1): the large price, in Brand Green.
-- **Badge** (600, 0.75rem, then 0.875rem from 640px): chips and small group titles. Group titles in the booking form are uppercase.
+- **Badge** (600, 0.75rem, then 0.875rem from 640px): chips and tags.
+- **Group title** (700, 0.75rem, then 0.875rem from 640px, uppercase): the title of a small group in the booking form, the estimate, and the admin booking details.
 - **Control** (1rem; small 0.875rem; large 1.125rem, then 1.25rem from 1024px): text in buttons, fields, and links.
 
 ### Named Rules
 
+**The Line Break Rule.** Headings and section subtitles have balanced lines. All other text uses `text-wrap: pretty`, so a word is not alone on the last line. `globals.css` sets this for all pages.
+
 **The Role Rule.** Select a role from the `Text` component. Never write a font size by hand.
+
+**The Line Height Rule.** The role sets the line height. Do not change it at the call site for a paragraph or a caption.
 
 **The Weight Rule.** Manrope is one variable font file, so all weights are available at no extra cost. Use 400 for text, 500 for labels, 600 for headings and controls, 700 for large buttons and small emphasis, and 800 only for prices and totals.
 
@@ -230,7 +240,7 @@ The frontmatter gives the size on a wide screen. Each role starts smaller on a p
 Content is in one centered column with the same side padding on the header and on the page: 16px, then 24px from 640px, then 32px from 1024px.
 
 - **Page width:** 1280px for headers, footers, sections, and the admin dashboard.
-- **Reading width:** 896px for the FAQ and the legal pages.
+- **Reading width:** 600px for the legal pages, and 672px for the FAQ, because its cards have side padding. Both give approximately 75 characters in a line.
 - **Ad landing width:** 576px, one column on all screens (`/get-your-price`).
 - **Booking width:** 672px in one column. From 1280px, it becomes 1152px with the estimate card (340px) on the right.
 

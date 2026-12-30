@@ -15,9 +15,9 @@ export default function AdminLoginPage() {
         <Text role="subheading" as="h1" className="mb-2 text-center">
           CozyFresh Admin
         </Text>
-        <p className="text-muted-foreground mb-8 text-center">
+        <Text role="body" className="mb-8 text-center">
           Sign in to manage bookings
-        </p>
+        </Text>
 
         <LoginForm />
       </Card>

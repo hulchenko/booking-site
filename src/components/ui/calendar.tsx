@@ -61,7 +61,7 @@ function Calendar({
         ),
         weekdays: cn(defaultClassNames.weekdays),
         weekday: cn(
-          "py-2 text-center text-[length:smaller] leading-5 font-medium text-muted-foreground select-none",
+          "py-2 text-center text-sm font-medium text-muted-foreground select-none",
           defaultClassNames.weekday
         ),
         week: cn("h-11", defaultClassNames.week),

@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { textRoles } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva("rounded-full font-semibold", {
+const badgeVariants = cva("rounded-full font-semibold tracking-normal", {
   variants: {
     tone: {
       accent: "bg-accent text-accent-foreground",

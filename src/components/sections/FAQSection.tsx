@@ -175,7 +175,7 @@ export function FAQSection() {
                   </AccordionTrigger>
                   <AccordionContent>
                     <Text
-                      role="small"
+                      role="body"
                       as="div"
                       className="pb-4 whitespace-pre-line"
                     >
@@ -201,9 +201,9 @@ export function FAQSection() {
           <Text role="subheading" className="mb-4">
             Still have questions?
           </Text>
-          <p className="text-muted-foreground mb-6">
+          <Text role="body" className="mb-6">
             Contact us. We usually reply within 24 hours.
-          </p>
+          </Text>
           <Button className="px-8" render={<Link href="/#contact" />}>
             Contact us
           </Button>

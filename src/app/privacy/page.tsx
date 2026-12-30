@@ -22,28 +22,28 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <Section spacing="belowHeader">
-      <Container width="prose" className="max-w-2xl">
+      <Container width="prose">
         {/* Header */}
         <div className="mb-8 sm:mb-12">
           <Text role="heading" as="h1">
             Privacy Policy
           </Text>
-          <p className="text-muted-foreground mt-4">
+          <Text role="body" className="mt-4">
             Last updated: October 21, 2026
-          </p>
+          </Text>
         </div>
 
         {/* Content */}
-        <div className="space-y-8 text-muted-foreground">
+        <div className="space-y-8 leading-relaxed text-muted-foreground">
           {/* Introduction */}
           <div>
-            <p className="leading-relaxed">
+            <p>
               At {COMPANY_NAME}, we are committed to protecting your privacy and
               handling your personal information responsibly. This Privacy
               Policy explains how we collect, use, disclose, and safeguard your
               information when you use our website and services.
             </p>
-            <p className="leading-relaxed mt-4">
+            <p className="mt-4">
               This policy complies with Canada&apos;s Personal Information
               Protection and Electronic Documents Act (PIPEDA) and
               Alberta&apos;s privacy legislation.
@@ -151,7 +151,7 @@ export default function PrivacyPage() {
                     Service providers:
                   </strong>{" "}
                   We use third-party services to help operate our business:
-                  <LegalList className="mt-2 ml-8 space-y-1">
+                  <LegalList className="mt-2 space-y-1">
                     <li>
                       <strong>Resend</strong>: email delivery service for
                       confirmations and communications

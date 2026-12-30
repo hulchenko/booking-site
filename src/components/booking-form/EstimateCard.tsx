@@ -35,11 +35,7 @@ function Heading({
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        <Text
-          role="badge"
-          as="p"
-          className="font-semibold uppercase tracking-wide text-muted-foreground"
-        >
+        <Text role="groupTitle" as="p">
           Your estimate
         </Text>
         <Text role="price" aria-live="polite" className="mt-1">
@@ -141,7 +137,7 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
 
 function FinePrint() {
   return (
-    <Text role="small" className="leading-relaxed">
+    <Text role="small">
       {PRICING_DISPLAY.travelFee} travel fee outside Calgary. Final price
       depends on the actual time, billed in 15-minute steps.
     </Text>
@@ -239,7 +235,7 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
             />
           ))}
         </div>
-        <Text role="small" className="leading-snug">
+        <Text role="small">
           <span className="block font-semibold text-foreground">
             Natalia &amp; Olena
           </span>
@@ -265,10 +261,7 @@ export function EstimateBar({
           onClick={() => setOpen(true)}
           className="min-w-0 flex-1 text-left"
         >
-          <Text
-            role="badge"
-            className="flex items-center gap-1 font-semibold uppercase tracking-wide text-muted-foreground"
-          >
+          <Text role="groupTitle" as="span" className="flex items-center gap-1">
             Your estimate
             <Info aria-label="Show details" className="size-3.5 text-primary" />
           </Text>

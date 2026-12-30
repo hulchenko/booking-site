@@ -6,7 +6,7 @@ const containerVariants = cva("mx-auto w-full px-4 sm:px-6 lg:px-8", {
   variants: {
     width: {
       page: "max-w-7xl",
-      prose: "max-w-4xl",
+      prose: "max-w-150",
     },
   },
   defaultVariants: { width: "page" },

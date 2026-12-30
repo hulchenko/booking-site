@@ -50,9 +50,9 @@ export function TestimonialsSection() {
               >
                 <StarRating rating={review.rating} />
                 <Text
-                  role="small"
+                  role="body"
                   as="blockquote"
-                  className="my-3 leading-relaxed text-foreground"
+                  className="my-3 text-foreground"
                 >
                   {review.text}
                 </Text>

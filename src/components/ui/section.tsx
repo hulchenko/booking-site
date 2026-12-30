@@ -40,7 +40,7 @@ export function SectionSubtitle({
     <Text
       {...props}
       role="body"
-      className={cn("mx-auto mt-2 max-w-2xl sm:mt-4", className)}
+      className={cn("mx-auto mt-2 max-w-2xl text-balance sm:mt-4", className)}
     />
   );
 }

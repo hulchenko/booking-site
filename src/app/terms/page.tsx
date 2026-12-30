@@ -23,22 +23,22 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <Section spacing="belowHeader">
-      <Container width="prose" className="max-w-2xl">
+      <Container width="prose">
         {/* Header */}
         <div className="mb-8 sm:mb-12">
           <Text role="heading" as="h1">
             Terms of Service
           </Text>
-          <p className="text-muted-foreground mt-4">
+          <Text role="body" className="mt-4">
             Last updated: December 30, 2026
-          </p>
+          </Text>
         </div>
 
         {/* Content */}
-        <div className="space-y-8 text-muted-foreground">
+        <div className="space-y-8 leading-relaxed text-muted-foreground">
           {/* Introduction */}
           <div>
-            <p className="leading-relaxed">
+            <p>
               By booking {COMPANY_NAME} cleaning services, you agree to these
               Terms of Service. Read them before you schedule your appointment.
             </p>

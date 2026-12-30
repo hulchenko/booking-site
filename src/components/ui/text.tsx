@@ -10,12 +10,12 @@ export const textRoles = {
   title: {
     tag: "h1",
     classes:
-      "text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl",
+      "text-4xl font-semibold leading-display tracking-tight text-foreground sm:text-6xl lg:text-7xl",
   },
   heading: {
     tag: "h2",
     classes:
-      "text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl",
+      "text-3xl font-semibold leading-display tracking-tight text-foreground sm:text-5xl",
   },
   subheading: {
     tag: "h3",
@@ -33,11 +33,17 @@ export const textRoles = {
   },
   stat: {
     tag: "div",
-    classes: "text-xl font-semibold text-foreground sm:text-2xl",
+    classes: "text-xl font-semibold tabular-nums text-foreground sm:text-2xl",
   },
   price: {
     tag: "p",
-    classes: "text-3xl font-extrabold leading-none tracking-tight text-primary",
+    classes:
+      "text-3xl font-extrabold leading-none tracking-tight tabular-nums text-primary",
+  },
+  groupTitle: {
+    tag: "h3",
+    classes:
+      "text-xs font-bold uppercase tracking-wide text-muted-foreground sm:text-sm",
   },
   badge: { tag: "span", classes: "text-xs font-semibold sm:text-sm" },
   control: { tag: "span", classes: "text-base" },
