@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { sendContactMessage, type ContactFormState } from "@/actions/contact";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,28 @@ import { FormError } from "@/components/ui/form-error";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
 
+/** A request that never reaches the server must not replace the page or lose the message. */
+async function submitContact(
+  prev: ContactFormState,
+  formData: FormData
+): Promise<ContactFormState> {
+  try {
+    return await sendContactMessage(prev, formData);
+  } catch (error) {
+    console.error("[Contact] The request failed:", error);
+    const read = (key: string) => String(formData.get(key) ?? "");
+    return {
+      status: "error",
+      values: {
+        name: read("name"),
+        email: read("email"),
+        phone: read("phone"),
+        message: read("message"),
+      },
+    };
+  }
+}
+
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -24,11 +46,23 @@ function SubmitButton() {
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(
-    sendContactMessage,
+    submitContact,
     INITIAL_STATE
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (state.status === "success") trackContact("form");
+  }, [state]);
+
+  // The submit button is disabled while it sends, so the browser drops focus.
+  useEffect(() => {
+    if (state.status === "idle") return;
+    const invalid = formRef.current?.querySelector<HTMLElement>(
+      '[aria-invalid="true"]'
+    );
+    (invalid ?? statusRef.current)?.focus();
   }, [state]);
 
   // The last result stays in `state` until the next submit resolves, so hide it
@@ -38,6 +72,7 @@ export function ContactForm() {
 
   return (
     <form
+      ref={formRef}
       action={formAction}
       noValidate
       className="space-y-3"
@@ -105,7 +140,13 @@ export function ContactForm() {
       <SubmitButton />
 
       {/* Status messages with aria-live for screen readers */}
-      <div aria-live="polite" aria-atomic="true">
+      <div
+        ref={statusRef}
+        tabIndex={-1}
+        className="outline-hidden"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {!pending && state.status === "success" && (
           <Text
             role="small"

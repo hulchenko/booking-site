@@ -14,6 +14,14 @@ export const reviews: ReviewsSummary = {
       source: "instagram",
     },
     {
+      author: "Ira I.",
+      rating: 5,
+      text: "Natalia and Olena arrived on time and worked incredibly fast while keeping the quality outstanding. They were attentive to every detail and listened carefully to all my requests. Truly exceptional service — highly recommended.",
+      date: "2025-01-01T00:00:00Z",
+      verified: false,
+      profilePhoto: null,
+    },
+    {
       author: "Katrin",
       rating: 5,
       text: "We had a wonderful experience with this cleaning company! Natasha and Lena did an amazing job — everything was spotless, fresh, and organized. They were professional, detail-oriented, friendly, and very hardworking. It's clear that they truly care about the quality of their work. Our home looked and felt incredible after the cleaning. Highly recommend Natasha and Lena to anyone looking for reliable and thorough cleaning services!",
@@ -54,14 +62,6 @@ export const reviews: ReviewsSummary = {
       rating: 5,
       text: "I'd like to express my sincere gratitude to the cleaning company's staff for their excellent work! Everything was done efficiently, neatly, and on time. It's clear they are true professionals. I'll definitely be using them again and will be happy to recommend them to my friends.",
       date: "2025-01-08T00:00:00Z",
-      verified: false,
-      profilePhoto: null,
-    },
-    {
-      author: "Ira I.",
-      rating: 5,
-      text: "Natalia and Olena arrived on time and worked incredibly fast while keeping the quality outstanding. They were attentive to every detail and listened carefully to all my requests. Truly exceptional service — highly recommended.",
-      date: "2025-01-01T00:00:00Z",
       verified: false,
       profilePhoto: null,
     },
@@ -140,9 +140,13 @@ export const reviews: ReviewsSummary = {
   ],
 };
 
-export function getReviewSourceLabel(source?: "google" | "instagram"): string {
-  const isInstagram = source === "instagram";
-  return isInstagram ? "Instagram" : "Google review";
+const SOURCE_LABELS = { google: "Google review", instagram: "Instagram" };
+
+/** Null when the source is not recorded: the site never guesses where a review is from. */
+export function getReviewSourceLabel(
+  source?: keyof typeof SOURCE_LABELS
+): string | null {
+  return source ? SOURCE_LABELS[source] : null;
 }
 
 export function getInitials(authorName: string): string {

@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { QuickContact } from "@/components/QuickContact";
 import { Text } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
 import { Section, SectionSubtitle } from "@/components/ui/section";
 import { Highlight } from "@/components/ui/highlight";
+import { TextLink } from "@/components/ui/text-link";
 
 export function ContactSection() {
   return (
@@ -15,7 +17,10 @@ export function ContactSection() {
             Not sure <Highlight>yet?</Highlight>
           </Text>
           <SectionSubtitle className="mb-4 sm:mb-6">
-            No pressure. Ask about pricing, timing, or anything else.
+            No pressure. Ask about pricing, timing, or anything else.{" "}
+            <TextLink render={<Link href="/faq" />}>
+              See common questions
+            </TextLink>
           </SectionSubtitle>
           <QuickContact />
         </div>

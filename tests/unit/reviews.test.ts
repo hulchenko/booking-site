@@ -24,10 +24,11 @@ describe("getReviewSourceLabel", () => {
     expect(getReviewSourceLabel("instagram")).toBe("Instagram");
   });
 
-  it.each([["google" as const], [undefined]])(
-    "calls a %s review a Google review",
-    (source) => {
-      expect(getReviewSourceLabel(source)).toBe("Google review");
-    }
-  );
+  it("names Google for a Google review", () => {
+    expect(getReviewSourceLabel("google")).toBe("Google review");
+  });
+
+  it("gives no label when the source is not recorded", () => {
+    expect(getReviewSourceLabel(undefined)).toBeNull();
+  });
 });

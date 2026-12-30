@@ -18,7 +18,7 @@ export function MessengerCta({ className }: { className?: string }) {
     <Button
       size="lg"
       className={cn(
-        "w-full border-0 bg-messenger text-primary-foreground shadow-lift hover:bg-messenger hover:text-primary-foreground hover:brightness-110",
+        "w-full border-0 bg-messenger text-primary-foreground hover:bg-messenger hover:text-primary-foreground hover:brightness-110",
         className
       )}
       render={
@@ -29,7 +29,7 @@ export function MessengerCta({ className }: { className?: string }) {
       }
     >
       <MessengerIcon />
-      Message Us
+      Messenger
     </Button>
   );
 }

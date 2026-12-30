@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/sections/AboutSection";
+import { BookingPrompt } from "@/components/sections/BookingPrompt";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Hero } from "@/components/sections/Hero";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -11,6 +12,7 @@ export default function HomePage() {
       <AboutSection />
       <ServicesSection />
       <TestimonialsSection />
+      <BookingPrompt />
       <ContactSection />
     </>
   );

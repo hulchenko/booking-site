@@ -1,113 +1,38 @@
-import { StarRating } from "@/components/StarRating";
-import {
-  getInitials,
-  getReviewSourceLabel,
-  reviews as reviewsData,
-} from "@/lib/reviews";
-import { Pill } from "@/components/ui/pill";
-import { Text, textRoles } from "@/components/ui/text";
-import { cn } from "@/lib/utils";
+import { reviews as reviewsData } from "@/lib/reviews";
+import { ReviewList } from "@/components/sections/ReviewList";
+import { Text } from "@/components/ui/text";
 import { Container } from "@/components/ui/container";
 import { Section, SectionSubtitle } from "@/components/ui/section";
 import { Highlight } from "@/components/ui/highlight";
-import { Card } from "@/components/ui/card";
 
-const MOBILE_PREVIEW_COUNT = 2;
-const DESKTOP_PREVIEW_COUNT = 6;
+const SECTION_ID = "reviews";
+const HEADING_ID = "testimonials-heading";
 
 export function TestimonialsSection() {
-  const { reviews } = reviewsData;
-  const hasMoreOnMobile = reviews.length > MOBILE_PREVIEW_COUNT;
-  const hasMoreOnDesktop = reviews.length > DESKTOP_PREVIEW_COUNT;
-
   return (
-    <Section spacing="compact" aria-labelledby="testimonials-heading">
+    <Section
+      id={SECTION_ID}
+      spacing="compact"
+      className="scroll-mt-16"
+      aria-labelledby={HEADING_ID}
+    >
       <Container>
         <div className="mb-6 text-center sm:mb-10">
-          <Text role="heading" id="testimonials-heading">
+          <Text
+            role="heading"
+            id={HEADING_ID}
+            tabIndex={-1}
+            className="outline-hidden"
+          >
             Kind <Highlight>words</Highlight>
           </Text>
-          <SectionSubtitle>
-            Every review here is from someone whose home we cleaned.
-          </SectionSubtitle>
+          <SectionSubtitle>Reviews from our customers</SectionSubtitle>
         </div>
-
-        {/* "Show more" is a CSS-only checkbox toggle, so this stays a server component. */}
-        <div className="group/reviews">
-          <input
-            id="reviews-expanded"
-            type="checkbox"
-            className="peer sr-only"
-          />
-
-          <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((review, index) => (
-              <Card
-                as="figure"
-                surface="large"
-                key={`${review.author}-${review.date}`}
-                className={cn(
-                  "p-4 sm:p-6",
-                  index >= MOBILE_PREVIEW_COUNT &&
-                    "max-md:hidden max-md:group-has-checked/reviews:block",
-                  index >= DESKTOP_PREVIEW_COUNT &&
-                    "md:hidden md:group-has-checked/reviews:block"
-                )}
-              >
-                <StarRating rating={review.rating} />
-                <Text
-                  role="small"
-                  as="blockquote"
-                  className="my-3 leading-relaxed text-foreground"
-                >
-                  {review.text}
-                </Text>
-                <figcaption className="flex items-center gap-3">
-                  <Text
-                    role="badge"
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
-                  >
-                    {getInitials(review.author)}
-                  </Text>
-                  <span>
-                    <Text
-                      role="small"
-                      as="span"
-                      className="block font-semibold text-foreground"
-                    >
-                      {review.author}
-                    </Text>
-                    <Text role="small" as="span" className="block">
-                      {getReviewSourceLabel(review.source)}
-                    </Text>
-                  </span>
-                </figcaption>
-              </Card>
-            ))}
-          </div>
-
-          {hasMoreOnMobile && (
-            <div
-              className={cn(
-                "mt-4 flex justify-center sm:mt-8",
-                !hasMoreOnDesktop && "md:hidden"
-              )}
-            >
-              <Pill
-                render={<label htmlFor="reviews-expanded" />}
-                tone="outline"
-                className="cursor-pointer px-6 group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
-              >
-                <span className="group-has-checked/reviews:hidden">
-                  Show more reviews
-                </span>
-                <span className="hidden group-has-checked/reviews:inline">
-                  Show fewer reviews
-                </span>
-              </Pill>
-            </div>
-          )}
-        </div>
+        <ReviewList
+          reviews={reviewsData.reviews}
+          sectionId={SECTION_ID}
+          headingId={HEADING_ID}
+        />
       </Container>
     </Section>
   );

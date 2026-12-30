@@ -403,8 +403,8 @@ export default function PrivacyPage() {
               <LegalList>
                 <li>
                   When you browse, Meta receives your IP address, browser
-                  details, the pages you view, and whether you tap Message Us or
-                  Text Us or send our contact form.
+                  details, the pages you view, and whether you tap Messenger or
+                  Text us or send our contact form.
                 </li>
                 <li>
                   When you book, we also send Meta your email and phone number

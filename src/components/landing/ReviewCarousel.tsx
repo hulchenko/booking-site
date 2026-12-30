@@ -42,6 +42,7 @@ function ReviewCard({ review }: { review: Review }) {
     return () => observer.disconnect();
   }, [review.text]);
 
+  const sourceLabel = getReviewSourceLabel(review.source);
   const isCollapsed = !expanded;
   const expandedState = expanded ? "true" : "false";
   const toggleLabel = expanded ? "Show less" : "Read more";
@@ -76,7 +77,7 @@ function ReviewCard({ review }: { review: Review }) {
         <div className="flex items-center gap-2.5">
           <Text
             role="badge"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-accent-foreground"
           >
             {getInitials(review.author)}
           </Text>
@@ -88,7 +89,7 @@ function ReviewCard({ review }: { review: Review }) {
             >
               {review.author}
             </Text>
-            <span className="block">{getReviewSourceLabel(review.source)}</span>
+            {sourceLabel && <span className="block">{sourceLabel}</span>}
           </Text>
         </div>
       </CardContent>

@@ -29,7 +29,7 @@ const emailField = (message: string) =>
 export const contactSchema = z.object({
   name: z
     .string()
-    .min(2, "Name must be at least 2 characters")
+    .min(2, "Please enter your name")
     .max(LIMITS.name, `Name must be at most ${LIMITS.name} characters`),
   email: emailField("Please enter a valid email address"),
   phone: z
@@ -43,7 +43,7 @@ export const contactSchema = z.object({
     .optional(),
   message: z
     .string()
-    .min(10, "Message must be at least 10 characters")
+    .min(10, "Please write a short message, 10 characters or more")
     .max(
       LIMITS.message,
       `Message must be at most ${LIMITS.message} characters`

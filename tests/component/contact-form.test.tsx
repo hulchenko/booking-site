@@ -98,6 +98,38 @@ describe("ContactForm", () => {
     );
   });
 
+  it("keeps the message when the request never reaches the server", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    sendContactMessage.mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<ContactForm />);
+    await fillAndSend();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We couldn't send your message."
+    );
+    expect(screen.getByLabelText("Full name")).toHaveValue("Anna Smith");
+    expect(screen.getByLabelText("How can we help?")).toHaveValue(
+      "Do you do windows?"
+    );
+  });
+
+  it("moves focus to the first field with an error", async () => {
+    respond({
+      status: "error",
+      errors: { email: "Bad email", message: "Too short" },
+    });
+    render(<ContactForm />);
+    await fillAndSend();
+    await waitFor(() => expect(screen.getByLabelText("Email")).toHaveFocus());
+  });
+
+  it("moves focus to the confirmation after success", async () => {
+    respond({ status: "success" });
+    render(<ContactForm />);
+    await fillAndSend();
+    const status = await screen.findByRole("status");
+    await waitFor(() => expect(status.parentElement).toHaveFocus());
+  });
+
   it("disables the button while sending", async () => {
     let finish: (s: ContactFormState) => void = () => {};
     sendContactMessage.mockReturnValue(new Promise((r) => (finish = r)));

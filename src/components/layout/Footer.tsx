@@ -11,7 +11,7 @@ import {
   COMPANY_NAME,
   COMPANY_EMAIL,
   COMPANY_PHONE_DISPLAY,
-  COMPANY_SMS_HREF,
+  COMPANY_PHONE,
   SOCIAL_LINKS,
 } from "@/lib/constants";
 import { Pill } from "@/components/ui/pill";
@@ -62,10 +62,10 @@ export function Footer() {
               ))}
             </div>
             <Pill
-              render={<a href={COMPANY_SMS_HREF} />}
+              render={<a href={`tel:${COMPANY_PHONE}`} />}
               tone="link"
               size="icon"
-              aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
+              aria-label={`Call ${COMPANY_PHONE_DISPLAY}`}
             >
               <PhoneIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
               <span className="hidden sm:inline">{COMPANY_PHONE_DISPLAY}</span>
@@ -86,13 +86,6 @@ export function Footer() {
             </Pill>
             <Pill render={<Link href="/privacy" />} tone="link" size="bare">
               Privacy
-            </Pill>
-            <Pill
-              render={<Link href="/admin/dashboard" />}
-              tone="link"
-              size="bare"
-            >
-              Admin
             </Pill>
           </div>
         </Text>

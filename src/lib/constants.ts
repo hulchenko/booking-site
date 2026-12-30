@@ -1,4 +1,4 @@
-import type { Service } from "@/types";
+import type { ServiceGroup } from "@/types";
 
 /** Calendar dates (bookings, reminders) are interpreted in this timezone. */
 export const COMPANY_TIMEZONE = "America/Edmonton";
@@ -34,40 +34,53 @@ export const navItems = [
   { href: "/book-service", label: "Book" },
 ] as const;
 
-export const services: Service[] = [
+/** The first two groups match the two types of cleaning in the booking form. */
+export const serviceGroups: ServiceGroup[] = [
   {
     title: "Regular cleaning",
     description:
       "Weekly, every two weeks, or monthly. The same two of us every time, so you never have to explain your home twice.",
-    popular: true,
+    services: [
+      {
+        title: "Condo & apartment cleaning",
+        description:
+          "Downtown or in the suburbs, smaller spaces get the same attention to detail.",
+      },
+      {
+        title: "Airbnb/short-term rental cleaning",
+        description:
+          "On-time turnovers, checked against your list, ready for the next guest.",
+      },
+    ],
+    link: { href: "/book-service", label: "Price a regular cleaning" },
   },
   {
-    title: "Deep cleaning",
+    title: "Deep clean",
     description:
       "We take our time on the baseboards, vents, grout and the places that usually get skipped.",
+    services: [
+      {
+        title: "Move-in/out cleaning",
+        description:
+          "We clean inside cupboards, behind appliances and in every corner, so the next person moves into a clean home.",
+      },
+    ],
+    link: { href: "/book-service", label: "Price a deep clean" },
   },
   {
-    title: "Move-in/out cleaning",
-    description:
-      "We clean inside cupboards, behind appliances and in every corner, so the next person moves into a clean home.",
-  },
-  {
-    title: "Condo & apartment cleaning",
-    description:
-      "Downtown or in the suburbs, smaller spaces get the same attention to detail.",
-  },
-  {
-    title: "Airbnb/short-term rental cleaning",
-    description:
-      "On-time turnovers, checked against your list, ready for the next guest.",
-  },
-  {
-    title: "Commercial cleaning",
-    description: "The same care we give homes, for your office or shop.",
-  },
-  {
-    title: "Post-construction cleanup",
-    description:
-      "Fine dust settles everywhere after a renovation. We remove it so you can use the new space.",
+    title: "By quote",
+    description: "You can't book these online. Tell us about the space first.",
+    services: [
+      {
+        title: "Commercial cleaning",
+        description: "The same care we give homes, for your office or shop.",
+      },
+      {
+        title: "Post-construction cleanup",
+        description:
+          "Fine dust settles everywhere after a renovation. We remove it so you can use the new space.",
+      },
+    ],
+    link: { href: "/#contact", label: "Ask for a quote" },
   },
 ];

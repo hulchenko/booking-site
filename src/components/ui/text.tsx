@@ -10,23 +10,26 @@ export const textRoles = {
   title: {
     tag: "h1",
     classes:
-      "text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl",
+      "text-balance text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl",
   },
   heading: {
     tag: "h2",
     classes:
-      "text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl",
+      "text-balance text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl",
   },
   subheading: {
     tag: "h3",
     classes:
-      "text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl",
+      "text-balance text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl",
   },
   body: {
     tag: "p",
-    classes: "text-base leading-relaxed text-muted-foreground",
+    classes: "text-pretty text-base leading-relaxed text-muted-foreground",
   },
-  small: { tag: "p", classes: "text-sm leading-normal text-muted-foreground" },
+  small: {
+    tag: "p",
+    classes: "text-pretty text-sm leading-normal text-muted-foreground",
+  },
   label: {
     tag: "span",
     classes: "text-sm font-medium leading-none text-foreground",

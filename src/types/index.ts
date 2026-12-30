@@ -1,5 +1,9 @@
-export interface Service {
+interface Service {
   title: string;
   description: string;
-  popular?: boolean;
+}
+
+export interface ServiceGroup extends Service {
+  services: Service[];
+  link: { href: string; label: string };
 }

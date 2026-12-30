@@ -281,7 +281,7 @@ Borders are 1px in Warm Line. A dashed border means "optional": it is on the but
 
 ## Components
 
-Components are calm and easy to touch. Each control is at least 44px tall. Focus shows a 2px Brand Green ring. Disabled controls have 50% opacity. Hover changes the color, never the size.
+Components are calm and easy to touch. Each control is at least 44px tall. Focus shows a 2px Brand Green ring. On a button, a 2px gap separates the ring from the button. Disabled controls have 50% opacity. Hover changes the color, never the size.
 
 ### Buttons
 
@@ -297,7 +297,7 @@ Components are calm and easy to touch. Each control is at least 44px tall. Focus
 
 - **Room chip:** Warm Sand with Ink text, full radius.
 - **Extra chip:** Sage with Deep Green text, full radius.
-- **Badge:** a static tag or count, such as "Required" or "Most popular". Full radius. The user cannot touch it.
+- **Badge:** a static tag or count, such as "Required". Full radius. The user cannot touch it.
 - **Pill:** an on or off control for tabs and status filters. The selected state has a fill.
 
 ### Cards / Containers
@@ -331,7 +331,7 @@ The price is always visible while the customer fills in the form. On a wide scre
 
 ### Motion
 
-Motion is short and quiet. Colors change in 150ms, or 300ms for text links. The accordion opens in 200ms. The hero photos change every 3 seconds, and the side photos become smaller and lighter. The photos do not change automatically when the visitor asks for reduced motion.
+Motion is short and quiet. Colors change in 150ms, or 300ms for text links. The accordion opens in 200ms. The hero photos move only when the visitor moves them, and the side photos become smaller and lighter.
 
 ## Do's and Don'ts
 
