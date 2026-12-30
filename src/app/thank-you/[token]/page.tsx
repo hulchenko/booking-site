@@ -63,16 +63,16 @@ export default async function ThankYouPage({
         </div>
 
         <Text role="heading" as="h1">
-          Request{" "}
+          You&apos;re{" "}
           <span className={HIGHLIGHT.wrapper}>
-            received
+            booked
             <UnderlineDecoration className={HIGHLIGHT.underline} />
           </span>
         </Text>
 
         <Text role="body" className="mb-8">
           {firstName ? `Thanks, ${firstName}. ` : "Thanks! "}
-          We&apos;ll confirm your time within 24 hours.
+          We usually text or call before the visit to check the details.
         </Text>
 
         <div className="bg-card border border-border rounded-2xl p-5 mb-8 text-left">

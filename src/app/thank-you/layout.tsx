@@ -3,7 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Thank you",
   description:
-    "We received your cleaning booking. We will contact you within 24 hours to confirm.",
+    "Your cleaning is booked. See the date, address and estimated price.",
   robots: "noindex", // Don't index confirmation pages
 };
 

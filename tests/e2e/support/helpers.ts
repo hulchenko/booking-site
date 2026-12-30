@@ -147,9 +147,15 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
   }
 
   await choose(page, "Day", /Choose a date/);
-  await page
-    .locator(`td[data-day="${journey.date ?? openDate()}"] button`)
-    .click();
+  const day = page.locator(
+    `td[data-day="${journey.date ?? openDate()}"] button`
+  );
+  await expect(page.getByRole("grid")).toBeVisible();
+  // At the end of a month the first open day is on the next page.
+  if ((await day.count()) === 0) {
+    await page.getByRole("button", { name: /next month/i }).click();
+  }
+  await day.click();
 
   await page.getByLabel("Your name *").fill(who.name);
   await page.getByLabel("Email *").fill(who.email);
@@ -160,7 +166,7 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
 
 export async function submitBooking(page: Page) {
   await page
-    .getByRole("button", { name: /Send my booking request/ })
+    .getByRole("button", { name: "Book cleaning" })
     .filter({ visible: true })
     .first()
     .click();

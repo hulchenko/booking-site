@@ -27,7 +27,7 @@ export default function TermsPage() {
             Terms of Service
           </Text>
           <p className="text-muted-foreground mt-4">
-            Last updated: October 21, 2026
+            Last updated: December 30, 2026
           </p>
         </div>
 
@@ -258,7 +258,8 @@ export default function TermsPage() {
                 <strong className="text-foreground">Important:</strong> We do
                 not provide cleaning services in spaces containing human or
                 animal feces, dead animals, or signs of infestation. See Section
-                10 (Scope of Service) for complete biohazard exclusion policy.
+                9 (Scope of service) for the complete biohazard exclusion
+                policy.
               </p>
             </div>
           </LegalSection>
@@ -383,23 +384,8 @@ export default function TermsPage() {
             </div>
           </LegalSection>
 
-          {/* 11. Satisfaction guarantee */}
-          <LegalSection title="11. Satisfaction guarantee">
-            <div className="space-y-4">
-              <p>If you are not happy with our service:</p>
-              <ol className="list-decimal list-inside space-y-2 ml-4">
-                <li>Contact us within 24 hours of service completion</li>
-                <li>
-                  We&apos;ll return to address any concerns at no additional
-                  charge
-                </li>
-                <li>We&apos;ll work with you until you&apos;re satisfied</li>
-              </ol>
-            </div>
-          </LegalSection>
-
-          {/* 12. Dispute resolution */}
-          <LegalSection title="12. Dispute resolution">
+          {/* 11. Dispute resolution */}
+          <LegalSection title="11. Dispute resolution">
             <div className="space-y-4">
               <p>
                 If a dispute arises, we encourage open communication and will
@@ -420,8 +406,8 @@ export default function TermsPage() {
             </div>
           </LegalSection>
 
-          {/* 13. Privacy and data protection */}
-          <LegalSection title="13. Privacy and data protection">
+          {/* 12. Privacy and data protection */}
+          <LegalSection title="12. Privacy and data protection">
             <div className="space-y-4">
               <p>
                 We respect your privacy and handle your personal information in
@@ -438,8 +424,8 @@ export default function TermsPage() {
             </div>
           </LegalSection>
 
-          {/* 14. Changes to these terms */}
-          <LegalSection title="14. Changes to these terms">
+          {/* 13. Changes to these terms */}
+          <LegalSection title="13. Changes to these terms">
             <div className="space-y-4">
               <p>
                 We may update these Terms of Service from time to time. Changes

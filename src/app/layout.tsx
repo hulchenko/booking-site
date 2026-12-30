@@ -7,7 +7,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MetaPixel } from "@/components/MetaPixel";
-import { reviews } from "@/lib/reviews";
 import {
   COMPANY_NAME,
   COMPANY_LEGAL_NAME,
@@ -67,13 +66,6 @@ export default function RootLayout({
     url: COMPANY_URL,
     image: `${COMPANY_URL}/opengraph-image.jpg`,
     sameAs: [],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: reviews.averageRating.toString(),
-      reviewCount: reviews.totalReviews.toString(),
-      bestRating: "5",
-      worstRating: "1",
-    },
   };
 
   return (

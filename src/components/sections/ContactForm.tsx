@@ -5,6 +5,7 @@ import { useFormStatus } from "react-dom";
 import { sendContactMessage, type ContactFormState } from "@/actions/contact";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { trackContact } from "@/lib/meta-pixel";
 import { LIMITS } from "@/lib/validation";
 import { Text } from "@/components/ui/text";
@@ -110,7 +111,7 @@ export function ContactForm() {
             className="text-primary font-medium"
             ariaRole="status"
           >
-            Thanks! Your message was sent.
+            Thanks! Your message was sent. We usually reply within 24 hours.
           </Text>
         )}
         {!pending && state.status === "error" && !state.errors && (
@@ -120,7 +121,7 @@ export function ContactForm() {
             ariaRole="alert"
           >
             {state.formError ??
-              "Something went wrong. Please try again or call us."}
+              `We couldn't send your message. Please try again, or text or call ${COMPANY_PHONE_DISPLAY}.`}
           </Text>
         )}
       </div>

@@ -117,7 +117,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
         router.push(`/thank-you/${result.token}`);
       } catch (error) {
         console.error("[Booking Form] Error:", error);
-        setSubmitError("We could not send your booking. Please try again.");
+        setSubmitError("We could not complete your booking. Please try again.");
       }
     });
 
@@ -128,16 +128,14 @@ function BookingFormFields({ availability }: BookingFormProps) {
     <Button
       onClick={handleSubmit}
       loading={busy}
-      aria-label="Send my booking request"
       className="flex-1 xl:flex-none xl:px-8"
     >
       {busy ? (
-        "Sending..."
+        "Booking…"
       ) : (
         <>
-          <span className="xs:hidden">Send request</span>
-          <span className="hidden xs:inline">Send my booking request</span>
-          <ArrowRight className="hidden size-5 xs:block" />
+          Book cleaning
+          <ArrowRight aria-hidden className="hidden size-5 xs:block" />
         </>
       )}
     </Button>
@@ -198,12 +196,12 @@ function BookingFormFields({ availability }: BookingFormProps) {
 
             {submitError && (
               <Text role="small" className="text-destructive" ariaRole="alert">
-                {submitError} <ContactFallback /> to book directly.
+                {submitError} <ContactFallback /> if you need help.
               </Text>
             )}
 
             <Text role="small" className="pt-1 text-center">
-              By sending, you agree to our{" "}
+              By booking, you agree to our{" "}
               <a
                 href="/terms"
                 target="_blank"

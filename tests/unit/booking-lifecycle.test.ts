@@ -113,7 +113,8 @@ describe("book", () => {
     expect(result).toMatchObject({
       success: false,
       reason: "invalid_details",
-      error: "Invalid booking details.",
+      error:
+        "Some booking details are missing or not valid. Please check the form and try again.",
     });
     expect(result.success === false && result.details).toBeTruthy();
     expect(store.createBooking).not.toHaveBeenCalled();

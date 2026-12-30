@@ -15,7 +15,6 @@ import { Text, textRoles } from "@/components/ui/text";
 
 const TRUST_POINTS = [
   "No deposit, pay after the clean",
-  "Missed something? We come back",
   "Free rescheduling with 24 hours notice",
 ];
 

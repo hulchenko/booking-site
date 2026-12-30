@@ -41,7 +41,7 @@ async function pickWholeMainFloor(user: ReturnType<typeof userEvent.setup>) {
 }
 
 function sendButtons() {
-  return screen.getAllByRole("button", { name: /Send my booking request/ });
+  return screen.getAllByRole("button", { name: "Book cleaning" });
 }
 
 describe("BookingForm", () => {
@@ -112,8 +112,9 @@ describe("BookingForm", () => {
     render(<BookingForm availability={pending.promise} />);
     await fillContact(user);
     await pickWholeMainFloor(user);
-    await user.click(sendButtons()[0]);
-    await user.click(sendButtons()[0]);
+    const [button] = sendButtons();
+    await user.click(button);
+    await user.click(button);
     expect(submitBooking).not.toHaveBeenCalled();
     pending.resolve({ unavailableDates: [], nextAvailable: NEXT });
 
@@ -156,12 +157,12 @@ describe("BookingForm", () => {
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We could not send your booking. Please try again."
+      "We could not complete your booking. Please try again."
     );
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("shows Sending... and blocks a second send while waiting", async () => {
+  it("shows Booking… and blocks a second send while waiting", async () => {
     let finish: (v: { token: string }) => void = () => {};
     submitBooking.mockReturnValue(new Promise((r) => (finish = r)));
     const user = userEvent.setup();
@@ -170,10 +171,10 @@ describe("BookingForm", () => {
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
     await waitFor(() =>
-      expect(screen.getAllByText("Sending...").length).toBeGreaterThan(0)
+      expect(screen.getAllByText("Booking…").length).toBeGreaterThan(0)
     );
     for (const b of screen.getAllByRole("button", {
-      name: /Send my booking request/,
+      name: "Booking…",
     })) {
       expect(b).toBeDisabled();
     }

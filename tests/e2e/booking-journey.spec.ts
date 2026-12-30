@@ -19,7 +19,7 @@ test("a customer books a regular clean from start to finish", async ({
 
   await expect(page).toHaveURL(/\/thank-you\/[\w-]{32}$/);
   await expect(
-    page.getByRole("heading", { name: /request received/i })
+    page.getByRole("heading", { name: /you're booked/i })
   ).toBeVisible();
   await expect(
     page.getByText("123 Main St SW").filter({ visible: true })

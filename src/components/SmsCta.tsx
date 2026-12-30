@@ -13,7 +13,7 @@ export function SmsCta({ className }: { className?: string }) {
       className={cn("w-full", className)}
       render={<a href={COMPANY_SMS_HREF} onClick={() => trackContact("sms")} />}
     >
-      Text Us
+      Text us
     </Button>
   );
 }

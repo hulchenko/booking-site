@@ -47,7 +47,7 @@ export function CancelBookingForm({
           <>
             <Button render={<Link href="/book-service" />}>Book again</Button>
             <Button variant="secondary" render={<Link href="/" />}>
-              Back to Home
+              Back to home
             </Button>
           </>
         }
@@ -79,9 +79,9 @@ export function CancelBookingForm({
             className="bg-muted rounded-lg p-3 text-foreground mb-6"
             ariaRole="note"
           >
-            Your cleaning is less than 24 hours away, so cancelling now may
-            incur the {PRICING_DISPLAY.minimumHours}-hour minimum charge (
-            {PRICING_DISPLAY.minimumCharge}).
+            Your cleaning is less than 24 hours away, so cancelling now may cost
+            the {PRICING_DISPLAY.minimumHours}-hour minimum,{" "}
+            {PRICING_DISPLAY.minimumCharge}.
           </Text>
         )}
 
@@ -91,9 +91,12 @@ export function CancelBookingForm({
               <>
                 It&apos;s too late to cancel online. <ContactFallback />.
               </>
+            ) : state.reason === "already_cancelled" ? (
+              "This booking is already cancelled. Nothing more to do."
             ) : (
               <>
-                Couldn&apos;t cancel. Please try again, or <ContactFallback />.
+                We couldn&apos;t cancel your booking. Please try again.{" "}
+                <ContactFallback /> if it keeps happening.
               </>
             )}
           </Text>

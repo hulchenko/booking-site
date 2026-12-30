@@ -35,6 +35,11 @@ export function RepeatSection({ frequency, onChange }: RepeatSectionProps) {
         options={FREQUENCY_OPTIONS}
         className="grid-cols-2 sm:grid-cols-4"
       />
+      {frequency !== CleaningFrequency.ONE_TIME && (
+        <Text role="small" className="mt-1.5 px-0.5">
+          This books your first visit. We&apos;ll set up the next ones with you.
+        </Text>
+      )}
     </div>
   );
 }

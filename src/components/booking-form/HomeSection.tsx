@@ -16,7 +16,7 @@ const SERVICES = [
     value: ServiceType.REGULAR,
     label: "Regular cleaning",
     description:
-      "Weekly, bi-weekly, monthly, maintenance, or an Airbnb turnover",
+      "Weekly, every 2 weeks, monthly, maintenance, or an Airbnb turnover",
   },
   {
     value: ServiceType.DEEP_CLEAN,

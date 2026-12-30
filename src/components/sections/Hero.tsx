@@ -73,7 +73,7 @@ export function Hero() {
                 className="text-center hover:opacity-80 transition-opacity"
               >
                 <Text role="stat">{rating}★</Text>
-                <Text role="small">Google reviews</Text>
+                <Text role="small">Customer reviews</Text>
               </a>
             </div>
 
@@ -127,21 +127,6 @@ export function Hero() {
             {/* Floating Elements */}
             <div className="absolute top-10 -right-2 w-16 h-16 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
             <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg animate-pulse delay-1000"></div>
-
-            {/* Quality Badge */}
-            <div className="hidden lg:block absolute bottom-8 -right-4 bg-muted rounded-2xl p-4 shadow-lift border border-border">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
-                  <CheckIcon className="w-6 h-6 text-accent-foreground" />
-                </div>
-                <div>
-                  <div className="font-semibold text-foreground">
-                    Quality guaranteed
-                  </div>
-                  <Text role="small">100% satisfaction</Text>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </Container>

@@ -185,13 +185,13 @@ export function ExtrasDialog({
           max={50}
         />
         <Counter
-          label="Blinds/Curtains"
+          label="Blinds or curtains (per window)"
           value={formData.blindsWindows}
           onChange={(value) => updateField("blindsWindows", value)}
           max={50}
         />
         <Counter
-          label="Bedsheet Changes"
+          label="Bedsheet changes"
           value={formData.bedsheetChanges}
           onChange={(value) => updateField("bedsheetChanges", value)}
           max={20}
