@@ -218,7 +218,10 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
       aria-label="Your estimate"
       className="sticky top-24 space-y-5 p-5 shadow-soft"
     >
-      <Heading estimate={estimate} />
+      {/* At the end of the form the card moves up. The price stays in view. */}
+      <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
+        <Heading estimate={estimate} />
+      </div>
       <Details estimate={estimate} details={details} />
       <FinePrint />
 
