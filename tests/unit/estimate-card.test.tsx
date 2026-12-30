@@ -14,12 +14,10 @@ const plainDetails = makeDetails();
 const big = { estimate: estimate(bigDetails), details: bigDetails };
 const plain = { estimate: estimate(plainDetails), details: plainDetails };
 
-type Shown = typeof big & { startingPrice?: boolean };
-
 const surfaces = {
-  "the desktop card": (p: Shown) =>
+  "the desktop card": (p: typeof big) =>
     renderToStaticMarkup(<EstimateCard {...p} />),
-  "the phone sheet": (p: Shown) => {
+  "the phone sheet": (p: typeof big) => {
     const view = render(
       <EstimateBar {...p}>
         <button type="button">Continue</button>
@@ -98,13 +96,6 @@ describe.each(Object.entries(surfaces))("%s", (_name, show) => {
   it("does not show GST lines or a total unless asked", () => {
     expect(html).not.toContain("GST (5%)");
     expect(html).not.toMatch(/>Total</);
-  });
-
-  it("says where the price starts until the main floor is chosen", () => {
-    const start = show({ ...plain, startingPrice: true });
-    expect(start).toContain("From $180");
-    expect(start).toContain("Main floor not added yet");
-    expect(show(plain)).not.toMatch(/From \$|not added yet/);
   });
 
   it("shows who comes to clean", () => {

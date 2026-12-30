@@ -185,18 +185,6 @@ export function formatCents(cents: number): string {
   })}`;
 }
 
-/**
- * The headline price before GST. Until the customer chooses the main floor it
- * is only where the price starts: "From $180".
- */
-export const formatEstimate = (
-  { subtotalCents }: Pick<Estimate, "subtotalCents">,
-  startingPrice = false
-): string =>
-  startingPrice
-    ? `From ${formatCents(subtotalCents).replace(/\.00$/, "")}`
-    : formatCents(subtotalCents);
-
 export type DurationStyle = "long" | "short" | "compact";
 
 const DURATION_UNITS: Record<

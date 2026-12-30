@@ -16,7 +16,7 @@ import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { ModalDialog } from "@/components/booking-form/ModalDialog";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { Counter } from "@/components/booking-form/Counter";
-import { formatDuration, formatEstimate, type Estimate } from "@/lib/estimate";
+import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { Text } from "@/components/ui/text";
 import { FormError } from "@/components/ui/form-error";
@@ -114,7 +114,7 @@ export function ExtrasDialog({
         <>
           Estimate{" "}
           <strong className="text-primary">
-            {formatEstimate(estimate, formData.mainFloorChoice === null)}
+            {formatCents(estimate.subtotalCents)}
           </strong>{" "}
           + GST
         </>

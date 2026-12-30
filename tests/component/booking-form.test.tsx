@@ -210,19 +210,6 @@ describe("BookingForm", () => {
     expect(submitBooking).not.toHaveBeenCalled();
   });
 
-  it("shows a start price until the main floor is chosen", async () => {
-    const user = userEvent.setup();
-    await view();
-    expect(screen.getAllByText(/^From \$180$/).length).toBeGreaterThan(0);
-    expect(
-      screen.getAllByText("Main floor not added yet").length
-    ).toBeGreaterThan(0);
-    await pickWholeMainFloor(user);
-    expect(screen.queryByText(/^From \$/)).toBeNull();
-    expect(screen.queryByText("Main floor not added yet")).toBeNull();
-    expect(screen.getAllByText("$292.50").length).toBeGreaterThan(0);
-  });
-
   it("changes the estimate when the home gets bigger", async () => {
     const user = userEvent.setup();
     await view();

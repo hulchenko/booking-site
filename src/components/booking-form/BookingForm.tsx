@@ -139,7 +139,6 @@ function BookingFormFields({ availability }: BookingFormProps) {
     });
 
   const currentEstimate = estimate(formData);
-  const startingPrice = formData.mainFloorChoice === null;
   const busy = submitting || redirecting;
 
   const sendButton = (
@@ -162,7 +161,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
   return (
     <div
       data-booking-flow
-      className="min-h-dvh bg-muted px-4 pb-36 pt-24 xl:pb-12"
+      className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
     >
       <div className="mx-auto max-w-2xl xl:max-w-6xl">
         <h1 className="sr-only">Book your cleaning</h1>
@@ -243,20 +242,12 @@ function BookingFormFields({ availability }: BookingFormProps) {
 
           {/* As tall as the form, so the sticky card has space to move. */}
           <div className="hidden xl:block xl:w-85 xl:shrink-0 xl:self-stretch">
-            <EstimateCard
-              estimate={currentEstimate}
-              details={formData}
-              startingPrice={startingPrice}
-            />
+            <EstimateCard estimate={currentEstimate} details={formData} />
           </div>
         </div>
       </div>
 
-      <EstimateBar
-        estimate={currentEstimate}
-        details={formData}
-        startingPrice={startingPrice}
-      >
+      <EstimateBar estimate={currentEstimate} details={formData}>
         {sendButton}
       </EstimateBar>
 

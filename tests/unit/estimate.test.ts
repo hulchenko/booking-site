@@ -3,7 +3,6 @@ import {
   estimate,
   formatCents,
   formatDuration,
-  formatEstimate,
   storedEstimate,
 } from "@/lib/estimate";
 import { BIG, CITIES, makeDetails, type Overrides } from "../helpers/fixtures";
@@ -53,14 +52,6 @@ describe("formatCents", () => {
     expect(formatCents(18000)).toBe("$180.00");
     expect(formatCents(5)).toBe("$0.05");
     expect(formatCents(0)).toBe("$0.00");
-  });
-});
-
-describe("formatEstimate", () => {
-  it("is exact, or a start price while the main floor has no answer", () => {
-    expect(formatEstimate({ subtotalCents: 18000 })).toBe("$180.00");
-    expect(formatEstimate({ subtotalCents: 18000 }, true)).toBe("From $180");
-    expect(formatEstimate({ subtotalCents: 29250 }, true)).toBe("From $292.50");
   });
 });
 
