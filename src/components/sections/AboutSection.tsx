@@ -47,7 +47,10 @@ export function AboutSection() {
                 />
               </div>
               <figcaption className="pt-3 sm:pt-5">
-                <Text role="subheading" className="flex items-baseline gap-3">
+                <Text
+                  role="subheading"
+                  className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3"
+                >
                   {name}
                   <Text
                     role="badge"

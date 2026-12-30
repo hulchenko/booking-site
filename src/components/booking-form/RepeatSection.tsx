@@ -19,8 +19,8 @@ interface RepeatSectionProps {
 /** How often the customer wants this cleaning; the cleaner reads it in the booking email. */
 export function RepeatSection({ frequency, onChange }: RepeatSectionProps) {
   return (
-    <div>
-      <FieldGroupTitle as="p" className="mb-1.5" aria-hidden>
+    <div className="pt-2">
+      <FieldGroupTitle as="p" aria-hidden>
         Repeat this visit
       </FieldGroupTitle>
       <ChoiceGroup

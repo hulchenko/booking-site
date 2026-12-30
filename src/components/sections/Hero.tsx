@@ -17,7 +17,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-radial from-primary/12 to-transparent to-70%"></div>
 
       <Container className="relative z-10">
-        <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:py-12">
+        <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:pt-28 lg:pb-12">
           {/* Content Side */}
           <div className="space-y-4 sm:space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}

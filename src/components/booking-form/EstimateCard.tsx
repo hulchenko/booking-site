@@ -14,6 +14,7 @@ import type { BookingDetails } from "@/types/booking";
 import { Text } from "@/components/ui/text";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Container } from "@/components/ui/container";
 
 const TRUST_POINTS = [
   "No deposit, pay after the clean",
@@ -266,8 +267,8 @@ export function EstimateBar({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-safe shadow-bar xl:hidden">
-      <div className="mx-auto flex max-w-xl items-center gap-3">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pt-3 pb-safe shadow-bar xl:hidden">
+      <Container className="flex max-w-3xl items-center gap-3">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -322,7 +323,7 @@ export function EstimateBar({
           </DialogContent>
         </Dialog>
         {children}
-      </div>
+      </Container>
     </div>
   );
 }

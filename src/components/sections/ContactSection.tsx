@@ -21,7 +21,7 @@ export function ContactSection() {
         </div>
 
         {/* Contact Form */}
-        <div className="max-w-2xl mx-auto mb-6 sm:mb-12">
+        <div className="max-w-2xl mx-auto">
           <ContactForm />
         </div>
       </Container>
