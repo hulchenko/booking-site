@@ -18,7 +18,7 @@ export function TeamIntro() {
           />
         ))}
       </div>
-      <Text role="small" className="leading-snug">
+      <Text role="small">
         <Text role="body" as="span" className="block font-bold text-foreground">
           Hi, we&apos;re Olena and Natalia!
         </Text>

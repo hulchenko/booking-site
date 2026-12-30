@@ -12,6 +12,7 @@ Use the `Text` component from `src/components/ui/text.tsx`. Pick a role. Never p
 | `label`      | Form field labels                                                                                                |
 | `stat`       | Numbers and totals                                                                                               |
 | `price`      | The big price                                                                                                    |
+| `groupTitle` | Uppercase title of a small group of fields or rows                                                               |
 | `badge`      | Small chips and tags                                                                                             |
 | `control`    | Text size of buttons, inputs, links (`control`, `controlSmall`, `controlLarge`). Use `textRoles.control.classes` |
 

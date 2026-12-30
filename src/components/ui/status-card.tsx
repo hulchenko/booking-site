@@ -45,7 +45,11 @@ export function StatusCard({
       <Text role="subheading" as="h1" className="mb-2">
         {title}
       </Text>
-      {children && <div className="text-muted-foreground mb-6">{children}</div>}
+      {children && (
+        <Text role="body" as="div" className="mb-6">
+          {children}
+        </Text>
+      )}
       {actions && (
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           {actions}

@@ -28,9 +28,9 @@ export default function PrivacyPage() {
           <Text role="heading" as="h1">
             Privacy Policy
           </Text>
-          <p className="text-muted-foreground mt-4">
+          <Text role="body" className="mt-4">
             Last updated: October 21, 2026
-          </p>
+          </Text>
         </div>
 
         {/* Content */}

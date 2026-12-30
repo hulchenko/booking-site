@@ -29,9 +29,9 @@ export default function TermsPage() {
           <Text role="heading" as="h1">
             Terms of Service
           </Text>
-          <p className="text-muted-foreground mt-4">
+          <Text role="body" className="mt-4">
             Last updated: December 30, 2026
-          </p>
+          </Text>
         </div>
 
         {/* Content */}

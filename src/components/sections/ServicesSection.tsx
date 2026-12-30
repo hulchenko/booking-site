@@ -24,7 +24,7 @@ export function ServicesSection() {
               <Text role="subheading" className="sm:w-1/3">
                 {service.title}
               </Text>
-              <p className="leading-relaxed text-muted-foreground sm:w-2/3">
+              <Text role="body" className="sm:w-2/3">
                 {service.description}
                 {service.byQuote && (
                   <>
@@ -34,7 +34,7 @@ export function ServicesSection() {
                     </TextLink>
                   </>
                 )}
-              </p>
+              </Text>
             </li>
           ))}
         </ul>

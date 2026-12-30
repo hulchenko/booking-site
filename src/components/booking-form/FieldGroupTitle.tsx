@@ -10,12 +10,9 @@ export function FieldGroupTitle({
   return (
     <Text
       {...props}
-      role="badge"
+      role="groupTitle"
       as={as}
-      className={cn(
-        "mb-2 font-bold uppercase tracking-wide text-muted-foreground",
-        className
-      )}
+      className={cn("mb-2", className)}
     />
   );
 }

@@ -33,12 +33,17 @@ export const textRoles = {
   },
   stat: {
     tag: "div",
-    classes: "text-xl font-semibold text-foreground sm:text-2xl",
+    classes: "text-xl font-semibold tabular-nums text-foreground sm:text-2xl",
   },
   price: {
     tag: "p",
     classes:
       "text-3xl font-extrabold leading-none tracking-tight tabular-nums text-primary",
+  },
+  groupTitle: {
+    tag: "h3",
+    classes:
+      "text-xs font-bold uppercase tracking-wide text-muted-foreground sm:text-sm",
   },
   badge: { tag: "span", classes: "text-xs font-semibold sm:text-sm" },
   control: { tag: "span", classes: "text-base" },

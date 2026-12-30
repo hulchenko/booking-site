@@ -110,10 +110,7 @@ function DayChoice({
             disabled: !nextAvailable,
             label: (
               <>
-                <Text
-                  role="badge"
-                  className="font-bold uppercase tracking-wide"
-                >
+                <Text role="groupTitle" as="span" className="text-inherit">
                   Next available day
                 </Text>
                 <Text
@@ -133,8 +130,9 @@ function DayChoice({
             label: (
               <>
                 <Text
-                  role="badge"
-                  className="flex items-center justify-center gap-1 font-bold uppercase tracking-wide"
+                  role="groupTitle"
+                  as="span"
+                  className="flex items-center justify-center gap-1 text-inherit"
                 >
                   <CalendarDays className="size-3.5" aria-hidden />
                   Choose a date

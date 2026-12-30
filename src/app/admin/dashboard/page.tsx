@@ -12,6 +12,7 @@ import {
 import { parseDashboardParams } from "./params";
 import { Calendar } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { Text } from "@/components/ui/text";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -59,9 +60,7 @@ export default async function AdminDashboardPage({
           ) : bookings[status].length === 0 ? (
             <div className="text-center py-12">
               <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">
-                No {status} bookings found
-              </p>
+              <Text role="body">No {status} bookings found</Text>
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 items-start">
