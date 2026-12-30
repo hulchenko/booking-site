@@ -166,7 +166,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
     <Button
       onClick={handleSubmit}
       loading={busy}
-      className="flex-1 xl:flex-none xl:px-8"
+      className="flex-1 xl:min-h-14 xl:w-full"
     >
       {busy ? (
         "Booking…"
@@ -241,21 +241,19 @@ function BookingFormFields({ availability }: BookingFormProps) {
                 </div>
               )}
 
-              <div className="xl:flex xl:items-center xl:justify-between xl:gap-8">
-                <Text role="small" className="text-center xl:text-left">
-                  By booking, you agree to our{" "}
-                  <TextLink href="/terms" target="_blank">
-                    Terms of Service
-                  </TextLink>{" "}
-                  and{" "}
-                  <TextLink href="/privacy" target="_blank">
-                    Privacy Policy
-                  </TextLink>
-                  .
-                </Text>
+              <div className="hidden xl:block">{sendButton}</div>
 
-                <div className="hidden shrink-0 xl:block">{sendButton}</div>
-              </div>
+              <Text role="small" className="text-center">
+                By booking, you agree to our{" "}
+                <TextLink href="/terms" target="_blank">
+                  Terms of Service
+                </TextLink>{" "}
+                and{" "}
+                <TextLink href="/privacy" target="_blank">
+                  Privacy Policy
+                </TextLink>
+                .
+              </Text>
             </div>
           </div>
 
