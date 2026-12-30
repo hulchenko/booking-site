@@ -25,7 +25,6 @@ import { HomeSection } from "@/components/booking-form/HomeSection";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { RepeatSection } from "@/components/booking-form/RepeatSection";
 import { NotesDialog } from "@/components/booking-form/NotesDialog";
-import { TeamRow } from "@/components/booking-form/TeamRow";
 import {
   EstimateBar,
   EstimateCard,
@@ -218,10 +217,6 @@ function BookingFormFields({ availability }: BookingFormProps) {
                 </FormError>
               </div>
             )}
-
-            <div className="flex justify-center pt-1 xl:hidden">
-              <TeamRow />
-            </div>
 
             <Text role="small" className="pt-1 text-center">
               By booking, you agree to our{" "}

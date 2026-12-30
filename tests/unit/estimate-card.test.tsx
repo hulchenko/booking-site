@@ -98,10 +98,6 @@ describe.each(Object.entries(surfaces))("%s", (_name, show) => {
     expect(html).not.toMatch(/>Total</);
   });
 
-  it("shows who comes to clean", () => {
-    expect(html).toContain("Natalia &amp; Olena");
-  });
-
   it("still promises no deposit and carries the fine print", () => {
     expect(html).toMatch(/No deposit/);
     expect(html).toMatch(/Final price depends on the actual time/);

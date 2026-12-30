@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
-import { TeamRow } from "@/components/booking-form/TeamRow";
 import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
@@ -19,6 +19,8 @@ const TRUST_POINTS = [
   "No deposit, pay after the clean",
   "Free rescheduling with 24 hours notice",
 ];
+
+const TEAM_PHOTOS = ["/images/staff-1.webp", "/images/staff-2.webp"];
 
 interface EstimateProps {
   estimate: Estimate;
@@ -232,8 +234,25 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
         ))}
       </Text>
 
-      <div className="border-t border-border pt-4">
-        <TeamRow />
+      <div className="flex items-center gap-3 border-t border-border pt-4">
+        <div className="flex -space-x-3">
+          {TEAM_PHOTOS.map((src) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              width={36}
+              height={36}
+              className="size-9 rounded-full border-2 border-card object-cover object-y-25"
+            />
+          ))}
+        </div>
+        <Text role="small" className="leading-snug">
+          <span className="block font-semibold text-foreground">
+            Natalia &amp; Olena
+          </span>
+          will be the ones cleaning your home
+        </Text>
       </div>
     </Card>
   );
@@ -299,9 +318,6 @@ export function EstimateBar({
                 after the clean.
               </Text>
               <FinePrint />
-              <div className="border-t border-border pt-4">
-                <TeamRow />
-              </div>
             </div>
           </DialogContent>
         </Dialog>
