@@ -21,9 +21,14 @@ import type { DayAvailability } from "@/components/booking-form/DaySection";
 
 const NEXT = "2026-12-14";
 
-const days = (props: Partial<DayAvailability> = {}) =>
-  Promise.resolve({ unavailableDates: [], nextAvailable: NEXT, ...props });
-const view = (props?: Partial<DayAvailability>) =>
+type LoadedDays = Exclude<DayAvailability, { failed: true }>;
+const days = (props: Partial<LoadedDays> = {}) =>
+  Promise.resolve<DayAvailability>({
+    unavailableDates: [],
+    nextAvailable: NEXT,
+    ...props,
+  });
+const view = (props?: Partial<LoadedDays>) =>
   act(async () => render(<BookingForm availability={days(props)} />));
 
 async function fillContact(user: ReturnType<typeof userEvent.setup>) {
@@ -134,7 +139,8 @@ describe("BookingForm", () => {
     expect(sent.phone).toContain("403");
   });
 
-  it("shows the server's message and stays on the page", async () => {
+  it("shows the server's message, moves to it and stays on the page", async () => {
+    const scrolledTo = vi.spyOn(Element.prototype, "scrollIntoView");
     submitBooking.mockResolvedValue({ error: "This date is fully booked." });
     const user = userEvent.setup();
     await view();
@@ -144,6 +150,14 @@ describe("BookingForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "This date is fully booked."
     );
+    const message = screen.getByRole("alert").parentElement;
+    expect(message).toHaveFocus();
+    expect(scrolledTo).toHaveBeenLastCalledWith({ block: "center" });
+
+    // The same failure again must move the customer again.
+    await user.click(sendButtons()[0]);
+    await waitFor(() => expect(submitBooking).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(message).toHaveFocus());
     expect(push).not.toHaveBeenCalled();
     expect(trackLead).not.toHaveBeenCalled();
   });
@@ -159,6 +173,7 @@ describe("BookingForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "We could not complete your booking. Please try again."
     );
+    expect(screen.getByRole("alert").parentElement).toHaveFocus();
     expect(push).not.toHaveBeenCalled();
   });
 
@@ -181,6 +196,31 @@ describe("BookingForm", () => {
     finish({ token: "t" });
     await waitFor(() => expect(push).toHaveBeenCalled());
     expect(submitBooking).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not send a booking when the calendar did not load", async () => {
+    const user = userEvent.setup();
+    await act(async () =>
+      render(<BookingForm availability={Promise.resolve({ failed: true })} />)
+    );
+    await fillContact(user);
+    await pickWholeMainFloor(user);
+    await user.click(sendButtons()[0]);
+    expect(await screen.findByText("Please select a date")).toBeInTheDocument();
+    expect(submitBooking).not.toHaveBeenCalled();
+  });
+
+  it("shows a start price until the main floor is chosen", async () => {
+    const user = userEvent.setup();
+    await view();
+    expect(screen.getAllByText(/^From \$180$/).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText("Main floor not added yet").length
+    ).toBeGreaterThan(0);
+    await pickWholeMainFloor(user);
+    expect(screen.queryByText(/^From \$/)).toBeNull();
+    expect(screen.queryByText("Main floor not added yet")).toBeNull();
+    expect(screen.getAllByText("$292.50").length).toBeGreaterThan(0);
   });
 
   it("changes the estimate when the home gets bigger", async () => {

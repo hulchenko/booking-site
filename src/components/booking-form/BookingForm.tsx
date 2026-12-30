@@ -25,6 +25,7 @@ import { HomeSection } from "@/components/booking-form/HomeSection";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { RepeatSection } from "@/components/booking-form/RepeatSection";
 import { NotesDialog } from "@/components/booking-form/NotesDialog";
+import { TeamRow } from "@/components/booking-form/TeamRow";
 import {
   EstimateBar,
   EstimateCard,
@@ -67,10 +68,19 @@ function BookingFormFields({ availability }: BookingFormProps) {
     useBookingForm();
   const router = useRouter();
   const [submitting, startSubmit] = useTransition();
-  const [submitError, setSubmitError] = useState<string>();
+  const [submitError, setSubmitError] = useState<{ message: string }>();
+  const submitErrorRef = useRef<HTMLDivElement>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [dayMode, setDayMode] = useState<DayMode | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+
+  // The phone button is fixed, so the customer can be far from the message.
+  // Each failure is a new object, so the same message moves the focus again.
+  useEffect(() => {
+    if (!submitError) return;
+    submitErrorRef.current?.focus({ preventScroll: true });
+    submitErrorRef.current?.scrollIntoView({ block: "center" });
+  }, [submitError]);
 
   const changeDayMode = (mode: DayMode) => {
     setDayMode(mode);
@@ -82,11 +92,14 @@ function BookingFormFields({ availability }: BookingFormProps) {
   const handleSubmit = () =>
     startSubmit(async () => {
       // "Next available" is a real date, so it travels like a picked one.
-      const { nextAvailable } = await availability;
+      // When the days did not load there is no day to send.
+      const days = await availability;
+      const nextAvailable = days.failed ? null : days.nextAvailable;
+      const pickedDate = days.failed ? null : formData.selectedDate;
       const selectedDate =
         dayModeFor(dayMode, nextAvailable) === "next" && nextAvailable
           ? fromDateString(nextAvailable)
-          : formData.selectedDate;
+          : pickedDate;
       // Agreeing to the terms is the consent line under the button.
       const submission = { ...formData, selectedDate, termsAccepted: true };
       const found = validate(submission);
@@ -111,7 +124,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
           selectedDate: toDateString(date),
         });
         if ("error" in result) {
-          setSubmitError(result.error);
+          setSubmitError({ message: result.error });
           return;
         }
         setRedirecting(true);
@@ -119,11 +132,14 @@ function BookingFormFields({ availability }: BookingFormProps) {
         router.push(`/thank-you/${result.token}`);
       } catch (error) {
         console.error("[Booking Form] Error:", error);
-        setSubmitError("We could not complete your booking. Please try again.");
+        setSubmitError({
+          message: "We could not complete your booking. Please try again.",
+        });
       }
     });
 
   const currentEstimate = estimate(formData);
+  const startingPrice = formData.mainFloorChoice === null;
   const busy = submitting || redirecting;
 
   const sendButton = (
@@ -146,7 +162,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
   return (
     <div
       data-booking-flow
-      className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
+      className="min-h-dvh bg-muted px-4 pb-36 pt-24 xl:pb-12"
     >
       <div className="mx-auto max-w-2xl xl:max-w-6xl">
         <h1 className="sr-only">Book your cleaning</h1>
@@ -197,10 +213,16 @@ function BookingFormFields({ availability }: BookingFormProps) {
             />
 
             {submitError && (
-              <FormError>
-                {submitError} <ContactFallback /> if you need help.
-              </FormError>
+              <div ref={submitErrorRef} tabIndex={-1}>
+                <FormError>
+                  {submitError.message} <ContactFallback /> if you need help.
+                </FormError>
+              </div>
             )}
+
+            <div className="flex justify-center pt-1 xl:hidden">
+              <TeamRow />
+            </div>
 
             <Text role="small" className="pt-1 text-center">
               By booking, you agree to our{" "}
@@ -219,13 +241,22 @@ function BookingFormFields({ availability }: BookingFormProps) {
             </div>
           </div>
 
-          <div className="hidden xl:block xl:w-85 xl:shrink-0">
-            <EstimateCard estimate={currentEstimate} details={formData} />
+          {/* As tall as the form, so the sticky card has space to move. */}
+          <div className="hidden xl:block xl:w-85 xl:shrink-0 xl:self-stretch">
+            <EstimateCard
+              estimate={currentEstimate}
+              details={formData}
+              startingPrice={startingPrice}
+            />
           </div>
         </div>
       </div>
 
-      <EstimateBar estimate={currentEstimate} details={formData}>
+      <EstimateBar
+        estimate={currentEstimate}
+        details={formData}
+        startingPrice={startingPrice}
+      >
         {sendButton}
       </EstimateBar>
 
