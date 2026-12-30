@@ -149,7 +149,7 @@ const faqGroups: FAQGroup[] = [
 export function FAQSection() {
   return (
     <Section spacing="belowHeader" aria-labelledby="faq-heading">
-      <Container width="prose">
+      <Container width="prose" className="max-w-2xl">
         <SectionHeader
           as="h1"
           id="faq-heading"
@@ -177,7 +177,7 @@ export function FAQSection() {
                     <Text
                       role="small"
                       as="div"
-                      className="max-w-prose pb-4 whitespace-pre-line"
+                      className="pb-4 whitespace-pre-line"
                     >
                       {faq.a}
                       {faq.link && (
