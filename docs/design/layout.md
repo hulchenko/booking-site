@@ -17,7 +17,7 @@ Centers its content, sets a maximum width and adds side padding. The side paddin
 <Container as="header" className="py-4">...</Container>
 ```
 
-`prose` is 600px, which gives a maximum of approximately 75 characters in a line.
+`prose` is 600px, which gives a maximum of approximately 75 characters in a line. The FAQ overrides it with `max-w-2xl`, because its cards have side padding.
 
 `page` stops at `7xl` (1280px) on every screen, and the gutter is the same in the header and the page below it. Wider screens do not get a wider page.
 

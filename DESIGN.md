@@ -240,7 +240,7 @@ The frontmatter gives the size on a wide screen. Each role starts smaller on a p
 Content is in one centered column with the same side padding on the header and on the page: 16px, then 24px from 640px, then 32px from 1024px.
 
 - **Page width:** 1280px for headers, footers, sections, and the admin dashboard.
-- **Reading width:** 600px for the FAQ and the legal pages. This gives a maximum of approximately 75 characters in a line.
+- **Reading width:** 600px for the legal pages, and 672px for the FAQ, because its cards have side padding. Both give approximately 75 characters in a line.
 - **Ad landing width:** 576px, one column on all screens (`/get-your-price`).
 - **Booking width:** 672px in one column. From 1280px, it becomes 1152px with the estimate card (340px) on the right.
 
