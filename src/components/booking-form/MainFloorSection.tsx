@@ -29,12 +29,10 @@ const CHOICES = [
   {
     value: MainFloorChoice.PICK,
     label: "Pick areas",
-    description: "Only the areas you need",
   },
   {
     value: MainFloorChoice.SKIP,
     label: "Skip main floor",
-    description: "Not included in this visit",
   },
 ];
 

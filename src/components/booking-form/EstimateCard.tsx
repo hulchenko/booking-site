@@ -89,11 +89,7 @@ function Chips({ items, tone }: { items: string[]; tone: "muted" | "accent" }) {
 function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
-    <Text
-      role="small"
-      as="details"
-      className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-inherit"
-    >
+    <Text role="small" as="details" className="text-inherit">
       <summary className="cursor-pointer list-none font-bold text-accent-foreground">
         <Info className="mr-2 inline size-3.5 align-middle" aria-hidden />
         How is the time worked out?
@@ -146,9 +142,21 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
 function FinePrint() {
   return (
     <Text role="small" className="leading-relaxed">
-      GST extra. {PRICING_DISPLAY.travelFee} travel fee outside Calgary
-      (Airdrie, Chestermere, Cochrane, Okotoks, Strathmore). Final price depends
-      on the actual time, billed in 15-minute steps.
+      {PRICING_DISPLAY.travelFee} travel fee outside Calgary. Final price
+      depends on the actual time, billed in 15-minute steps.
+    </Text>
+  );
+}
+
+function TrustPoints() {
+  return (
+    <Text role="small" as="ul" className="space-y-1.5">
+      {TRUST_POINTS.map((point) => (
+        <li key={point} className="flex items-center gap-2">
+          <CheckIcon className="size-4 shrink-0 text-primary" />
+          {point}
+        </li>
+      ))}
     </Text>
   );
 }
@@ -193,16 +201,6 @@ function Details({ estimate, details }: EstimateProps) {
               </dd>
             </div>
           ))}
-          <Text
-            role="body"
-            as="div"
-            className="mt-2 flex justify-between gap-4 border-t border-border pt-3 font-extrabold text-inherit"
-          >
-            <dt>Estimate</dt>
-            <dd className="tabular-nums">
-              {formatCents(estimate.subtotalCents)}
-            </dd>
-          </Text>
         </Text>
       </section>
 
@@ -226,14 +224,7 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
       <Details estimate={estimate} details={details} />
       <FinePrint />
 
-      <Text role="small" as="ul" className="space-y-1.5">
-        {TRUST_POINTS.map((point) => (
-          <li key={point} className="flex items-center gap-2">
-            <CheckIcon className="size-4 shrink-0 text-primary" />
-            {point}
-          </li>
-        ))}
-      </Text>
+      <TrustPoints />
 
       <div className="flex items-center gap-3 border-t border-border pt-4">
         <div className="flex -space-x-3">
@@ -311,14 +302,8 @@ export function EstimateBar({
             <div className="space-y-5 p-5">
               <Heading estimate={estimate} onClose={() => setOpen(false)} />
               <Details estimate={estimate} details={details} />
-              <Text
-                role="small"
-                className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 font-bold text-accent-foreground"
-              >
-                <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
-                after the clean.
-              </Text>
               <FinePrint />
+              <TrustPoints />
             </div>
           </DialogContent>
         </Dialog>

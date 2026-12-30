@@ -167,7 +167,9 @@ describe("BookingForm", () => {
     expect(message).toHaveFocus();
     expect(scrolledTo).toHaveBeenLastCalledWith({ block: "center" });
 
-    // The same failure again must move the customer again.
+    // The same failure again must move the customer again. The message can show
+    // just before the button leaves its "Booking…" state, so wait for it.
+    await waitFor(() => expect(sendButtons()[0]).toBeEnabled());
     await user.click(sendButtons()[0]);
     await waitFor(() => expect(submitBooking).toHaveBeenCalledTimes(2));
     await waitFor(() => expect(message).toHaveFocus());

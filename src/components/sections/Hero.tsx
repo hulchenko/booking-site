@@ -1,35 +1,22 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CheckIcon, ArrowRightIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { reviews } from "@/lib/reviews";
 import { Text, textRoles } from "@/components/ui/text";
 import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
 import { Container } from "@/components/ui/container";
 import { Highlight } from "@/components/ui/highlight";
+import { TextLink } from "@/components/ui/text-link";
 
 export function Hero() {
-  const rating = reviews.averageRating;
   return (
-    <section className="relative lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-radial from-primary/12 to-transparent to-70%"></div>
-
-      <Container className="relative z-10">
+    <section className="lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
+      <Container>
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:pt-28 lg:pb-12">
           {/* Content Side */}
           <div className="space-y-4 sm:space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
-            {/* Badge */}
-            <Text
-              role="badge"
-              as="div"
-              className="hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-accent-foreground"
-            >
-              <CheckIcon className="w-4 h-4 mr-2" />
-              Calgary&apos;s trusted cleaning service
-            </Text>
-
             {/* Main Heading */}
             <div className="space-y-4 sm:space-y-6">
               <Text role="title">
@@ -41,32 +28,9 @@ export function Hero() {
                 role="body"
                 className="max-w-lg lg:max-w-lg mx-auto lg:mx-0"
               >
-                We show up on time, bring our own supplies, and listen to how
-                you like things done.
+                Two cleaners at every visit, in Calgary. We show up on time,
+                bring our own supplies, and listen to how you like things done.
               </Text>
-            </div>
-
-            {/* Stats */}
-            <div className="flex items-center justify-center lg:justify-start space-x-6 py-0 sm:py-3">
-              <div className="text-center">
-                <Text role="stat">2</Text>
-                <Text role="small">Cleaners at every visit</Text>
-              </div>
-              <div className="w-px h-12 bg-border"></div>
-              <div className="text-center">
-                <Text role="stat">500+</Text>
-                <Text role="small">Homes cleaned</Text>
-              </div>
-              <div className="w-px h-12 bg-border"></div>
-              <a
-                href={GOOGLE_BUSINESS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-center hover:opacity-80 transition-opacity"
-              >
-                <Text role="stat">{rating}★</Text>
-                <Text role="small">Customer reviews</Text>
-              </a>
             </div>
 
             {/* CTA Buttons */}
@@ -93,33 +57,28 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Trust Indicators */}
-            <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-0 sm:space-x-4 pt-0 sm:pt-2">
-              <Text role="small" className="flex items-center">
-                <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
-                Insured and bonded
-              </Text>
-              <span
-                aria-hidden="true"
-                className="sm:hidden text-muted-foreground/60"
-              >
-                ·
-              </span>
-              <Text role="small" className="flex items-center">
-                <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
-                Professional equipment
-              </Text>
-            </div>
+            {/* Proof */}
+            <Text
+              role="small"
+              as="ul"
+              className="flex flex-wrap items-center justify-center gap-x-6 lg:justify-start"
+            >
+              <li>500+ homes cleaned</li>
+              <li>
+                <TextLink
+                  href={GOOGLE_BUSINESS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center"
+                >
+                  {reviews.averageRating}-star customer reviews
+                </TextLink>
+              </li>
+              <li>Insured and bonded</li>
+            </Text>
           </div>
 
-          {/* Visual Side - Photo Carousel */}
-          <div className="relative">
-            <HeroCarousel />
-
-            {/* Floating Elements */}
-            <div className="absolute top-10 -right-2 w-16 h-16 bg-primary/20 rounded-full blur-xl motion-safe:animate-pulse"></div>
-            <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg motion-safe:animate-pulse delay-1000"></div>
-          </div>
+          <HeroCarousel />
         </div>
       </Container>
     </section>

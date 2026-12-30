@@ -241,7 +241,7 @@ function BookingFormFields({ availability }: BookingFormProps) {
                 </div>
               )}
 
-              <div className="xl:flex xl:items-center xl:justify-between xl:gap-8 xl:border-t xl:border-border xl:pt-5">
+              <div className="xl:flex xl:items-center xl:justify-between xl:gap-8">
                 <Text role="small" className="text-center xl:text-left">
                   By booking, you agree to our{" "}
                   <TextLink href="/terms" target="_blank">

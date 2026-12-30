@@ -123,10 +123,7 @@ function DayChoice({
                 >
                   {nextAvailable
                     ? formatDate(nextAvailable, "dayShort")
-                    : "None online"}
-                </Text>
-                <Text role="small" as="span" className="mt-0.5 font-normal">
-                  {nextAvailable ? "Earliest we can come" : "Call or text us"}
+                    : "None online. Call or text us."}
                 </Text>
               </>
             ),
@@ -149,10 +146,7 @@ function DayChoice({
                 >
                   {selectedDate
                     ? formatDate(toDateString(selectedDate), "dayShort")
-                    : "Pick another day"}
-                </Text>
-                <Text role="small" as="span" className="mt-0.5 font-normal">
-                  Mon to Sat
+                    : "Mon to Sat"}
                 </Text>
               </>
             ),
@@ -191,8 +185,8 @@ export function DaySection({
             <p className="sr-only" role="status">
               Loading available days
             </p>
-            <Skeleton className="h-22 rounded-lg sm:h-23" />
-            <Skeleton className="h-22 rounded-lg sm:h-23" />
+            <Skeleton className="h-16.5 rounded-lg sm:h-17.5" />
+            <Skeleton className="h-16.5 rounded-lg sm:h-17.5" />
           </div>
         }
       >
@@ -210,7 +204,6 @@ export function DaySection({
         options={START_HOURS.map((hour) => ({
           value: hour,
           label: formatStartHour(hour),
-          className: "rounded-full py-2",
         }))}
       />
     </div>
