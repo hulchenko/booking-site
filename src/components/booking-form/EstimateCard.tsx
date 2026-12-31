@@ -1,11 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import { NumberFlowGroup } from "@number-flow/react";
 import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  Overlay,
+  OverlayClose,
+  OverlayContent,
+  OverlayTitle,
+} from "@/components/ui/overlay";
+import { AnimatedPrice } from "@/components/booking-form/AnimatedPrice";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
@@ -30,8 +37,8 @@ interface EstimateProps {
 
 function Heading({
   estimate,
-  onClose,
-}: Pick<EstimateProps, "estimate"> & { onClose?: () => void }) {
+  closeButton,
+}: Pick<EstimateProps, "estimate"> & { closeButton?: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
@@ -39,7 +46,7 @@ function Heading({
           Your estimate
         </Text>
         <Text role="price" aria-live="polite" className="mt-1">
-          {formatCents(estimate.subtotalCents)}
+          <AnimatedPrice cents={estimate.subtotalCents} />
           <Text
             role="small"
             as="small"
@@ -55,17 +62,7 @@ function Heading({
           with {estimate.time.cleaners} cleaners
         </Text>
       </div>
-      {onClose && (
-        <Button
-          variant="secondary"
-          size="icon"
-          aria-label="Close"
-          onClick={onClose}
-          className="shrink-0 rounded-full"
-        >
-          <X aria-hidden />
-        </Button>
-      )}
+      {closeButton}
     </div>
   );
 }
@@ -86,8 +83,8 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
     <Text role="small" as="details" className="text-inherit">
-      <summary className="cursor-pointer list-none font-bold text-accent-foreground">
-        <Info className="mr-2 inline size-3.5 align-middle" aria-hidden />
+      <summary className="flex min-h-11 cursor-pointer list-none items-center font-bold text-accent-foreground">
+        <Info className="mr-2 size-3.5" aria-hidden />
         How is the time worked out?
       </summary>
       <ol className="mt-2.5 list-decimal space-y-1 pl-5 text-muted-foreground">
@@ -126,7 +123,7 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
           {formatDuration(time.billableMinutes)} ×{" "}
           {formatCents(time.hourlyRateCents)} an hour for the team ={" "}
           <strong className="text-foreground">
-            {formatCents(estimate.lines[0].cents)}
+            <AnimatedPrice cents={estimate.lines[0].cents} />
           </strong>
           .
         </li>
@@ -192,8 +189,8 @@ function Details({ estimate, details }: EstimateProps) {
                   </Text>
                 )}
               </dt>
-              <dd className="whitespace-nowrap font-semibold tabular-nums">
-                {formatCents(line.cents)}
+              <dd className="whitespace-nowrap font-semibold">
+                <AnimatedPrice cents={line.cents} />
               </dd>
             </div>
           ))}
@@ -213,11 +210,13 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
       aria-label="Your estimate"
       className="sticky top-24 space-y-5 p-5 shadow-soft"
     >
-      {/* At the end of the form the card moves up. The price stays in view. */}
-      <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
-        <Heading estimate={estimate} />
-      </div>
-      <Details estimate={estimate} details={details} />
+      <NumberFlowGroup>
+        {/* At the end of the form the card moves up. The price stays in view. */}
+        <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
+          <Heading estimate={estimate} />
+        </div>
+        <Details estimate={estimate} details={details} />
+      </NumberFlowGroup>
       <FinePrint />
 
       <TrustPoints />
@@ -274,7 +273,7 @@ export function EstimateBar({
               as="span"
               className="font-extrabold tracking-tight"
             >
-              {formatCents(estimate.subtotalCents)}
+              <AnimatedPrice cents={estimate.subtotalCents} />
             </Text>
             <Text
               role="small"
@@ -286,20 +285,37 @@ export function EstimateBar({
           </span>
         </button>
 
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent
-            showCloseButton={false}
-            className="max-w-md gap-0 overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground sm:max-w-md"
-          >
-            <DialogTitle className="sr-only">Your estimate</DialogTitle>
-            <div className="space-y-5 p-5">
-              <Heading estimate={estimate} onClose={() => setOpen(false)} />
-              <Details estimate={estimate} details={details} />
-              <FinePrint />
-              <TrustPoints />
-            </div>
-          </DialogContent>
-        </Dialog>
+        <Overlay open={open} onOpenChange={setOpen}>
+          <OverlayContent className="bg-card">
+            <OverlayTitle className="sr-only">Your estimate</OverlayTitle>
+            <NumberFlowGroup>
+              <div className="px-5 pt-5 pb-2">
+                <Heading
+                  estimate={estimate}
+                  closeButton={
+                    <OverlayClose
+                      render={
+                        <Button
+                          variant="secondary"
+                          size="icon"
+                          aria-label="Close"
+                          className="shrink-0 rounded-full"
+                        />
+                      }
+                    >
+                      <X aria-hidden />
+                    </OverlayClose>
+                  }
+                />
+              </div>
+              <div className="space-y-5 overflow-y-auto overscroll-contain px-5 pt-3 pb-safe sm:pb-5">
+                <Details estimate={estimate} details={details} />
+                <FinePrint />
+                <TrustPoints />
+              </div>
+            </NumberFlowGroup>
+          </OverlayContent>
+        </Overlay>
         {children}
       </Container>
     </div>

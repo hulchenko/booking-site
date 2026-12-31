@@ -1,5 +1,5 @@
 {
-  "name": "made-by-cozyfresh",
+  "name": "booking-site",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -31,6 +31,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@number-flow/react": "^0.6.2",
     "@react-email/components": "^0.5.7",
     "@supabase/supabase-js": "^2.121.0",
     "@vercel/analytics": "^1.6.1",
