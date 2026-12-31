@@ -194,7 +194,7 @@ function Details({ estimate, details }: EstimateProps) {
                   </Text>
                 )}
               </dt>
-              <dd className="whitespace-nowrap font-semibold tabular-nums">
+              <dd className="whitespace-nowrap font-semibold">
                 <AnimatedPrice cents={line.cents} />
               </dd>
             </div>
