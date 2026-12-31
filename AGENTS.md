@@ -35,7 +35,7 @@ Colors, fonts, radii and shadows are tokens in `src/app/globals.css`. In `src/ap
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `hulchenko/cozyfresh`, used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in this repo's GitHub Issues, used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
