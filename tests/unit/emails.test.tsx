@@ -167,6 +167,40 @@ describe("late cancellation", () => {
   });
 });
 
+describe("each email says only what its reader needs", () => {
+  it("the admin cancellation has the visit and the contact links, not the full booking", async () => {
+    const html = await render(
+      AdminCancellationNotification({ booking: makeBookingRow() })
+    );
+    expect(html).toContain("123 Main St SW");
+    expect(html).toContain("mailto:anna@example.com");
+    expect(html).toContain("tel:");
+    expect(html).not.toMatch(/>(Cleaning|Instructions|Estimate)</);
+  });
+
+  it("the contact notification leaves out the phone when there is none", async () => {
+    const html = await render(
+      AdminContactNotification({
+        name: "Anna",
+        email: "anna@example.com",
+        message: "Hello",
+      })
+    );
+    expect(html).not.toContain(">Phone<");
+    expect(html).not.toContain("/admin/dashboard");
+  });
+
+  it.each([bookingTemplates[0], bookingTemplates[2]])(
+    "%s sends a change of day to us, because the link can only cancel",
+    async (_name, build) => {
+      const html = await render(build(makeBookingRow()));
+      expect(html).toContain("need a different day?");
+      expect(html).toContain("Cancel this booking");
+      expect(html).not.toMatch(/reschedule/i);
+    }
+  );
+});
+
 describe("customer text is escaped", () => {
   const payload = `<script>alert("x")</script><img src=x onerror=alert(1)>`;
 

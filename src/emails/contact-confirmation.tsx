@@ -1,13 +1,11 @@
-import { Link, Text } from "@react-email/components";
-import { COMPANY_URL } from "@/lib/constants";
+import { Text } from "@react-email/components";
 import {
+  ActionButton,
   CustomerSignoff,
   EmailShell,
-  PhoneLink,
-  Tip,
   firstName,
 } from "./email-shell";
-import { body, link } from "./email-styles";
+import { body } from "./email-styles";
 
 interface ContactConfirmationEmailProps {
   name: string;
@@ -18,27 +16,17 @@ export default function ContactConfirmationEmail({
 }: ContactConfirmationEmailProps) {
   return (
     <EmailShell
-      preview="We got your message and will get back to you soon."
+      preview="We usually reply within 24 hours."
       heading={`Thanks for reaching out, ${firstName(name)}`}
     >
       <Text style={body}>
-        We&apos;ll get back to you, usually within 24 hours.
-      </Text>
-      <Text style={{ ...body, margin: "0 0 20px" }}>
-        In a hurry? Text us at <PhoneLink /> and we&apos;ll reply as soon as we
-        can.
+        We&apos;ll get back to you, usually within 24 hours. If you&apos;re
+        ready to book, you can pick a day and see an instant price online.
       </Text>
 
-      <Tip>
-        <strong>Ready to book?</strong> You can pick a day and see an instant
-        price at{" "}
-        <Link href={`${COMPANY_URL}/book-service`} style={link}>
-          cozyfresh.ca/book-service
-        </Link>
-        .
-      </Tip>
+      <ActionButton path="/book-service">See your price and book</ActionButton>
 
-      <CustomerSignoff />
+      <CustomerSignoff lead="In a hurry?" />
     </EmailShell>
   );
 }
