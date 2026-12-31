@@ -1,6 +1,6 @@
-# COZYFRESH cleaning services
+# Booking site
 
-Website for COZYFRESH, a women-owned cleaning service in Calgary, Alberta. Online booking, admin dashboard, and email notifications.
+Website for a small service business. Online booking, admin dashboard, and email notifications.
 
 ## Stack
 
@@ -60,4 +60,4 @@ Vercel deploys from `prod`. `dev` is the working branch. To release:
 
 ## License
 
-Private project for COZYFRESH CLEANING CORP.
+Private project. All rights reserved.
