@@ -228,13 +228,15 @@ describe("BookingForm", () => {
   it("changes the estimate when the home gets bigger", async () => {
     const user = userEvent.setup();
     await view();
-    const before = screen.getAllByText(/\$\d/)[0].textContent;
+    // The desktop card and the phone bar. jsdom has no layout, so both show.
+    expect(screen.getAllByRole("img", { name: "$180.00" })).not.toHaveLength(0);
     for (let i = 0; i < 3; i++) {
       await user.click(
         screen.getByRole("button", { name: "Increase Bedrooms" })
       );
     }
-    expect(screen.getAllByText(/\$\d/)[0].textContent).not.toBe(before);
+    expect(screen.queryAllByRole("img", { name: "$180.00" })).toHaveLength(0);
+    expect(screen.getAllByRole("img", { name: "$270.00" })).not.toHaveLength(0);
   });
 
   it("opens the extras dialog and the notes dialog", async () => {

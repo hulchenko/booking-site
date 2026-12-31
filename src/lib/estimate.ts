@@ -178,11 +178,14 @@ export function estimate(details: BookingDetails): Estimate {
   };
 }
 
+/** The one money format, for plain text and for the animated prices. */
+export const MONEY_LOCALE = "en-CA";
+export const MONEY_FORMAT = { style: "currency", currency: "CAD" } as const;
+
+const moneyFormatter = new Intl.NumberFormat(MONEY_LOCALE, MONEY_FORMAT);
+
 export function formatCents(cents: number): string {
-  return `$${(cents / 100).toLocaleString("en-CA", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  return moneyFormatter.format(cents / 100);
 }
 
 export type DurationStyle = "long" | "short" | "compact";

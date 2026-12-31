@@ -44,7 +44,9 @@ test("a customer books from a phone, using the estimate bar", async ({
   expect(await noSideScroll(page)).toBe(true);
   const bar = page.getByRole("button", { name: /Your estimate/ });
   await expect(bar).toBeVisible();
-  await expect(bar).toContainText(dollars(price.subtotalCents));
+  await expect(
+    bar.getByRole("img", { name: dollars(price.subtotalCents) })
+  ).toBeVisible();
 
   await submitBooking(page);
   await expect(page).toHaveURL(/thank-you/);

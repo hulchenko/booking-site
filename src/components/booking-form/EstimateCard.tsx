@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { NumberFlowGroup } from "@number-flow/react";
 import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { AnimatedPrice } from "@/components/booking-form/AnimatedPrice";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
@@ -39,7 +41,7 @@ function Heading({
           Your estimate
         </Text>
         <Text role="price" aria-live="polite" className="mt-1">
-          {formatCents(estimate.subtotalCents)}
+          <AnimatedPrice cents={estimate.subtotalCents} />
           <Text
             role="small"
             as="small"
@@ -126,7 +128,7 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
           {formatDuration(time.billableMinutes)} ×{" "}
           {formatCents(time.hourlyRateCents)} an hour for the team ={" "}
           <strong className="text-foreground">
-            {formatCents(estimate.lines[0].cents)}
+            <AnimatedPrice cents={estimate.lines[0].cents} />
           </strong>
           .
         </li>
@@ -193,7 +195,7 @@ function Details({ estimate, details }: EstimateProps) {
                 )}
               </dt>
               <dd className="whitespace-nowrap font-semibold tabular-nums">
-                {formatCents(line.cents)}
+                <AnimatedPrice cents={line.cents} />
               </dd>
             </div>
           ))}
@@ -213,11 +215,13 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
       aria-label="Your estimate"
       className="sticky top-24 space-y-5 p-5 shadow-soft"
     >
-      {/* At the end of the form the card moves up. The price stays in view. */}
-      <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
-        <Heading estimate={estimate} />
-      </div>
-      <Details estimate={estimate} details={details} />
+      <NumberFlowGroup>
+        {/* At the end of the form the card moves up. The price stays in view. */}
+        <div className="sticky top-20 z-10 -mx-5 -mt-5 rounded-t-2xl bg-card px-5 pb-2 pt-5">
+          <Heading estimate={estimate} />
+        </div>
+        <Details estimate={estimate} details={details} />
+      </NumberFlowGroup>
       <FinePrint />
 
       <TrustPoints />
@@ -274,7 +278,7 @@ export function EstimateBar({
               as="span"
               className="font-extrabold tracking-tight"
             >
-              {formatCents(estimate.subtotalCents)}
+              <AnimatedPrice cents={estimate.subtotalCents} />
             </Text>
             <Text
               role="small"
@@ -293,8 +297,10 @@ export function EstimateBar({
           >
             <DialogTitle className="sr-only">Your estimate</DialogTitle>
             <div className="space-y-5 p-5">
-              <Heading estimate={estimate} onClose={() => setOpen(false)} />
-              <Details estimate={estimate} details={details} />
+              <NumberFlowGroup>
+                <Heading estimate={estimate} onClose={() => setOpen(false)} />
+                <Details estimate={estimate} details={details} />
+              </NumberFlowGroup>
               <FinePrint />
               <TrustPoints />
             </div>

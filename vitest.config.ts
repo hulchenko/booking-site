@@ -4,7 +4,10 @@ import { loadTestEnv } from "./tests/setup/load-env";
 
 export default defineConfig({
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "esm-env": path.resolve(__dirname, "./tests/setup/esm-env.ts"),
+    },
   },
   test: {
     environment: "node",
@@ -13,7 +16,11 @@ export default defineConfig({
     globalSetup: ["tests/setup/global.ts"],
     setupFiles: ["tests/setup/index.ts", "tests/setup/dom.ts"],
     fileParallelism: false,
-    server: { deps: { inline: [/next-auth/, /@auth\/core/] } },
+    server: {
+      deps: {
+        inline: [/next-auth/, /@auth\/core/, /node_modules\/@?number-flow\//],
+      },
+    },
     env: loadTestEnv(),
     coverage: {
       provider: "v8",
