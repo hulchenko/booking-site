@@ -68,14 +68,14 @@ A panel over the page. It is a bottom drawer on phones and a centered dialog fro
     <OverlayTitle>Your estimate</OverlayTitle>
     <OverlayDescription>Before GST</OverlayDescription>
     <div className="overflow-y-auto overscroll-contain">...</div>
-    <div className="pt-3 pb-safe">
+    <div className="bg-card pt-3 pb-safe">
       <OverlayClose render={<Button />}>Done</OverlayClose>
     </div>
   </OverlayContent>
 </Overlay>
 ```
 
-A swipe down, a tap on the backdrop, Escape and `OverlayClose` all call `onOpenChange(false)`. `OverlayContent` is a column with a maximum height of 90% of the screen. Put `overflow-y-auto overscroll-contain` on the part that scrolls, so that the title and the footer stay in view. Put `pb-safe` on the last part. Always give it an `OverlayTitle`. Use `sr-only` if the title must not show.
+A swipe down, a tap on the backdrop, Escape and `OverlayClose` all call `onOpenChange(false)`. `OverlayContent` is a column with a maximum height of 90% of the screen. Put `overflow-y-auto overscroll-contain` on the part that scrolls, so that the title and the footer stay in view. Put `pb-safe` and `bg-card` on the last part: the drawer continues in that color below the screen edge. Always give it an `OverlayTitle`. Use `sr-only` if the title must not show.
 
 In the booking form, use `ModalDialog` for a panel with a title, a footer and a Done button.
 

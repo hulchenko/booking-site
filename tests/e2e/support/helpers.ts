@@ -138,10 +138,18 @@ export async function swipeDown(page: Page, panel: Locator) {
       touchPoints: y === undefined ? [] : [{ x, y }],
     });
   const steps = 12;
+  const distance = box.height * 0.8;
   await touch("touchStart", top);
   for (let step = 1; step <= steps; step++) {
-    await touch("touchMove", top + (box.height * 0.8 * step) / steps);
+    await touch("touchMove", top + (distance * step) / steps);
   }
+  // The panel follows the finger one to one. The drag counts from the first move,
+  // so the panel can be one step behind.
+  await expect
+    .poll(async () =>
+      Math.abs((await panel.boundingBox())!.y - box.y - distance)
+    )
+    .toBeLessThan(distance / steps + 5);
   await touch("touchEnd");
   await cdp.detach();
 }

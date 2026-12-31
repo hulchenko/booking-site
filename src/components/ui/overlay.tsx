@@ -11,10 +11,15 @@ const backdrop =
   "fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs";
 const surface =
   "flex flex-col border border-border bg-background text-foreground outline-none";
+// A released swipe finishes at the speed of the finger.
+const drawerTiming =
+  "duration-450 data-swiping:duration-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] motion-reduce:transition-none";
+// Base UI also writes the drag to the inline `transform`. A `translate-*` class
+// sets the separate `translate` property, and the two would add up.
 const slide =
-  "transition-transform duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] data-swiping:duration-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] motion-reduce:transition-none";
+  "transition-transform ease-[cubic-bezier(0.32,0.72,0,1)] [transform:translateY(var(--drawer-swipe-movement-y))] data-starting-style:[transform:translateY(100%)] data-ending-style:[transform:translateY(100%)]";
 const fade =
-  "opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-450 data-starting-style:opacity-0 data-ending-style:opacity-0 data-swiping:duration-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] motion-reduce:transition-none";
+  "opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity data-starting-style:opacity-0 data-ending-style:opacity-0";
 
 const DrawerContext = React.createContext(false);
 
@@ -74,7 +79,9 @@ function DrawerPanel({ className, children }: OverlayContentProps) {
   return (
     <DrawerPrimitive.VirtualKeyboardProvider>
       <DrawerPrimitive.Portal>
-        <DrawerPrimitive.Backdrop className={cn(backdrop, fade)} />
+        <DrawerPrimitive.Backdrop
+          className={cn(backdrop, fade, drawerTiming)}
+        />
         {/* The padding lifts the drawer above the on-screen keyboard. */}
         <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end pb-[var(--drawer-keyboard-inset,0px)]">
           <DrawerPrimitive.Popup
@@ -82,8 +89,9 @@ function DrawerPanel({ className, children }: OverlayContentProps) {
             className={cn(
               surface,
               slide,
-              "relative max-h-9/10 w-full translate-y-(--drawer-swipe-movement-y) rounded-t-2xl border-b-0 data-starting-style:translate-y-full data-ending-style:translate-y-full",
-              // Fills the gap below the drawer when it is dragged up.
+              drawerTiming,
+              "relative max-h-9/10 w-full rounded-t-2xl border-b-0",
+              // Fills the gap below the drawer when it is dragged up. The last part must be bg-card too.
               "after:absolute after:inset-x-0 after:top-full after:h-12 after:bg-card",
               className
             )}

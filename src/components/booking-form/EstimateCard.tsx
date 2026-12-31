@@ -81,8 +81,8 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
     <Text role="small" as="details" className="text-inherit">
-      <summary className="cursor-pointer list-none font-bold text-accent-foreground">
-        <Info className="mr-2 inline size-3.5 align-middle" aria-hidden />
+      <summary className="flex min-h-11 cursor-pointer list-none items-center font-bold text-accent-foreground">
+        <Info className="mr-2 size-3.5" aria-hidden />
         How is the time worked out?
       </summary>
       <ol className="mt-2.5 list-decimal space-y-1 pl-5 text-muted-foreground">
