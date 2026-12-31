@@ -77,14 +77,14 @@ export const sendReminderEmail = (booking: Booking) =>
 export const sendAdminBookingNotification = (booking: Booking) =>
   send("admin booking notification", {
     to: ADMIN_EMAIL,
-    subject: `🔔 New Booking: ${booking.customer_name} - ${shortDate(booking)}`,
+    subject: `New booking: ${booking.customer_name} - ${shortDate(booking)}`,
     react: AdminBookingNotification({ booking }),
   });
 
 export const sendAdminCancellationNotification = (booking: Booking) =>
   send("admin cancellation notification", {
     to: ADMIN_EMAIL,
-    subject: `⚠️ ${booking.late_cancellation ? "Late Cancellation" : "Booking Cancelled"}: ${booking.customer_name} - ${shortDate(booking)}`,
+    subject: `${booking.late_cancellation ? "Late cancellation" : "Booking cancelled"}: ${booking.customer_name} - ${shortDate(booking)}`,
     react: AdminCancellationNotification({ booking }),
   });
 
@@ -109,6 +109,6 @@ export const sendContactConfirmation = ({
 }: Pick<ContactMessage, "name" | "email">) =>
   send("contact confirmation", {
     to: email,
-    subject: "We've received your message - CozyFresh",
+    subject: "We've received your message",
     react: ContactConfirmationEmail({ name }),
   });

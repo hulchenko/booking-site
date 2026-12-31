@@ -63,7 +63,7 @@ describe("customer emails", () => {
 
     expect(sentEmails[0]).toMatchObject({
       to: "ben@example.com",
-      subject: "We've received your message - CozyFresh",
+      subject: "We've received your message",
     });
   });
 });
@@ -73,15 +73,13 @@ describe("admin emails", () => {
     await sendAdminBookingNotification(booking);
 
     expect(sentEmails[0].to).toBe(ADMIN_EMAIL);
-    expect(sentEmails[0].subject).toMatch(/^🔔 New Booking: Anna Smith - /);
+    expect(sentEmails[0].subject).toMatch(/^New booking: Anna Smith - /);
   });
 
   it("labels an ordinary cancellation", async () => {
     await sendAdminCancellationNotification(booking);
 
-    expect(sentEmails[0].subject).toMatch(
-      /^⚠️ Booking Cancelled: Anna Smith - /
-    );
+    expect(sentEmails[0].subject).toMatch(/^Booking cancelled: Anna Smith - /);
   });
 
   it("labels a late cancellation", async () => {
@@ -90,9 +88,7 @@ describe("admin emails", () => {
       late_cancellation: true,
     });
 
-    expect(sentEmails[0].subject).toMatch(
-      /^⚠️ Late Cancellation: Anna Smith - /
-    );
+    expect(sentEmails[0].subject).toMatch(/^Late cancellation: Anna Smith - /);
   });
 
   it("replies to the sender and collapses whitespace in the contact subject", async () => {

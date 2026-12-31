@@ -1,143 +1,94 @@
 import { emailColors } from "@/lib/tokens";
-export const green = emailColors.primary;
-export const red = emailColors.destructive;
+
 // Near-black, not #000. Dark-mode mail turns pure black light, which
-// disappears on the white card. Inline colors still override this.
-export const ink = emailColors.foreground;
+// disappears on the white page. Inline colors still override this.
+const ink = emailColors.foreground;
 export const emailCss = `
   :root { color-scheme: light only; supported-color-schemes: light; }
   body h1, body p, body td, body div { color: ${ink}; }
 `;
 
 export const main = {
-  backgroundColor: emailColors.background,
+  backgroundColor: emailColors.card,
   color: ink,
   fontFamily:
     '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
-  padding: "16px 8px",
+  padding: "24px 16px 32px",
 };
 
-export const card = {
-  backgroundColor: emailColors.card,
-  border: `1px solid ${emailColors.border}`,
-  borderRadius: "16px",
-  margin: "0 auto",
-  maxWidth: "560px",
-  padding: "24px 20px 28px",
+export const page = { margin: "0 auto", maxWidth: "520px" };
+
+// Three sizes only: 24px heading, 15px text, 13px small print.
+const text = {
+  fontSize: "15px",
+  lineHeight: "1.5",
+  wordBreak: "break-word" as const,
 };
 
 export const brand = {
-  color: emailColors.accentForeground,
-  fontSize: "12px",
+  ...text,
+  color: emailColors.primary,
   fontWeight: "700",
-  letterSpacing: "0.2em",
-  margin: "0",
+  margin: "0 0 24px",
 };
 
-export const title = { fontSize: "24px", margin: "24px 0 4px" };
-
-export const subtitle = {
-  color: emailColors.mutedForeground,
-  fontSize: "14px",
-  margin: "0 0 20px",
+export const title = {
+  fontSize: "24px",
+  lineHeight: "1.25",
+  margin: "0 0 12px",
+  wordBreak: "break-word" as const,
 };
 
-export const calloutLine = {
-  fontSize: "16px",
-  lineHeight: "1.6",
-  margin: "6px 0",
-};
+export const body = { ...text, margin: "0 0 16px" };
 
-export const rowLine = { borderBottom: `1px solid ${emailColors.border}` };
-
-export const label = {
+export const small = {
+  ...text,
   color: emailColors.mutedForeground,
   fontSize: "13px",
-  padding: "12px 12px 12px 0",
-  verticalAlign: "top" as const,
-  width: "112px",
-};
-
-export const cell = { fontSize: "15px", padding: "12px 0" };
-
-export const total = { color: emailColors.accentForeground, fontWeight: "700" };
-
-export const link = { color: green, fontWeight: "600", textDecoration: "none" };
-
-export const button = {
-  border: `1px solid ${emailColors.border}`,
-  borderRadius: "8px",
-  color: emailColors.accentForeground,
-  fontSize: "14px",
-  fontWeight: "600",
-  marginRight: "8px",
-  padding: "12px 22px",
-  textDecoration: "none",
-};
-
-export const primaryButton = (accent = green) => ({
-  ...button,
-  backgroundColor: accent,
-  borderColor: accent,
-  color: emailColors.primaryForeground,
-});
-
-export const block = {
-  boxSizing: "border-box" as const,
-  display: "block",
-  marginRight: "0",
-  textAlign: "center" as const,
-  width: "100%",
-};
-
-export const blockButton = { ...button, ...block };
-
-export const blockPrimaryButton = (accent = green) => ({
-  ...primaryButton(accent),
-  ...block,
-});
-
-export const fullWidth = {
-  boxSizing: "border-box" as const,
-  display: "block",
-  margin: "16px 0 0",
-  textAlign: "center" as const,
-  width: "100%",
-};
-
-export const tip = {
-  backgroundColor: emailColors.tint,
-  borderRadius: "8px",
-  margin: "0 0 4px",
-  padding: "12px 16px",
-};
-
-export const tipWarn = {
-  ...tip,
-  backgroundColor: emailColors.destructiveTint,
-  margin: "0 0 20px",
-};
-
-export const tipText = { fontSize: "13px", lineHeight: "1.5", margin: "0" };
-
-export const note = {
-  color: emailColors.mutedForeground,
-  fontSize: "12px",
   margin: "8px 0 0",
 };
 
-export const body = { fontSize: "15px", lineHeight: "1.6", margin: "0 0 14px" };
+export const groupTitle = { ...text, fontWeight: "700", margin: "24px 0 4px" };
 
-export const safetyNotice = {
-  ...note,
-  fontSize: "11px",
-  lineHeight: "1.5",
-  margin: "24px 0 0",
-};
-
-export const signoff = {
+export const label = {
+  ...text,
   color: emailColors.mutedForeground,
-  fontSize: "13px",
-  lineHeight: "1.6",
-  margin: "24px 0 0",
+  padding: "4px 12px 4px 0",
+  verticalAlign: "top" as const,
+  width: "92px",
 };
+
+export const cell = { ...text, padding: "4px 0" };
+
+export const link = {
+  color: emailColors.primary,
+  fontWeight: "600",
+  textDecoration: "none",
+};
+
+/** A link on its own line, at least 44px tall for a thumb. */
+export const tapLink = {
+  ...link,
+  ...text,
+  display: "inline-block",
+  padding: "11px 0",
+};
+
+export const button = {
+  backgroundColor: emailColors.primary,
+  borderRadius: "8px",
+  boxSizing: "border-box" as const,
+  color: emailColors.primaryForeground,
+  display: "block",
+  fontSize: "15px",
+  fontWeight: "600",
+  marginTop: "24px",
+  padding: "14px 20px",
+  textAlign: "center" as const,
+  textDecoration: "none",
+  width: "100%",
+};
+
+export const signoff = { ...text, margin: "24px 0 0" };
+
+export const warning = { color: emailColors.destructive };
