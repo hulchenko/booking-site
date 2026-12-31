@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { useState, type ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Counter } from "@/components/booking-form/Counter";
 import { ChoiceGroup } from "@/components/ui/choice";
@@ -9,6 +9,11 @@ import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { RepeatSection } from "@/components/booking-form/RepeatSection";
 import { ModalDialog } from "@/components/booking-form/ModalDialog";
 import { CleaningFrequency } from "@/types/booking";
+import {
+  DESKTOP_WIDTH,
+  PHONE_WIDTH,
+  setViewportWidth,
+} from "../helpers/viewport";
 
 describe("Counter", () => {
   it("steps up and down by one", async () => {
@@ -247,7 +252,13 @@ describe("RepeatSection", () => {
   });
 });
 
-function Harness({ onDone }: { onDone?: () => void }) {
+function Harness({
+  onDone,
+  body = <p>body</p>,
+}: {
+  onDone?: () => void;
+  body?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -260,13 +271,19 @@ function Harness({ onDone }: { onDone?: () => void }) {
         description="Tell us more"
         footer="foot"
       >
-        <p>body</p>
+        {body}
       </ModalDialog>
     </>
   );
 }
 
-describe("ModalDialog", () => {
+describe.each([
+  ["a phone", PHONE_WIDTH],
+  ["a desktop", DESKTOP_WIDTH],
+])("ModalDialog on %s", (_name, width) => {
+  beforeEach(() => setViewportWidth(width));
+  afterEach(() => setViewportWidth(DESKTOP_WIDTH));
+
   it("renders no body while closed", () => {
     render(<Harness />);
     expect(screen.queryByText("body")).not.toBeInTheDocument();
@@ -302,5 +319,32 @@ describe("ModalDialog", () => {
     await userEvent.click(screen.getByText("open"));
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByText("body")).not.toBeInTheDocument();
+  });
+
+  it("closes with the close button", async () => {
+    render(<Harness />);
+    await userEvent.click(screen.getByText("open"));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByText("body")).not.toBeInTheDocument();
+  });
+
+  it("moves focus into the panel, then back to the opener", async () => {
+    render(<Harness />);
+    const opener = screen.getByText("open");
+    await userEvent.click(opener);
+    const panel = screen.getByRole("dialog", { name: "Notes" });
+    await waitFor(() =>
+      expect(panel.contains(document.activeElement)).toBe(true)
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(opener).toHaveFocus());
+  });
+
+  it("keeps what was typed when the width changes while open", async () => {
+    render(<Harness body={<input aria-label="Note" />} />);
+    await userEvent.click(screen.getByText("open"));
+    await userEvent.type(screen.getByLabelText("Note"), "Side door");
+    setViewportWidth(width === PHONE_WIDTH ? DESKTOP_WIDTH : PHONE_WIDTH);
+    expect(screen.getByLabelText("Note")).toHaveValue("Side door");
   });
 });

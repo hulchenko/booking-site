@@ -42,7 +42,8 @@ export default defineConfig({
     {
       name: "mobile",
       use: { ...devices["Pixel 7"] },
-      testMatch: "**/*.mobile.spec.ts",
+      // The panels are drawers here and dialogs on desktop: scan both.
+      testMatch: ["**/*.mobile.spec.ts", "**/a11y.spec.ts"],
     },
   ],
   webServer: {

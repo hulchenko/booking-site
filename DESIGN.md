@@ -341,7 +341,7 @@ The price is always visible while the customer fills in the form. On a wide scre
 
 ### Motion
 
-Motion is short and quiet. Colors change in 150ms, or 300ms for text links. The accordion opens in 200ms. When an estimate price changes, its digits roll to the new value in 900ms, the NumberFlow default. They do not roll when the visitor asks for reduced motion. The hero photos change every 3 seconds, and the side photos become smaller and lighter. The photos do not change automatically when the visitor asks for reduced motion.
+Motion is short and quiet. Colors change in 150ms, or 300ms for text links. The accordion opens in 200ms. A drawer on a phone slides up in 450ms, follows the finger, and does not slide when the visitor asks for reduced motion. When an estimate price changes, its digits roll to the new value in 900ms, the NumberFlow default. They do not roll when the visitor asks for reduced motion. The hero photos change every 3 seconds, and the side photos become smaller and lighter. The photos do not change automatically when the visitor asks for reduced motion.
 
 ## Do's and Don'ts
 
