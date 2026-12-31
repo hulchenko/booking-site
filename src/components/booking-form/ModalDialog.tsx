@@ -4,11 +4,12 @@ import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  Overlay,
+  OverlayClose,
+  OverlayContent,
+  OverlayDescription,
+  OverlayTitle,
+} from "@/components/ui/overlay";
 import { Text } from "@/components/ui/text";
 
 interface ModalDialogProps {
@@ -32,36 +33,36 @@ export function ModalDialog({
   children,
 }: ModalDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent
-        showCloseButton={false}
-        className="flex max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-background p-0 sm:max-w-md"
-      >
+    <Overlay open={open} onOpenChange={(next) => !next && onClose()}>
+      <OverlayContent>
         <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
           <div>
-            <DialogTitle render={<Text role="subheading" as="h2" />}>
+            <OverlayTitle render={<Text role="subheading" as="h2" />}>
               {title}
-            </DialogTitle>
+            </OverlayTitle>
             {description && (
-              <DialogDescription render={<Text role="small" as="p" />}>
+              <OverlayDescription render={<Text role="small" as="p" />}>
                 {description}
-              </DialogDescription>
+              </OverlayDescription>
             )}
           </div>
-          <Button
-            variant="quiet"
-            size="icon"
-            aria-label="Close"
-            onClick={onClose}
-            className="shrink-0 rounded-full bg-muted"
+          <OverlayClose
+            render={
+              <Button
+                variant="quiet"
+                size="icon"
+                aria-label="Close"
+                className="shrink-0 rounded-full bg-muted"
+              />
+            }
           >
             <X aria-hidden />
-          </Button>
+          </OverlayClose>
         </div>
         <div className="space-y-4 overflow-y-auto overscroll-contain px-5 py-4">
           {children}
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-5 pt-3 pb-safe sm:pb-3">
           <Text role="small" as="div">
             {footer}
           </Text>
@@ -69,7 +70,7 @@ export function ModalDialog({
             Done
           </Button>
         </div>
-      </DialogContent>
-    </Dialog>
+      </OverlayContent>
+    </Overlay>
   );
 }

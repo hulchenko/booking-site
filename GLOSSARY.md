@@ -20,6 +20,8 @@
 
 **Pill**: A chip that is either on or off, such as a nav link, a tab or a status filter, from `src/components/ui/pill.tsx`. It has a tone, a size and a `selected` state. It can render as a link.
 
+**Overlay**: A panel over the page, from `src/components/ui/overlay.tsx`. It is a bottom drawer on phones and a centered dialog on wider screens.
+
 **Container**: The one wrapper that centers content, sets a maximum width and adds side padding, from `src/components/ui/container.tsx`. Its width is `page` or `prose`. The email templates in `src/emails/` have their own `Container` and `Section` from React Email. They are a different thing.
 
 **Section**: A page block with standard vertical padding, from `src/components/ui/section.tsx`. It can keep an in-page anchor clear of the fixed header. `SectionHeader` is the centred heading and subtitle at the top of one.

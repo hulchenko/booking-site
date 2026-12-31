@@ -60,3 +60,13 @@ test("the booking form, its dialogs and the calendar have none", async ({
   await choose(page, "Day", /Choose a date/);
   await scan(page, "calendar");
 });
+
+test("the estimate details have none", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "The estimate bar is not on wide screens");
+  await openBookingForm(page);
+  await page.getByRole("button", { name: /Your estimate/ }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Your estimate" })
+  ).toBeVisible();
+  await scan(page, "estimate details");
+});

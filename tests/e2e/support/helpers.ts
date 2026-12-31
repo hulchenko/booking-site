@@ -124,6 +124,28 @@ export async function openNotes(page: Page) {
   return dialog;
 }
 
+/** A finger drags the panel down by its handle, at the top center. */
+export async function swipeDown(page: Page, panel: Locator) {
+  // The open animation moves the panel. Wait until its position is stable.
+  await panel.click({ trial: true, position: { x: 8, y: 8 } });
+  const box = (await panel.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const top = box.y + 10;
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: y === undefined ? [] : [{ x, y }],
+    });
+  const steps = 12;
+  await touch("touchStart", top);
+  for (let step = 1; step <= steps; step++) {
+    await touch("touchMove", top + (box.height * 0.8 * step) / steps);
+  }
+  await touch("touchEnd");
+  await cdp.detach();
+}
+
 export async function fillBooking(page: Page, journey: Journey = {}) {
   const who = journey.who ?? customer();
   await openBookingForm(page);

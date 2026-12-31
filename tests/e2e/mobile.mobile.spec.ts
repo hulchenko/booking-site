@@ -10,6 +10,8 @@ import {
   storedBookings,
   submitBooking,
   openBookingForm,
+  openExtras,
+  swipeDown,
 } from "./support/helpers";
 
 // The same journeys on a phone (Pixel 7, 412 px wide).
@@ -52,4 +54,37 @@ test("a customer books from a phone, using the estimate bar", async ({
   const [booking] = await storedBookings();
   expect(booking.estimated_total_cents).toBe(price.totalCents);
   expect(await outbox.to(who.email)).toHaveLength(1);
+});
+
+test("a swipe down closes the extras and keeps the picked option", async ({
+  page,
+}) => {
+  await openBookingForm(page);
+  const extras = await openExtras(page);
+  await extras.getByRole("checkbox", { name: "Basement" }).click();
+  await swipeDown(page, extras);
+  await expect(extras).toBeHidden();
+
+  await openExtras(page);
+  await expect(
+    extras.getByRole("checkbox", { name: "Basement" })
+  ).toBeChecked();
+});
+
+test("a swipe down closes the estimate details", async ({ page }) => {
+  await openBookingForm(page);
+  const bar = page.getByRole("button", { name: /Your estimate/ });
+  await bar.click();
+  const details = page.getByRole("dialog", { name: "Your estimate" });
+  await expect(details).toBeVisible();
+  await swipeDown(page, details);
+  await expect(details).toBeHidden();
+  await expect(bar).toBeVisible();
+});
+
+test("a tap above the drawer closes it", async ({ page }) => {
+  await openBookingForm(page);
+  const extras = await openExtras(page);
+  await page.touchscreen.tap(200, 20);
+  await expect(extras).toBeHidden();
 });
